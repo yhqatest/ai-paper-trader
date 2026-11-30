@@ -6,7 +6,7 @@
 //   node paper/market.js SOLUSDT   → that coin's 24h stats, hourly range (for the stop), its perpetual (mark, funding),
 //                                    last 48 hourly and 30 daily candles
 const fs = require('fs');
-const {LESSONS, GOLD, MIN_VOLUME, MIN_FUT_VOLUME, START_CASH, RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
+const {MODES, MODE, DAILY_TARGET, LESSONS, GOLD, MIN_VOLUME, MIN_FUT_VOLUME, MAX_LEVERAGE, START_CASH, RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
   loadState, saveState, readLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, dayStart, openRisk, settle, value} = require('./lib');
 
 const pct = (v, d = 2) => `${(+v * 100).toFixed(d)}%`;
@@ -41,11 +41,13 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
   saveState(state);
   console.log(`== BTC daily trend: ${btc.trend.toUpperCase()} (close ${btc.close}, 20-day average ${btc.sma20.toFixed(0)}, 5 days ago ${btc.sma20Before.toFixed(0)})${btc.trend === 'down' ? '\n   → buys and longs are blocked (gold excepted). Short weak coins or wait.' : ''}`);
   console.log(`   BTC is ${(btc.bounce * 100).toFixed(1)}% above its 3-day low ${btc.low3}${btc.bounce >= BOUNCE_NO_SHORT ? `\n   → new shorts are blocked (gold excepted) until BTC is within ${BOUNCE_NO_SHORT * 100}% of its 3-day low` : ''}\n`);
+  console.log(`== Mode: ${MODE} (${MODES[MODE].label}) — risk ${RISK_PER_TRADE * 100}%/entry, same-side ${SIDE_RISK * 100}%, daily loss limit ${DAILY_LOSS_STOP * 100}%, leverage ≤${MAX_LEVERAGE}x${DAILY_TARGET ? `, target +${DAILY_TARGET} USDT/day` : ''}\n`);
   console.log(`== Portfolio (${new Date().toISOString()})\ntotal ${v.total.toFixed(2)} USDT (start ${state.start || START_CASH}, ${((v.total / (state.start || START_CASH) - 1) * 100).toFixed(2)}%), cash ${v.cash.toFixed(2)}`);
   v.positions.forEach(p => console.log(`  spot ${p.symbol} qty ${p.qty} value ${p.value.toFixed(2)} cost ${p.cost.toFixed(2)} pnl ${p.pnlPct.toFixed(2)}%`));
   v.futures.forEach(f => console.log(`  ${f.side.toUpperCase()} ${f.symbol} ${f.leverage}x qty ${f.qty} entry ${f.entry} now ${f.price} equity ${f.value.toFixed(2)} cost ${f.cost.toFixed(2)} pnl ${f.pnlPct.toFixed(2)}% stop ${f.stop} take ${f.take} liquidation ${f.liq.toPrecision(6)} funding paid ${f.funding.toFixed(4)}`));
-  const today = v.total / day.total - 1;
-  console.log(`today (UTC+8 ${day.date}) ${(today * 100).toFixed(2)}% from ${day.total.toFixed(2)}${today <= -DAILY_LOSS_STOP ? ' → DAILY LOSS LIMIT HIT, no new entries today' : ''}`);
+  const today = v.total / day.total - 1, todayUsdt = v.total - day.total;
+  console.log(`today (UTC+8 ${day.date}) ${(today * 100).toFixed(2)}% (${todayUsdt >= 0 ? '+' : ''}${todayUsdt.toFixed(2)} USDT) from ${day.total.toFixed(2)}${today <= -DAILY_LOSS_STOP ? ' → DAILY LOSS LIMIT HIT, no new entries today' : ''}`);
+  if (DAILY_TARGET) console.log(`daily target +${DAILY_TARGET} USDT: ${todayUsdt >= DAILY_TARGET ? 'HIT — protect it, tighten stops and only take A+ setups' : `${(DAILY_TARGET - todayUsdt).toFixed(2)} USDT to go`}`);
   const rec = record(readLog()), budget = v.total * RISK_PER_TRADE * (rec.streak >= LOSS_STREAK ? 0.5 : 1);
   console.log(`\n== Your track record (${rec.exits.length} exits)\nwins ${rec.wins}, losses ${rec.losses}${rec.exits.length ? `, win rate ${(rec.wins / rec.exits.length * 100).toFixed(0)}%` : ''}, average win ${rec.avgWin.toFixed(2)}, average loss ${rec.avgLoss.toFixed(2)}, total ${rec.total.toFixed(2)} USDT, current losing streak ${rec.streak}`);
   rec.exits.slice(-10).forEach(e => console.log(`  ${e.time.slice(0, 16)} ${e.action}${e.trigger ? '(' + e.trigger + ')' : ''} ${e.symbol}${e.side ? ' ' + e.side : ''} pnl ${e.pnl.toFixed(2)} — ${e.reason.slice(0, 80)}`));

@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # One wallet's turn in CI: the daily review if it is due, the trader, the reviewer for any proposed entries,
 # and a hold line if the run recorded no decision. Each wallet is its own AI with its own state, log and lessons.
-#   paper/run.sh NAME STATE_DIR      (env: CLAUDE_CODE_OAUTH_TOKEN, RUN_ID; START_CASH for a new wallet)
+#   paper/run.sh NAME STATE_DIR      (env: CLAUDE_CODE_OAUTH_TOKEN, RUN_ID; MODE aggressive/steady; START_CASH for a new wallet)
+# The prompts get the wallet's mode and limits filled in by paper/prompt.js.
 # Leaves the run's summary line in summary-NAME.txt for the commit message. A failed step doesn't stop the rest.
 set -u
 NAME=$1
 export STATE_DIR=$2 PROPOSALS_FILE=$PWD/proposals-$NAME.jsonl
 rm -f "$PROPOSALS_FILE"
 mkdir -p "$STATE_DIR"
-opus() { claude -p "$(cat "$1")" --model opus --allowedTools "${@:2}"; }
+opus() { claude -p "$(node paper/prompt.js "$1")" --model opus --allowedTools "${@:2}"; }
 
 if [ -s "$STATE_DIR/log.jsonl" ] && node paper/lessons.js due; then
   echo "::group::$NAME daily review"

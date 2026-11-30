@@ -12,14 +12,15 @@
 //   node paper/trade.js hold "reason"                      (records a no-trade decision)
 //   node paper/trade.js gold buy|watch|sell "view"         (records this run's view on gold, shown on paper.html;
 //                                                           buy = a buy setup is here now, sell = bearish / would sell)
-// Enforces the rules: liquid coins only, ≤30% of portfolio per coin (futures: by margin), futures margin ≤50% in
-// total, leverage ≤5x, ≤3 trades per run. Every entry (buy, long, short) also needs:
+// Enforces the rules (the percentages and leverage come from the wallet's mode, MODES in lib.js): liquid coins only,
+// a cap per coin (futures: by margin), a cap on futures margin in total, a leverage cap, ≤3 trades per run.
+// Every entry (buy, long, short) also needs:
 //   - a stop at least 1.5× the coin's average hourly range away (gold 2×; for futures, before the liquidation price),
 //   - a take-profit at least 1.5× as far as the stop,
-//   - size such that hitting the stop loses ≤2.5% of the portfolio (half after 3 losing exits in a row),
+//   - size such that hitting the stop loses at most the mode's risk per trade (half after 3 losing exits in a row),
 //   - no buying or going long while BTC's daily trend is down, and no shorting while BTC is ≥5% above its 3-day low,
-//   - all crypto positions on the same side together lose ≤4% if every stop is hit (gold is exempt from these three),
-//   - no new entries once the portfolio is 5% down on the day, and no adding to a losing spot position,
+//   - all crypto positions on the same side within the mode's same-side risk if every stop is hit (gold is exempt from these three),
+//   - no new entries once the portfolio is down the mode's daily loss limit, and no adding to a losing spot position,
 //   - no re-entry on the same coin and side within 2 hours of a losing exit there.
 // Spot coins need ≥10M USDT of 24h volume (gold ≥1M).
 // Stops, take-profits, funding and liquidation are applied by settle (lib.js) every run.

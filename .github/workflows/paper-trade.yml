@@ -2,7 +2,8 @@
 # simulated orders through paper/trade.js. Its entries wait for a second Claude, the reviewer (paper/review.md),
 # who fills or rejects them; once a day a third pass rewrites the lessons the trader reads (paper/daily-review.md).
 # Two wallets run each time, each its own AI (paper/run.sh): 1,000 USDT at the root of the `paper` branch and
-# 50 USDT in w50/. Each keeps state.json, log.jsonl and lessons.md there. See paper/prompt.md. The dashboard is paper.html on chickenstock-xi.vercel.app (repo yinghui02/t-monitor).
+# 50 USDT in w50/. The 1,000 wallet trades in aggressive mode (target +20 USDT a day), the 50 one in steady mode
+# (MODES in paper/lib.js). Each keeps state.json, log.jsonl and lessons.md there. See paper/prompt.md. The dashboard is paper.html on chickenstock-xi.vercel.app (repo yinghui02/t-monitor).
 # GitHub drops many scheduled runs, so the beat comes from outside: cron-job.org (and a Mac launchd
 # job) call t-monitor's api/paper-tick.js, which dispatches this workflow. The cron below is a
 # fallback; a scheduled run skips itself if the bot already decided within the last 12 minutes.
@@ -40,18 +41,20 @@ jobs:
           if [ "${{ github.event_name }}" = schedule ] && [ "$age" -lt 12 ]; then echo run=false >> "$GITHUB_OUTPUT"; else echo run=true >> "$GITHUB_OUTPUT"; fi
       - run: npm install -g @anthropic-ai/claude-code
         if: steps.due.outputs.run == 'true'
-      - name: Wallet 1,000 USDT
+      - name: Wallet 1,000 USDT (aggressive, aiming for +20 USDT a day)
         if: steps.due.outputs.run == 'true'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           RUN_ID: ${{ github.run_id }}
+          MODE: aggressive
         run: paper/run.sh main "$GITHUB_WORKSPACE/state"
-      - name: Wallet 50 USDT (a second, independent AI)
+      - name: Wallet 50 USDT (a second, independent AI, steady)
         if: steps.due.outputs.run == 'true'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           RUN_ID: ${{ github.run_id }}
           START_CASH: 50
+          MODE: steady
         run: paper/run.sh w50 "$GITHUB_WORKSPACE/state/w50"
       - name: Save state
         if: steps.due.outputs.run == 'true'

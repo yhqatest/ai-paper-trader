@@ -12,23 +12,32 @@ const LOG = path.join(DIR, 'log.jsonl');
 const START_CASH = +process.env.START_CASH || 1000; // virtual USDT for a new wallet (the second wallet starts with 50); kept in state.start
 const FEE = 0.001;            // Bitget spot taker fee
 const MIN_VOLUME = 1e7;       // only coins with ≥10M USDT traded in 24h, which keeps out thin small caps
-const MAX_WEIGHT = 0.3;       // one coin ≤30% of portfolio value
+// Each wallet trades in a mode (env MODE, set per wallet in the workflow). On 2026-11-30 the owner put the 1,000 USDT
+// wallet on aggressive, chasing +20 USDT a day, and the 50 USDT one on steady. Normal is the rules before that.
+const MODES = {
+  aggressive: {label: '激进', risk: 0.05, side: 0.08, leverage: 10, futMargin: 0.8, weight: 0.5, dailyLoss: 0.1, target: 20},
+  steady: {label: '平稳', risk: 0.01, side: 0.025, leverage: 2, futMargin: 0.3, weight: 0.3, dailyLoss: 0.03, target: 0},
+  normal: {label: '标准', risk: 0.025, side: 0.04, leverage: 5, futMargin: 0.5, weight: 0.3, dailyLoss: 0.05, target: 0},
+};
+const MODE = MODES[process.env.MODE] ? process.env.MODE : 'normal', M = MODES[MODE];
+const DAILY_TARGET = M.target; // USDT a day the wallet aims for (0 = no target)
+const MAX_WEIGHT = M.weight;  // one coin ≤ this share of portfolio value
 const MAX_TRADES_PER_RUN = 3;
 // Futures: USDT-M perpetuals, isolated margin, one position per coin.
 const FUT_FEE = 0.0006;       // Bitget futures taker fee
 const MIN_FUT_VOLUME = 1e7;   // futures contracts with ≥10M USDT traded in 24h (≈50 contracts)
-const MAX_LEVERAGE = 5;
-const MAX_FUT_MARGIN = 0.5;   // all futures margin together ≤50% of portfolio value
+const MAX_LEVERAGE = M.leverage;
+const MAX_FUT_MARGIN = M.futMargin; // all futures margin together ≤ this share of portfolio value
 const MMR = 0.005;            // maintenance margin rate used for the liquidation price
 // Risk rules, partly from JakeNesler/Claude_Prophet's TRADING_RULES.md (the owner asked to learn from it).
-const RISK_PER_TRADE = 0.025; // a stopped-out entry loses ≤2.5% of the portfolio (half that after a losing streak); raised from 1.5% on 2026-11-30 at the owner's request
+const RISK_PER_TRADE = M.risk; // a stopped-out entry loses ≤ this share of the portfolio (half that after a losing streak)
 const LOSS_STREAK = 3;        // this many losing exits in a row halves the risk until a win
 const MIN_REWARD_RISK = 1.5;  // take-profit distance ≥1.5× the stop distance
 const ATR_STOP = 1.5;         // stop ≥1.5× the coin's average hourly range away, so normal swings don't hit it
 const GOLD_ATR_STOP = 2;      // gold's breakouts kept wicking back through stops at 1.5×, so it needs 2×
 const COOLDOWN_HOURS = 2;     // no re-entry on the same coin and side within 2h of a losing exit: all three instant re-entries lost
-const DAILY_LOSS_STOP = 0.05; // no new entries once the portfolio is 5% below where it started the day (UTC+8)
-const SIDE_RISK = 0.04;       // all crypto positions on one side together lose ≤4% if every stop is hit (BTC and alts move together); was 2.5%
+const DAILY_LOSS_STOP = M.dailyLoss; // no new entries once the portfolio is this far below where it started the day (UTC+8)
+const SIDE_RISK = M.side;     // all crypto positions on one side together lose ≤ this share if every stop is hit (BTC and alts move together)
 const BOUNCE_NO_SHORT = 0.05; // no new crypto shorts while BTC is ≥5% above its 3-day low: shorts into the rebound after a crash kept failing
 const LESSONS = path.join(DIR, 'lessons.md'); // the daily review's lessons, read by every run
 const GOLD = 'XAUTUSDT';      // Tether Gold, 1 token = 1 troy oz; the owner wants gold watched every run
@@ -257,7 +266,7 @@ function value(state, tk, ftk = {}) {
   return {cash: state.cash, positions, futures, total: state.cash + sum(positions) + sum(futures)};
 }
 
-module.exports = {LESSONS, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
+module.exports = {MODES, MODE, DAILY_TARGET, LESSONS, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
   RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, ATR_STOP, GOLD_ATR_STOP, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
   loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, dayStart, btcAt,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value};
