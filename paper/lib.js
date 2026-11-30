@@ -72,12 +72,13 @@ async function tickers() {
   return Object.fromEntries(all.filter(t => crypto.has(t.symbol) && +t.lastPr > 0).map(t => [t.symbol, t]));
 }
 
-// symbol → USDT-M perpetual ticker (lastPr, bidPr, askPr, markPrice, fundingRate, usdtVolume, …), crypto only
+// symbol → USDT-M perpetual ticker (lastPr, bidPr, askPr, markPrice, fundingRate, usdtVolume, …), crypto and gold only
 // (contracts on stocks and other real-world assets are marked isRwa).
 async function futuresTickers() {
   const [all, contracts] = await Promise.all([bitget('/api/v2/mix/market/tickers?productType=USDT-FUTURES'), bitget('/api/v2/mix/market/contracts?productType=USDT-FUTURES')]);
-  const crypto = new Set(contracts.filter(c => c.isRwa !== 'YES' && c.symbolStatus === 'normal' && c.symbolType === 'perpetual').map(c => c.symbol));
-  return Object.fromEntries(all.filter(t => crypto.has(t.symbol) && +t.lastPr > 0).map(t => [t.symbol, t]));
+  // Real-world-asset contracts (stock tokens and the like) are left out, except the gold one the owner wants traded.
+  const ok = new Set(contracts.filter(c => (c.isRwa !== 'YES' || c.symbol === GOLD) && c.symbolStatus === 'normal' && c.symbolType === 'perpetual').map(c => c.symbol));
+  return Object.fromEntries(all.filter(t => ok.has(t.symbol) && +t.lastPr > 0).map(t => [t.symbol, t]));
 }
 
 // symbol → {h1, h4}: price change over the last 1 and 4 hours, from hourly closes.
