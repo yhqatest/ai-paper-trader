@@ -41,7 +41,7 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
   saveState(state);
   console.log(`== BTC daily trend: ${btc.trend.toUpperCase()} (close ${btc.close}, 20-day average ${btc.sma20.toFixed(0)}, 5 days ago ${btc.sma20Before.toFixed(0)})${btc.trend === 'down' ? '\n   → buys and longs are blocked (gold excepted). Short weak coins or wait.' : ''}`);
   console.log(`   BTC is ${(btc.bounce * 100).toFixed(1)}% above its 3-day low ${btc.low3}${btc.bounce >= BOUNCE_NO_SHORT ? `\n   → new shorts are blocked (gold excepted) until BTC is within ${BOUNCE_NO_SHORT * 100}% of its 3-day low` : ''}\n`);
-  console.log(`== Portfolio (${new Date().toISOString()})\ntotal ${v.total.toFixed(2)} USDT (start ${START_CASH}, ${((v.total / START_CASH - 1) * 100).toFixed(2)}%), cash ${v.cash.toFixed(2)}`);
+  console.log(`== Portfolio (${new Date().toISOString()})\ntotal ${v.total.toFixed(2)} USDT (start ${state.start || START_CASH}, ${((v.total / (state.start || START_CASH) - 1) * 100).toFixed(2)}%), cash ${v.cash.toFixed(2)}`);
   v.positions.forEach(p => console.log(`  spot ${p.symbol} qty ${p.qty} value ${p.value.toFixed(2)} cost ${p.cost.toFixed(2)} pnl ${p.pnlPct.toFixed(2)}%`));
   v.futures.forEach(f => console.log(`  ${f.side.toUpperCase()} ${f.symbol} ${f.leverage}x qty ${f.qty} entry ${f.entry} now ${f.price} equity ${f.value.toFixed(2)} cost ${f.cost.toFixed(2)} pnl ${f.pnlPct.toFixed(2)}% stop ${f.stop} take ${f.take} liquidation ${f.liq.toPrecision(6)} funding paid ${f.funding.toFixed(4)}`));
   const today = v.total / day.total - 1;

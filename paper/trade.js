@@ -129,6 +129,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
 
   if (!futures) {
     if (amount > state.cash) fail(`现金只有 ${state.cash.toFixed(2)} USDT`);
+    if (amount < 1) fail('Bitget 现货每笔至少 1 USDT');
     const held = v.positions.find(p => p.symbol === symbol);
     if (held && held.pnlPct < 0) fail(`${symbol} 现在亏 ${held.pnlPct.toFixed(2)}%，不在亏损的仓位上加码`);
     if ((held?.value || 0) + amount > v.total * MAX_WEIGHT) fail(`${symbol} 会超过组合的 ${MAX_WEIGHT * 100}%（最多再买 ${(v.total * MAX_WEIGHT - (held?.value || 0)).toFixed(2)} USDT）`);

@@ -9,7 +9,7 @@ const path = require('path');
 const DIR = process.env.STATE_DIR || path.join(__dirname, 'state');
 const STATE = path.join(DIR, 'state.json');
 const LOG = path.join(DIR, 'log.jsonl');
-const START_CASH = 1000;      // virtual USDT
+const START_CASH = +process.env.START_CASH || 1000; // virtual USDT for a new wallet (the second wallet starts with 50); kept in state.start
 const FEE = 0.001;            // Bitget spot taker fee
 const MIN_VOLUME = 1e7;       // only coins with ≥10M USDT traded in 24h, which keeps out thin small caps
 const MAX_WEIGHT = 0.3;       // one coin ≤30% of portfolio value
@@ -34,7 +34,7 @@ const LESSONS = path.join(DIR, 'lessons.md'); // the daily review's lessons, rea
 const GOLD = 'XAUTUSDT';      // Tether Gold, 1 token = 1 troy oz; the owner wants gold watched every run
 
 function loadState() {
-  const s = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {cash: START_CASH, positions: {}, started: new Date().toISOString()};
+  const s = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {cash: START_CASH, start: START_CASH, positions: {}, started: new Date().toISOString()};
   s.futures ||= {};
   return s;
 }

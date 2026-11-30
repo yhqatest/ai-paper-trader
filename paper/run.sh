@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# One wallet's turn in CI: the daily review if it is due, the trader, the reviewer for any proposed entries,
+# and a hold line if the run recorded no decision. Each wallet is its own AI with its own state, log and lessons.
+#   paper/run.sh NAME STATE_DIR      (env: CLAUDE_CODE_OAUTH_TOKEN, RUN_ID; START_CASH for a new wallet)
+# Leaves the run's summary line in summary-NAME.txt for the commit message. A failed step doesn't stop the rest.
+set -u
+NAME=$1
+export STATE_DIR=$2 PROPOSALS_FILE=$PWD/proposals-$NAME.jsonl
+rm -f "$PROPOSALS_FILE"
+mkdir -p "$STATE_DIR"
+opus() { claude -p "$(cat "$1")" --model opus --allowedTools "${@:2}"; }
+
+if [ -s "$STATE_DIR/log.jsonl" ] && node paper/lessons.js due; then
+  echo "::group::$NAME daily review"
+  opus paper/daily-review.md "Bash(node paper/lessons.js:*)" "Bash(node paper/market.js:*)" | tee "lessons-$NAME.log"
+  echo "::endgroup::"
+fi
+
+echo "::group::$NAME trader"
+opus paper/prompt.md "Bash(node paper/market.js:*)" "Bash(node paper/trade.js:*)" "WebSearch" "WebFetch" | tee "claude-$NAME.log"
+echo "::endgroup::"
+
+if [ -s "$PROPOSALS_FILE" ]; then
+  echo "::group::$NAME reviewer"
+  opus paper/review.md "Bash(node paper/review.js:*)" "Bash(node paper/market.js:*)" | tee "review-$NAME.log"
+  echo "::endgroup::"
+  # Anything the reviewer left undecided is dropped, and logged so the trader knows.
+  node -e '
+    const fs = require("fs"), {appendLog} = require("./paper/lib");
+    for (const p of fs.readFileSync(process.env.PROPOSALS_FILE, "utf8").trim().split("\n").filter(Boolean).map(JSON.parse))
+      if (p.decided !== "approve" && p.decided !== "reject")
+        appendLog({action: "rejected", symbol: p.symbol, side: p.argv[0] === "short" ? "short" : "long", reason: `审核没有处理，作废（原计划：${p.argv.at(-1)}）`});'
+fi
+
+# The prompt asks for a last line starting with 总结：; fall back to the last line if it is missing.
+SUMMARY=$(grep '总结：' "claude-$NAME.log" | tail -1 | sed 's/.*总结：[[:space:]]*//')
+[ -n "$SUMMARY" ] || SUMMARY=$(grep -v '^[[:space:]]*$' "claude-$NAME.log" | tail -1)
+REVIEW=$(grep -h '审核：' "review-$NAME.log" 2>/dev/null | tail -1 | sed 's/.*审核：[[:space:]]*//')
+[ -z "$REVIEW" ] || SUMMARY="$SUMMARY ｜审核：$REVIEW"
+# A run that decided nothing on record (Claude sometimes forgets `trade.js hold`) still gets a hold line.
+SUMMARY="$SUMMARY" node -e '
+  const {readLog, appendLog} = require("./paper/lib"), run = process.env.RUN_ID;
+  if (!readLog().some(e => e.run === run && e.action !== "gold")) appendLog({action: "hold", reason: process.env.SUMMARY || "这一轮没有记录决定"});'
+echo "$SUMMARY" > "summary-$NAME.txt"
