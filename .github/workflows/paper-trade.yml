@@ -1,14 +1,15 @@
-# AI paper trading every 30 minutes: Claude reads Bitget market data (paper/market.js), decides, and places
-# simulated orders through paper/trade.js. State and the decision log live on the `paper` branch.
-# See paper/prompt.md. The dashboard is paper.html on chickenstock-xi.vercel.app (repo yinghui02/t-monitor).
+# AI paper trading every 15 minutes: Claude reads Bitget market data (paper/market.js), decides, and places
+# simulated orders through paper/trade.js. Its entries wait for a second Claude, the reviewer (paper/review.md),
+# who fills or rejects them; once a day a third pass rewrites the lessons the trader reads (paper/daily-review.md).
+# State, the decision log and lessons.md live on the `paper` branch. See paper/prompt.md. The dashboard is paper.html on chickenstock-xi.vercel.app (repo yinghui02/t-monitor).
 # GitHub drops many scheduled runs, so the beat comes from outside: cron-job.org (and a Mac launchd
 # job) call t-monitor's api/paper-tick.js, which dispatches this workflow. The cron below is a
-# fallback; a scheduled run skips itself if the bot already decided within the last 25 minutes.
+# fallback; a scheduled run skips itself if the bot already decided within the last 12 minutes.
 # This repo is public so Actions minutes are free. Secret: CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`).
 name: paper-trade
 on:
   schedule:
-    - cron: '10,40 * * * *'
+    - cron: '5,20,35,50 * * * *'
   workflow_dispatch:
 concurrency: paper-trade
 permissions:
@@ -16,7 +17,7 @@ permissions:
 jobs:
   trade:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -35,24 +36,54 @@ jobs:
           last=$(tail -1 state/log.jsonl 2>/dev/null | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")||"{}").time||0')
           age=$(node -pe "Math.round((Date.now() - new Date('$last')) / 60000)")
           echo "Last decision ${age} min ago"
-          if [ "${{ github.event_name }}" = schedule ] && [ "$age" -lt 25 ]; then echo run=false >> "$GITHUB_OUTPUT"; else echo run=true >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ github.event_name }}" = schedule ] && [ "$age" -lt 12 ]; then echo run=false >> "$GITHUB_OUTPUT"; else echo run=true >> "$GITHUB_OUTPUT"; fi
       - run: npm install -g @anthropic-ai/claude-code
         if: steps.due.outputs.run == 'true'
+      - name: Daily review (rewrites lessons.md once a day)
+        if: steps.due.outputs.run == 'true'
+        continue-on-error: true
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          STATE_DIR: ${{ github.workspace }}/state
+        run: |
+          node paper/lessons.js due || exit 0
+          claude -p "$(cat paper/daily-review.md)" --model opus \
+            --allowedTools "Bash(node paper/lessons.js:*)" "Bash(node paper/market.js:*)" | tee lessons.log
       - name: Claude trades
         if: steps.due.outputs.run == 'true'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           STATE_DIR: ${{ github.workspace }}/state
           RUN_ID: ${{ github.run_id }}
+          PROPOSALS_FILE: ${{ github.workspace }}/proposals.jsonl
         run: |
           claude -p "$(cat paper/prompt.md)" --model opus \
             --allowedTools "Bash(node paper/market.js:*)" "Bash(node paper/trade.js:*)" "WebSearch" "WebFetch" | tee claude.log
+      - name: Reviewer approves or rejects the entries
+        if: steps.due.outputs.run == 'true' && hashFiles('proposals.jsonl') != ''
+        continue-on-error: true
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          STATE_DIR: ${{ github.workspace }}/state
+          RUN_ID: ${{ github.run_id }}
+          PROPOSALS_FILE: ${{ github.workspace }}/proposals.jsonl
+        run: |
+          claude -p "$(cat paper/review.md)" --model opus \
+            --allowedTools "Bash(node paper/review.js:*)" "Bash(node paper/market.js:*)" | tee review.log
+          # Anything the reviewer left undecided is dropped, and logged so the trader knows.
+          node -e '
+            const fs = require("fs"), {appendLog} = require("./paper/lib");
+            for (const p of fs.readFileSync(process.env.PROPOSALS_FILE, "utf8").trim().split("\n").filter(Boolean).map(JSON.parse))
+              if (p.decided !== "approve" && p.decided !== "reject")
+                appendLog({action: "rejected", symbol: p.symbol, side: p.argv[0] === "short" ? "short" : "long", reason: `审核没有处理，作废（原计划：${p.argv.at(-1)}）`});'
       - name: Save state
         if: steps.due.outputs.run == 'true'
         run: |
           # The prompt asks for a last line starting with 总结：; fall back to the last line if it is missing.
           SUMMARY=$(grep '总结：' claude.log | tail -1 | sed 's/.*总结：[[:space:]]*//')
           [ -n "$SUMMARY" ] || SUMMARY=$(grep -v '^[[:space:]]*$' claude.log | tail -1)
+          REVIEW=$(grep -h '审核：' review.log 2>/dev/null | tail -1 | sed 's/.*审核：[[:space:]]*//')
+          [ -z "$REVIEW" ] || SUMMARY="$SUMMARY ｜审核：$REVIEW"
           cd state
           git config user.name yhqatest
           git config user.email 288525779+yhqatest@users.noreply.github.com

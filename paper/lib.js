@@ -21,15 +21,16 @@ const MAX_LEVERAGE = 5;
 const MAX_FUT_MARGIN = 0.5;   // all futures margin together ≤50% of portfolio value
 const MMR = 0.005;            // maintenance margin rate used for the liquidation price
 // Risk rules, partly from JakeNesler/Claude_Prophet's TRADING_RULES.md (the owner asked to learn from it).
-const RISK_PER_TRADE = 0.015; // a stopped-out entry loses ≤1.5% of the portfolio (half that after a losing streak)
+const RISK_PER_TRADE = 0.025; // a stopped-out entry loses ≤2.5% of the portfolio (half that after a losing streak); raised from 1.5% on 2026-11-30 at the owner's request
 const LOSS_STREAK = 3;        // this many losing exits in a row halves the risk until a win
 const MIN_REWARD_RISK = 1.5;  // take-profit distance ≥1.5× the stop distance
 const ATR_STOP = 1.5;         // stop ≥1.5× the coin's average hourly range away, so normal swings don't hit it
 const GOLD_ATR_STOP = 2;      // gold's breakouts kept wicking back through stops at 1.5×, so it needs 2×
 const COOLDOWN_HOURS = 2;     // no re-entry on the same coin and side within 2h of a losing exit: all three instant re-entries lost
 const DAILY_LOSS_STOP = 0.05; // no new entries once the portfolio is 5% below where it started the day (UTC+8)
-const SIDE_RISK = 0.025;      // all crypto positions on one side together lose ≤2.5% if every stop is hit (BTC and alts move together)
+const SIDE_RISK = 0.04;       // all crypto positions on one side together lose ≤4% if every stop is hit (BTC and alts move together); was 2.5%
 const BOUNCE_NO_SHORT = 0.05; // no new crypto shorts while BTC is ≥5% above its 3-day low: shorts into the rebound after a crash kept failing
+const LESSONS = path.join(DIR, 'lessons.md'); // the daily review's lessons, read by every run
 const GOLD = 'XAUTUSDT';      // Tether Gold, 1 token = 1 troy oz; the owner wants gold watched every run
 
 function loadState() {
@@ -256,7 +257,7 @@ function value(state, tk, ftk = {}) {
   return {cash: state.cash, positions, futures, total: state.cash + sum(positions) + sum(futures)};
 }
 
-module.exports = {GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
+module.exports = {LESSONS, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
   RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, ATR_STOP, GOLD_ATR_STOP, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
   loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, dayStart, btcAt,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value};

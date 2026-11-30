@@ -16,13 +16,16 @@
 // total, leverage ≤5x, ≤3 trades per run. Every entry (buy, long, short) also needs:
 //   - a stop at least 1.5× the coin's average hourly range away (gold 2×; for futures, before the liquidation price),
 //   - a take-profit at least 1.5× as far as the stop,
-//   - size such that hitting the stop loses ≤1.5% of the portfolio (half after 3 losing exits in a row),
+//   - size such that hitting the stop loses ≤2.5% of the portfolio (half after 3 losing exits in a row),
 //   - no buying or going long while BTC's daily trend is down, and no shorting while BTC is ≥5% above its 3-day low,
-//   - all crypto positions on the same side together lose ≤2.5% if every stop is hit (gold is exempt from these three),
+//   - all crypto positions on the same side together lose ≤4% if every stop is hit (gold is exempt from these three),
 //   - no new entries once the portfolio is 5% down on the day, and no adding to a losing spot position,
 //   - no re-entry on the same coin and side within 2 hours of a losing exit there.
 // Spot coins need ≥10M USDT of 24h volume (gold ≥1M).
 // Stops, take-profits, funding and liquidation are applied by settle (lib.js) every run.
+// With PROPOSALS_FILE set (the trader's pass in CI), an entry that passes every rule is queued there instead of
+// filled, and a second AI approves or rejects it afterwards (paper/review.js). Exits and stop moves happen at once.
+const fs = require('fs');
 const {GOLD, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
   RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
   loadState, saveState, readLog, appendLog, tickers, futuresTickers, hourlyAtr, atrStop, recentLoss, btcTrend, record, dayStart,
@@ -32,6 +35,8 @@ const fail = msg => { console.error('REJECTED: ' + msg); process.exit(1); };
 const TRADES = ['buy', 'sell', 'long', 'short', 'close'];
 const USAGE = '用法: buy SYMBOL USDT STOP TAKE "reason" | sell SYMBOL PERCENT "reason" | long/short SYMBOL MARGIN LEVERAGE STOP TAKE "reason" | close SYMBOL PERCENT "reason" | stops SYMBOL STOP TAKE "reason" | hold "reason" | gold buy|watch|sell "view"';
 const fmt = v => (+v).toPrecision(6);
+const PROPOSALS = process.env.PROPOSALS_FILE;
+const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(PROPOSALS, 'utf8').trim().split('\n').filter(Boolean).length : 0;
 
 (async () => {
   const [action, ...args] = process.argv.slice(2);
@@ -45,7 +50,7 @@ const fmt = v => (+v).toPrecision(6);
   const symbol = args[0];
   if (![...TRADES, 'stops'].includes(action) || !/^[A-Z0-9]+USDT$/.test(symbol || '')) fail(USAGE);
   const run = process.env.RUN_ID || 'local';
-  if (action !== 'stops' && readLog().filter(e => e.run === run && TRADES.includes(e.action) && !e.trigger).length >= MAX_TRADES_PER_RUN) fail(`每次最多 ${MAX_TRADES_PER_RUN} 笔交易`);
+  if (action !== 'stops' && readLog().filter(e => e.run === run && TRADES.includes(e.action) && !e.trigger).length + proposals() >= MAX_TRADES_PER_RUN) fail(`每次最多 ${MAX_TRADES_PER_RUN} 笔交易`);
 
   const state = loadState();
   // Settle first so a stop or liquidation since the last check can't be traded around.
@@ -127,6 +132,7 @@ const fmt = v => (+v).toPrecision(6);
     const held = v.positions.find(p => p.symbol === symbol);
     if (held && held.pnlPct < 0) fail(`${symbol} 现在亏 ${held.pnlPct.toFixed(2)}%，不在亏损的仓位上加码`);
     if ((held?.value || 0) + amount > v.total * MAX_WEIGHT) fail(`${symbol} 会超过组合的 ${MAX_WEIGHT * 100}%（最多再买 ${(v.total * MAX_WEIGHT - (held?.value || 0)).toFixed(2)} USDT）`);
+    if (PROPOSALS) return propose(symbol, loss);
     const qty = amount * (1 - FEE) / price, p = state.positions[symbol] || {qty: 0, cost: 0};
     state.positions[symbol] = {qty: p.qty + qty, cost: p.cost + amount, stop, take, checked: new Date().toISOString()};
     state.cash -= amount;
@@ -146,9 +152,15 @@ const fmt = v => (+v).toPrecision(6);
   const pos = {side: action, qty: exposure / price, entry: price, margin: amount, cost: amount + fee, leverage, stop, take, funding: 0, opened: now, checked: now};
   const liq = liqPrice(pos);
   if (long ? stop <= liq : stop >= liq) fail(`止损 ${stop} 在强平价 ${fmt(liq)} 之外，降低杠杆或把止损挪近`);
+  if (PROPOSALS) return propose(symbol, loss);
   state.futures[symbol] = pos;
   state.cash -= amount + fee;
   saveState(state);
   appendLog({action, symbol, price, qty: pos.qty, leverage, margin: amount, usdt: exposure, fee, stop, take, liq, reason});
   console.log(`OK ${action} ${pos.qty} ${symbol} @ ${price}, ${leverage}x, margin ${amount} USDT, liquidation ${fmt(liq)}, risk ${loss.toFixed(2)} USDT`);
 })().catch(e => fail(e.message));
+
+function propose(symbol, loss) {
+  fs.appendFileSync(PROPOSALS, JSON.stringify({time: new Date().toISOString(), argv: process.argv.slice(2), symbol, risk: loss}) + '\n');
+  console.log(`OK proposed: passes every rule (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run and fills it at the price then, or rejects it.`);
+}

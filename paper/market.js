@@ -1,10 +1,12 @@
 // What the AI trader looks at each run.
 //   node paper/market.js           → settles positions (stops, take-profits, funding, liquidation), then BTC's daily
-//                                    trend, portfolio, today's P&L, your track record and risk budget, recent decisions,
+//                                    trend, portfolio, today's P&L, your track record and risk budget, the daily review's
+//                                    lessons, recent decisions (including entries the reviewer rejected),
 //                                    BTC/ETH/gold, top movers (1h, 4h, 24h) and volume among liquid coins, futures funding
 //   node paper/market.js SOLUSDT   → that coin's 24h stats, hourly range (for the stop), its perpetual (mark, funding),
 //                                    last 48 hourly and 30 daily candles
-const {GOLD, MIN_VOLUME, MIN_FUT_VOLUME, START_CASH, RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
+const fs = require('fs');
+const {LESSONS, GOLD, MIN_VOLUME, MIN_FUT_VOLUME, START_CASH, RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
   loadState, saveState, readLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, dayStart, openRisk, settle, value} = require('./lib');
 
 const pct = (v, d = 2) => `${(+v * 100).toFixed(d)}%`;
@@ -52,6 +54,7 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
   console.log(`same-side cap ${cap.toFixed(2)} USDT (${SIDE_RISK * 100}%, gold excepted): longs already risk ${open.long.toFixed(2)}, shorts ${open.short.toFixed(2)} → room for ${Math.max(0, cap - open.long).toFixed(2)} more long risk, ${Math.max(0, cap - open.short).toFixed(2)} more short risk`);
   const log = readLog(), cooling = [...new Set(log.filter(e => e.symbol).map(e => e.symbol))].flatMap(s => ['long', 'short'].map(side => [s, side, recentLoss(log, s, side)])).filter(c => c[2]);
   if (cooling.length) console.log(`cooldown (losing exit < 2h ago, same coin and side blocked): ${cooling.map(([s, side, e]) => `${s} ${side} until ${new Date(Date.parse(e.time) + 2 * 3600000).toISOString().slice(11, 16)} UTC`).join(', ')}`);
+  if (fs.existsSync(LESSONS)) console.log(`\n== Lessons from your daily review (follow them unless the market clearly changed)\n${fs.readFileSync(LESSONS, 'utf8').replace(/^<!--.*-->\n/, '').trim()}`);
   console.log('\n== Your last 10 decisions');
   readLog().filter(e => e.action !== 'gold').slice(-10).forEach(e => console.log(`  ${e.time.slice(0, 16)} ${e.action} ${e.symbol || ''}${e.leverage ? ' ' + e.leverage + 'x' : ''} ${e.usdt ? e.usdt.toFixed(2) + ' USDT' : ''}${e.pnl != null ? ' pnl ' + e.pnl.toFixed(2) : ''} — ${e.reason}`));
   const liquid = Object.values(tk).filter(t => +t.usdtVolume >= MIN_VOLUME);
