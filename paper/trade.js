@@ -14,17 +14,18 @@
 //                                                           buy = a buy setup is here now, sell = bearish / would sell)
 // Enforces the rules: liquid coins only, ≤30% of portfolio per coin (futures: by margin), futures margin ≤50% in
 // total, leverage ≤5x, ≤3 trades per run. Every entry (buy, long, short) also needs:
-//   - a stop at least 1.5× the coin's average hourly range away (and, for futures, before the liquidation price),
+//   - a stop at least 1.5× the coin's average hourly range away (gold 2×; for futures, before the liquidation price),
 //   - a take-profit at least 1.5× as far as the stop,
 //   - size such that hitting the stop loses ≤1.5% of the portfolio (half after 3 losing exits in a row),
 //   - no buying or going long while BTC's daily trend is down, and no shorting while BTC is ≥5% above its 3-day low,
 //   - all crypto positions on the same side together lose ≤2.5% if every stop is hit (gold is exempt from these three),
-//   - no new entries once the portfolio is 5% down on the day, and no adding to a losing spot position.
+//   - no new entries once the portfolio is 5% down on the day, and no adding to a losing spot position,
+//   - no re-entry on the same coin and side within 2 hours of a losing exit there.
 // Spot coins need ≥10M USDT of 24h volume (gold ≥1M).
 // Stops, take-profits, funding and liquidation are applied by settle (lib.js) every run.
 const {GOLD, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
-  RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, ATR_STOP, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
-  loadState, saveState, readLog, appendLog, tickers, futuresTickers, hourlyAtr, btcTrend, record, dayStart,
+  RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
+  loadState, saveState, readLog, appendLog, tickers, futuresTickers, hourlyAtr, atrStop, recentLoss, btcTrend, record, dayStart,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value} = require('./lib');
 
 const fail = msg => { console.error('REJECTED: ' + msg); process.exit(1); };
@@ -96,6 +97,8 @@ const fmt = v => (+v).toPrecision(6);
   const day = dayStart(state, v.total);
   saveState(state);
   if (v.total < day.total * (1 - DAILY_LOSS_STOP)) fail(`今天已经亏了 ${((1 - v.total / day.total) * 100).toFixed(1)}%（从 ${day.total.toFixed(2)} 到 ${v.total.toFixed(2)}），今天不再开新仓`);
+  const lost = recentLoss(readLog(), symbol, long ? 'long' : 'short');
+  if (lost) fail(`${symbol} ${new Date(lost.time).toISOString().slice(11, 16)}（UTC）刚${long ? '多单' : '空单'}亏损出场（${lost.pnl.toFixed(2)} USDT），${COOLDOWN_HOURS} 小时内不再开同方向的仓；之前止损后马上重进的三笔全亏了，等新的结构出来再说`);
   if (symbol !== GOLD) {
     const btc = await btcTrend();
     if (long && btc.trend === 'down') fail(`比特币日线是下跌趋势（${fmt(btc.close)} 低于正在下降的 20 日均线 ${fmt(btc.sma20)}），不做多；可以做空弱势币，或等比特币站回 20 日均线`);
@@ -105,8 +108,8 @@ const fmt = v => (+v).toPrecision(6);
   const minVolume = futures ? MIN_FUT_VOLUME : symbol === GOLD ? 1e6 : MIN_VOLUME;
   if (+t.usdtVolume < minVolume) fail(`${symbol} 24h 成交额 ${(+t.usdtVolume / 1e6).toFixed(1)}M < ${minVolume / 1e6}M USDT`);
   if (long ? !(stop < price && take > price) : !(stop > price && take < price)) fail(`${action} 的止损要在现价 ${price} ${long ? '下方' : '上方'}，止盈在${long ? '上方' : '下方'}`);
-  const risk = Math.abs(price - stop), atr = await hourlyAtr(symbol, futures);
-  if (risk < ATR_STOP * atr) fail(`止损离现价只有 ${fmt(risk)}（${(risk / price * 100).toFixed(2)}%），小于 ${ATR_STOP} 倍小时平均波动 ${fmt(ATR_STOP * atr)}（${(ATR_STOP * atr / price * 100).toFixed(2)}%），正常波动就会打到；止损放远一点、仓位缩小`);
+  const risk = Math.abs(price - stop), atr = await hourlyAtr(symbol, futures), mult = atrStop(symbol);
+  if (risk < mult * atr) fail(`止损离现价只有 ${fmt(risk)}（${(risk / price * 100).toFixed(2)}%），小于 ${mult} 倍小时平均波动 ${fmt(mult * atr)}（${(mult * atr / price * 100).toFixed(2)}%），正常波动就会打到；止损放远一点、仓位缩小`);
   if (Math.abs(take - price) < MIN_REWARD_RISK * risk) fail(`止盈距离 ${fmt(Math.abs(take - price))} 不到止损距离 ${fmt(risk)} 的 ${MIN_REWARD_RISK} 倍，赚亏比不够`);
   const {streak} = record(readLog()), budget = v.total * RISK_PER_TRADE * (streak >= LOSS_STREAK ? 0.5 : 1);
   const loss = exposure * risk / price + fee * 2;

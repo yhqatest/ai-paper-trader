@@ -4,8 +4,8 @@
 //                                    BTC/ETH/gold, top movers (1h, 4h, 24h) and volume among liquid coins, futures funding
 //   node paper/market.js SOLUSDT   → that coin's 24h stats, hourly range (for the stop), its perpetual (mark, funding),
 //                                    last 48 hourly and 30 daily candles
-const {GOLD, MIN_VOLUME, MIN_FUT_VOLUME, START_CASH, RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, ATR_STOP, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
-  loadState, saveState, readLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, btcTrend, record, dayStart, openRisk, settle, value} = require('./lib');
+const {GOLD, MIN_VOLUME, MIN_FUT_VOLUME, START_CASH, RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
+  loadState, saveState, readLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, dayStart, openRisk, settle, value} = require('./lib');
 
 const pct = (v, d = 2) => `${(+v * 100).toFixed(d)}%`;
 let ch = {};
@@ -21,8 +21,8 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
       ch = await recentChanges([sym]);
       console.log(row(t), `\nhigh24 ${t.high24h} low24 ${t.low24h} bid ${t.bidPr} ask ${t.askPr}`);
     } else console.log(`${sym}: no spot pair, perpetual only`);
-    const atr = await hourlyAtr(sym, !t), last = +(t || f).lastPr;
-    console.log(`average hourly range (24h) ${atr.toPrecision(4)} = ${(atr / last * 100).toFixed(2)}% → stop at least ${(ATR_STOP * atr).toPrecision(4)} (${(ATR_STOP * atr / last * 100).toFixed(2)}%) away, take-profit at least ${MIN_REWARD_RISK}× the stop distance`);
+    const atr = await hourlyAtr(sym, !t), last = +(t || f).lastPr, mult = atrStop(sym);
+    console.log(`average hourly range (24h) ${atr.toPrecision(4)} = ${(atr / last * 100).toFixed(2)}% → stop at least ${mult}× = ${(mult * atr).toPrecision(4)} (${(mult * atr / last * 100).toFixed(2)}%) away, take-profit at least ${MIN_REWARD_RISK}× the stop distance`);
     console.log(f ? `perpetual: last ${f.lastPr} mark ${f.markPrice} bid ${f.bidPr} ask ${f.askPr} funding ${pct(f.fundingRate, 4)}/period vol ${(+f.usdtVolume / 1e6).toFixed(1)}M USDT${+f.usdtVolume < MIN_FUT_VOLUME ? ' (too thin to trade)' : ''}` : 'perpetual: none');
     if (!t) return;
     const candles = await bitget(`/api/v2/spot/market/candles?symbol=${sym}&granularity=1h&limit=48`);
@@ -50,6 +50,8 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
   console.log(`risk budget per entry: ${budget.toFixed(2)} USDT if the stop is hit${rec.streak >= LOSS_STREAK ? ` (halved: ${rec.streak} losses in a row)` : ''}`);
   const open = openRisk(state), cap = v.total * SIDE_RISK;
   console.log(`same-side cap ${cap.toFixed(2)} USDT (${SIDE_RISK * 100}%, gold excepted): longs already risk ${open.long.toFixed(2)}, shorts ${open.short.toFixed(2)} → room for ${Math.max(0, cap - open.long).toFixed(2)} more long risk, ${Math.max(0, cap - open.short).toFixed(2)} more short risk`);
+  const log = readLog(), cooling = [...new Set(log.filter(e => e.symbol).map(e => e.symbol))].flatMap(s => ['long', 'short'].map(side => [s, side, recentLoss(log, s, side)])).filter(c => c[2]);
+  if (cooling.length) console.log(`cooldown (losing exit < 2h ago, same coin and side blocked): ${cooling.map(([s, side, e]) => `${s} ${side} until ${new Date(Date.parse(e.time) + 2 * 3600000).toISOString().slice(11, 16)} UTC`).join(', ')}`);
   console.log('\n== Your last 10 decisions');
   readLog().filter(e => e.action !== 'gold').slice(-10).forEach(e => console.log(`  ${e.time.slice(0, 16)} ${e.action} ${e.symbol || ''}${e.leverage ? ' ' + e.leverage + 'x' : ''} ${e.usdt ? e.usdt.toFixed(2) + ' USDT' : ''}${e.pnl != null ? ' pnl ' + e.pnl.toFixed(2) : ''} — ${e.reason}`));
   const liquid = Object.values(tk).filter(t => +t.usdtVolume >= MIN_VOLUME);

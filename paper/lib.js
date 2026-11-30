@@ -25,6 +25,8 @@ const RISK_PER_TRADE = 0.015; // a stopped-out entry loses ≤1.5% of the portfo
 const LOSS_STREAK = 3;        // this many losing exits in a row halves the risk until a win
 const MIN_REWARD_RISK = 1.5;  // take-profit distance ≥1.5× the stop distance
 const ATR_STOP = 1.5;         // stop ≥1.5× the coin's average hourly range away, so normal swings don't hit it
+const GOLD_ATR_STOP = 2;      // gold's breakouts kept wicking back through stops at 1.5×, so it needs 2×
+const COOLDOWN_HOURS = 2;     // no re-entry on the same coin and side within 2h of a losing exit: all three instant re-entries lost
 const DAILY_LOSS_STOP = 0.05; // no new entries once the portfolio is 5% below where it started the day (UTC+8)
 const SIDE_RISK = 0.025;      // all crypto positions on one side together lose ≤2.5% if every stop is hit (BTC and alts move together)
 const BOUNCE_NO_SHORT = 0.05; // no new crypto shorts while BTC is ≥5% above its 3-day low: shorts into the rebound after a crash kept failing
@@ -89,6 +91,15 @@ async function hourlyAtr(symbol, futures) {
   const c = k.sort((a, b) => a[0] - b[0]).map(x => x.slice(1, 5).map(Number));
   const tr = c.slice(1).map(([, h, l], i) => Math.max(h - l, Math.abs(h - c[i][3]), Math.abs(l - c[i][3])));
   return tr.reduce((a, b) => a + b, 0) / tr.length;
+}
+
+// How far the stop must be, in multiples of the hourly range, for this coin.
+const atrStop = symbol => symbol === GOLD ? GOLD_ATR_STOP : ATR_STOP;
+
+// The most recent losing exit on this coin and side (spot sells count as long) within the cooldown, if any.
+function recentLoss(log, symbol, side, now = Date.now()) {
+  return log.filter(e => e.symbol === symbol && e.pnl != null && e.pnl <= 0 && (e.action === 'sell' ? 'long' : e.side) === side
+    && ['sell', 'close', 'liquidated'].includes(e.action) && now - Date.parse(e.time) < COOLDOWN_HOURS * 3600000).pop();
 }
 
 // BTC's daily trend: down = below a falling 20-day average, up = above a rising one, otherwise sideways.
@@ -246,6 +257,6 @@ function value(state, tk, ftk = {}) {
 }
 
 module.exports = {GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
-  RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, ATR_STOP, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
-  loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, btcTrend, record, dayStart, btcAt,
+  RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, ATR_STOP, GOLD_ATR_STOP, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
+  loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, dayStart, btcAt,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value};

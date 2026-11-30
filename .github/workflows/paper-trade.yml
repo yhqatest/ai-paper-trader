@@ -50,7 +50,9 @@ jobs:
       - name: Save state
         if: steps.due.outputs.run == 'true'
         run: |
-          SUMMARY=$(grep -v '^[[:space:]]*$' claude.log | tail -1)
+          # The prompt asks for a last line starting with 总结：; fall back to the last line if it is missing.
+          SUMMARY=$(grep '总结：' claude.log | tail -1 | sed 's/.*总结：[[:space:]]*//')
+          [ -n "$SUMMARY" ] || SUMMARY=$(grep -v '^[[:space:]]*$' claude.log | tail -1)
           cd state
           git config user.name yhqatest
           git config user.email 288525779+yhqatest@users.noreply.github.com
