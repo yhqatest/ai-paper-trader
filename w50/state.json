@@ -1,9 +1,23 @@
 {
-  "cash": 50,
+  "cash": 36.9844,
   "start": 50,
   "positions": {},
   "started": "2026-11-30T03:03:07.297Z",
-  "futures": {},
+  "futures": {
+    "BTCUSDT": {
+      "side": "short",
+      "qty": 0.00042914062938424925,
+      "entry": 60586.2,
+      "margin": 13,
+      "cost": 13.0156,
+      "leverage": 2,
+      "stop": 61550,
+      "take": 58700,
+      "funding": 0,
+      "opened": "2026-12-01T14:02:51.696Z",
+      "checked": "2026-12-01T14:02:51.696Z"
+    }
+  },
   "day": {
     "date": "2026-12-01",
     "total": 50
