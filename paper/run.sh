@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One wallet's turn in CI: the daily review if it is due, the trader, the reviewer for any proposed entries,
+# One wallet's turn in CI: the daily review if it is due, armed orders whose trigger closed (paper/orders.js), the trader, the reviewer for any proposed entries,
 # and a hold line if the run recorded no decision. Each wallet is its own AI with its own state, log and lessons.
 #   paper/run.sh NAME STATE_DIR      (env: CLAUDE_CODE_OAUTH_TOKEN, RUN_ID; MODE aggressive/steady; START_CASH for a new wallet)
 # The prompts get the wallet's mode and limits filled in by paper/prompt.js.
@@ -17,6 +17,10 @@ if [ -s "$STATE_DIR/log.jsonl" ] && node paper/lessons.js due; then
   echo "::endgroup::"
 fi
 
+echo "::group::$NAME orders"
+node paper/orders.js
+echo "::endgroup::"
+
 echo "::group::$NAME trader"
 opus paper/prompt.md "Bash(node paper/market.js:*)" "Bash(node paper/trade.js:*)" "WebSearch" "WebFetch" | tee "claude-$NAME.log"
 echo "::endgroup::"
@@ -30,7 +34,7 @@ if [ -s "$PROPOSALS_FILE" ]; then
     const fs = require("fs"), {appendLog} = require("./paper/lib");
     for (const p of fs.readFileSync(process.env.PROPOSALS_FILE, "utf8").trim().split("\n").filter(Boolean).map(JSON.parse))
       if (p.decided !== "approve" && p.decided !== "reject")
-        appendLog({action: "rejected", symbol: p.symbol, side: p.argv[0] === "short" ? "short" : "long", reason: `审核没有处理，作废（原计划：${p.argv.at(-1)}）`});'
+        appendLog({action: "rejected", symbol: p.symbol, side: p.side || (p.argv[0] === "short" ? "short" : "long"), reason: `审核没有处理，作废（原计划：${p.argv.at(-1)}）`});'
 fi
 
 # The prompt asks for a last line starting with 总结：; fall back to the last line if it is missing.

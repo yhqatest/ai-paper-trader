@@ -35,6 +35,16 @@ const LOSS_STREAK = 3;        // this many losing exits in a row halves the risk
 const MIN_REWARD_RISK = 1.5;  // take-profit distance ≥1.5× the stop distance
 const ATR_STOP = 1.5;         // stop ≥1.5× the coin's average hourly range away, so normal swings don't hit it
 const GOLD_ATR_STOP = 2;      // gold's breakouts kept wicking back through stops at 1.5×, so it needs 2×
+// Gold is exempt from the BTC rules, so it became where the bot went when crypto was blocked: 2 wins in 8, −33 USDT
+// by 12-02, the last two 5x shorts −31.7. Until it earns more, gold trades at half the risk and ≤3x.
+const GOLD_RISK = 0.5;        // gold's risk per trade = this × the mode's
+const GOLD_MAX_LEVERAGE = 3;
+const SCRATCH = 0.002;        // a losing exit smaller than this share of the starting cash (a stop moved to break-even) doesn't count toward a losing streak
+const STALL_HOURS = 3;        // BTC's rebound counts as stalled once its 12-hour high is this many closed hours old…
+const STALL_DROP = 0.01;      // …and the last hourly close is at least this far below that high
+// Orders: an entry that fills on its own once an hourly candle closes past a level (paper/orders.js, every run).
+const MAX_ORDERS = 3;         // armed at once per wallet
+const ORDER_HOURS = 12;       // an order not triggered by then is dropped
 const COOLDOWN_HOURS = 2;     // no re-entry on the same coin and side within 2h of a losing exit: all three instant re-entries lost
 const DAILY_LOSS_STOP = M.dailyLoss; // no new entries once the portfolio is this far below where it started the day (UTC+8)
 const SIDE_RISK = M.side;     // all crypto positions on one side together lose ≤ this share if every stop is hit (BTC and alts move together)
@@ -45,6 +55,7 @@ const GOLD = 'XAUTUSDT';      // Tether Gold, 1 token = 1 troy oz; the owner wan
 function loadState() {
   const s = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {cash: START_CASH, start: START_CASH, positions: {}, started: new Date().toISOString()};
   s.futures ||= {};
+  s.orders ||= [];
   return s;
 }
 function saveState(s) {
@@ -121,7 +132,13 @@ async function btcTrend() {
   const close = c.at(-1), now = sma(c.length), before = sma(c.length - 5);
   const trend = close < now && now < before ? 'down' : close > now && now > before ? 'up' : 'sideways';
   const low3 = Math.min(...k.slice(-3).map(x => +x[3]));
-  return {trend, close, sma20: now, sma20Before: before, low3, bounce: close / low3 - 1};
+  // Stalled rebound: the high of the last 12 closed hours is ≥3 hours old and the last close is ≥1% under it.
+  // Then shorts are allowed again even ≥5% off the low: the lower-highs short from the top of the range is the one
+  // the bot kept writing down and missing (12-01, about +19).
+  const h = (await bitget('/api/v2/spot/market/candles?symbol=BTCUSDT&granularity=1h&limit=13')).sort((a, b) => a[0] - b[0]).slice(0, -1);
+  const highs = h.map(x => +x[2]), high12 = Math.max(...highs), age = highs.length - 1 - highs.lastIndexOf(high12), last = +h.at(-1)[4];
+  const stalled = age >= STALL_HOURS && last <= high12 * (1 - STALL_DROP);
+  return {trend, close, sma20: now, sma20Before: before, low3, bounce: close / low3 - 1, high12, high12Age: age, stalled};
 }
 
 // The bot's record from its exits (spot sells, futures closes, liquidations): win rate, average win and loss,
@@ -132,6 +149,24 @@ function record(log) {
   let streak = 0;
   for (let i = exits.length - 1; i >= 0 && exits[i].pnl <= 0; i--) streak++;
   return {exits, wins: wins.length, losses: losses.length, avgWin: avg(wins), avgLoss: avg(losses), total: exits.reduce((t, e) => t + e.pnl, 0), streak};
+}
+
+// Losing exits in a row on gold, or on crypto (each its own book, so gold's losses don't shrink crypto trades
+// and the other way round). Scratches (a loss under SCRATCH of the starting cash) are skipped, neither counting nor breaking it.
+function lossStreak(log, symbol) {
+  const gold = symbol === GOLD, exits = log.filter(e => ['sell', 'close', 'liquidated'].includes(e.action) && e.pnl != null && (e.symbol === GOLD) === gold);
+  let streak = 0;
+  for (let i = exits.length - 1; i >= 0; i--) {
+    if (exits[i].pnl > 0) break;
+    if (exits[i].pnl < -START_CASH * SCRATCH) streak++;
+  }
+  return streak;
+}
+// What a stopped-out entry on this coin may lose: the mode's risk (gold half), halved again after LOSS_STREAK
+// losses in a row in its book.
+function riskBudget(total, log, symbol) {
+  const streak = lossStreak(log, symbol);
+  return {streak, halved: streak >= LOSS_STREAK, budget: total * RISK_PER_TRADE * (symbol === GOLD ? GOLD_RISK : 1) * (streak >= LOSS_STREAK ? 0.5 : 1)};
 }
 
 // Where the portfolio stood when today (UTC+8) began, recorded the first time it's asked for each day.
@@ -268,6 +303,7 @@ function value(state, tk, ftk = {}) {
 }
 
 module.exports = {MODES, MODE, DAILY_TARGET, LESSONS, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
-  RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, ATR_STOP, GOLD_ATR_STOP, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
-  loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, dayStart, btcAt,
+  RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
+  MAX_ORDERS, ORDER_HOURS, utc8,
+  loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, lossStreak, riskBudget, dayStart, btcAt,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value};

@@ -1,13 +1,13 @@
 // What the AI trader looks at each run.
 //   node paper/market.js           → settles positions (stops, take-profits, funding, liquidation), then BTC's daily
-//                                    trend, portfolio, today's P&L, your track record and risk budget, the daily review's
+//                                    trend, portfolio, armed orders, today's P&L, your track record and risk budget, the daily review's
 //                                    lessons, recent decisions (including entries the reviewer rejected),
 //                                    BTC/ETH/gold, top movers (1h, 4h, 24h) and volume among liquid coins, futures funding
 //   node paper/market.js SOLUSDT   → that coin's 24h stats, hourly range (for the stop), its perpetual (mark, funding),
 //                                    last 48 hourly and 30 daily candles
 const fs = require('fs');
-const {MODES, MODE, DAILY_TARGET, LESSONS, GOLD, MIN_VOLUME, MIN_FUT_VOLUME, MAX_LEVERAGE, START_CASH, RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
-  loadState, saveState, readLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, dayStart, openRisk, settle, value} = require('./lib');
+const {MODES, MODE, DAILY_TARGET, LESSONS, GOLD, MIN_VOLUME, MIN_FUT_VOLUME, MAX_LEVERAGE, GOLD_MAX_LEVERAGE, START_CASH, RISK_PER_TRADE, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
+  MAX_ORDERS, loadState, saveState, readLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, riskBudget, dayStart, openRisk, settle, value} = require('./lib');
 
 const pct = (v, d = 2) => `${(+v * 100).toFixed(d)}%`;
 let ch = {};
@@ -40,18 +40,22 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
   const v = value(state, tk, ftk), day = dayStart(state, v.total), btc = await btcTrend();
   saveState(state);
   console.log(`== BTC daily trend: ${btc.trend.toUpperCase()} (close ${btc.close}, 20-day average ${btc.sma20.toFixed(0)}, 5 days ago ${btc.sma20Before.toFixed(0)})${btc.trend === 'down' ? '\n   → buys and longs are blocked (gold excepted). Short weak coins or wait.' : ''}`);
-  console.log(`   BTC is ${(btc.bounce * 100).toFixed(1)}% above its 3-day low ${btc.low3}${btc.bounce >= BOUNCE_NO_SHORT ? `\n   → new shorts are blocked (gold excepted) until BTC is within ${BOUNCE_NO_SHORT * 100}% of its 3-day low` : ''}\n`);
-  console.log(`== Mode: ${MODE} (${MODES[MODE].label}) — risk ${RISK_PER_TRADE * 100}%/entry, same-side ${SIDE_RISK * 100}%, daily loss limit ${DAILY_LOSS_STOP * 100}%, leverage ≤${MAX_LEVERAGE}x${DAILY_TARGET ? `, target +${DAILY_TARGET} USDT/day` : ''}\n`);
+  const stall = `12-hour high ${btc.high12} made ${btc.high12Age} closed hours ago${btc.stalled ? ', rebound stalled' : ''}`;
+  console.log(`   BTC is ${(btc.bounce * 100).toFixed(1)}% above its 3-day low ${btc.low3}; ${stall}${btc.bounce >= BOUNCE_NO_SHORT ? (btc.stalled ? `\n   → ≥${BOUNCE_NO_SHORT * 100}% off the low but the rebound has stalled: shorts are allowed`
+    : `\n   → new shorts are blocked (gold excepted) until the rebound stalls (high ≥3 closed hours old, last close ≥1% under it) or BTC is within ${BOUNCE_NO_SHORT * 100}% of its 3-day low`) : ''}\n`);
+  console.log(`== Mode: ${MODE} (${MODES[MODE].label}) — risk ${RISK_PER_TRADE * 100}%/entry (gold half), same-side ${SIDE_RISK * 100}%, daily loss limit ${DAILY_LOSS_STOP * 100}%, leverage ≤${MAX_LEVERAGE}x (gold ≤${Math.min(GOLD_MAX_LEVERAGE, MAX_LEVERAGE)}x)${DAILY_TARGET ? `, target +${DAILY_TARGET} USDT/day` : ''}\n`);
   console.log(`== Portfolio (${new Date().toISOString()})\ntotal ${v.total.toFixed(2)} USDT (start ${state.start || START_CASH}, ${((v.total / (state.start || START_CASH) - 1) * 100).toFixed(2)}%), cash ${v.cash.toFixed(2)}`);
   v.positions.forEach(p => console.log(`  spot ${p.symbol} qty ${p.qty} value ${p.value.toFixed(2)} cost ${p.cost.toFixed(2)} pnl ${p.pnlPct.toFixed(2)}%`));
   v.futures.forEach(f => console.log(`  ${f.side.toUpperCase()} ${f.symbol} ${f.leverage}x qty ${f.qty} entry ${f.entry} now ${f.price} equity ${f.value.toFixed(2)} cost ${f.cost.toFixed(2)} pnl ${f.pnlPct.toFixed(2)}% stop ${f.stop} take ${f.take} liquidation ${f.liq.toPrecision(6)} funding paid ${f.funding.toFixed(4)}`));
+  console.log(state.orders.length ? `armed orders (${state.orders.length}/${MAX_ORDERS}; filled at the first run after the trigger closes):\n${state.orders.map(o => `  ${o.argv.slice(0, -1).join(' ')} — when an hourly candle closes ${o.when} ${o.level}, expires ${o.expires.slice(5, 16)} UTC`).join('\n')}` : 'armed orders: none');
   const today = v.total / day.total - 1, todayUsdt = v.total - day.total;
   console.log(`today (UTC+8 ${day.date}) ${(today * 100).toFixed(2)}% (${todayUsdt >= 0 ? '+' : ''}${todayUsdt.toFixed(2)} USDT) from ${day.total.toFixed(2)}${today <= -DAILY_LOSS_STOP ? ' → DAILY LOSS LIMIT HIT, no new entries today' : ''}`);
   if (DAILY_TARGET) console.log(`daily target +${DAILY_TARGET} USDT: ${todayUsdt >= DAILY_TARGET ? 'HIT — protect it, tighten stops and only take A+ setups' : `${(DAILY_TARGET - todayUsdt).toFixed(2)} USDT to go`}`);
-  const rec = record(readLog()), budget = v.total * RISK_PER_TRADE * (rec.streak >= LOSS_STREAK ? 0.5 : 1);
+  const rec = record(readLog()), crypto = riskBudget(v.total, readLog(), 'BTCUSDT'), gold = riskBudget(v.total, readLog(), GOLD);
   console.log(`\n== Your track record (${rec.exits.length} exits)\nwins ${rec.wins}, losses ${rec.losses}${rec.exits.length ? `, win rate ${(rec.wins / rec.exits.length * 100).toFixed(0)}%` : ''}, average win ${rec.avgWin.toFixed(2)}, average loss ${rec.avgLoss.toFixed(2)}, total ${rec.total.toFixed(2)} USDT, current losing streak ${rec.streak}`);
   rec.exits.slice(-10).forEach(e => console.log(`  ${e.time.slice(0, 16)} ${e.action}${e.trigger ? '(' + e.trigger + ')' : ''} ${e.symbol}${e.side ? ' ' + e.side : ''} pnl ${e.pnl.toFixed(2)} — ${e.reason.slice(0, 80)}`));
-  console.log(`risk budget per entry: ${budget.toFixed(2)} USDT if the stop is hit${rec.streak >= LOSS_STREAK ? ` (halved: ${rec.streak} losses in a row)` : ''}`);
+  const b = (r, name) => `${name} ${r.budget.toFixed(2)} USDT${r.halved ? ` (halved: ${r.streak} ${name} losses in a row)` : ''}`;
+  console.log(`risk budget per entry if the stop is hit (losing streaks counted apart, break-even scratches skipped): ${b(crypto, 'crypto')}, ${b(gold, 'gold')}`);
   const open = openRisk(state), cap = v.total * SIDE_RISK;
   console.log(`same-side cap ${cap.toFixed(2)} USDT (${SIDE_RISK * 100}%, gold excepted): longs already risk ${open.long.toFixed(2)}, shorts ${open.short.toFixed(2)} → room for ${Math.max(0, cap - open.long).toFixed(2)} more long risk, ${Math.max(0, cap - open.short).toFixed(2)} more short risk`);
   const log = readLog(), cooling = [...new Set(log.filter(e => e.symbol).map(e => e.symbol))].flatMap(s => ['long', 'short'].map(side => [s, side, recentLoss(log, s, side)])).filter(c => c[2]);

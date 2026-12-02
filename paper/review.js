@@ -1,7 +1,8 @@
 // The second AI's side of entry review (paper/review.md). The trader's entries wait in $PROPOSALS_FILE
 // (see trade.js); the reviewer approves or rejects each one.
 //   node paper/review.js                    → lists the waiting entries, numbered
-//   node paper/review.js approve N "why"    → fills entry N through trade.js at the current price (all rules re-checked)
+//   node paper/review.js approve N "why"    → fills entry N through trade.js at the current price (all rules re-checked);
+//                                             an order (`order above|below LEVEL …`) is armed instead, to fill on its trigger
 //   node paper/review.js reject N "why"     → drops it and logs the rejection, which the trader sees next run
 const fs = require('fs');
 const {spawnSync} = require('child_process');
@@ -24,8 +25,7 @@ if (!['approve', 'reject'].includes(cmd) || !p || !why) fail('用法: approve|re
 if (p.decided) fail(`#${nStr} 已经${p.decided === 'approve' ? '批准' : '否决'}过了`);
 if (cmd === 'reject') {
   p.decided = 'reject'; save();
-  const [action, symbol] = p.argv;
-  appendLog({action: 'rejected', symbol, side: action === 'short' ? 'short' : 'long', reason: `审核否决：${why}（原计划：${p.argv.at(-1)}）`});
+  appendLog({action: 'rejected', symbol: p.symbol, side: p.side || (p.argv[0] === 'short' ? 'short' : 'long'), reason: `审核否决：${why}（原计划：${p.argv.at(-1)}）`});
   return console.log(`OK rejected #${nStr}`);
 }
 // Approve: run the entry for real (without PROPOSALS_FILE), with the review appended to the reason.
