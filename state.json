@@ -10,11 +10,11 @@
       "margin": 250,
       "cost": 250.6,
       "leverage": 4,
-      "stop": 0.8265,
+      "stop": 0.8235,
       "take": 0.769,
       "funding": 0,
       "opened": "2026-12-04T09:00:47.649Z",
-      "checked": "2026-12-04T15:17:20.224Z"
+      "checked": "2026-12-04T15:31:37.414Z"
     },
     "SOLUSDT": {
       "side": "short",
@@ -23,11 +23,11 @@
       "margin": 230,
       "cost": 230.552,
       "leverage": 4,
-      "stop": 66.5,
+      "stop": 65.85,
       "take": 61.3,
       "funding": 0,
       "opened": "2026-12-04T14:00:47.496Z",
-      "checked": "2026-12-04T15:17:20.224Z"
+      "checked": "2026-12-04T15:31:37.414Z"
     }
   },
   "day": {
