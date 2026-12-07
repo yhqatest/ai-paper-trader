@@ -63,7 +63,8 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     if (!reason) fail(USAGE);
     state.orders = state.orders.filter(o => o.symbol !== symbol);
     saveState(state);
-    appendLog({action: 'cancelled', symbol, side: had[0].side, reason});
+    const {side, when, level, stop, take, qty, risk, placed} = had[0];
+    appendLog({action: 'cancelled', symbol, side, when, level, stop, take, qty, risk, placed, reason});
     return console.log(`OK cancelled the ${symbol} order`);
   }
   if (action === 'hold' || action === 'gold') {
@@ -125,6 +126,8 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (!(amount > 0) || !(stop > 0) || !(take > 0) || !reason) fail(USAGE);
   if (ORDERS_ONLY && !order && !process.env.ORDER_FILL) fail(`这个钱包只用挂单进场：用 order above|below LEVEL ${action} … 挂在关键位，小时线收过去才成交`);
   const exposure = amount * leverage, fee = exposure * (futures ? FUT_FEE : FEE);
+  // The entry's levels and size, kept with proposals, orders and their rejections so paper/replay.js can play them out.
+  const plan = () => ({price, stop, take, qty: exposure / price, risk: loss, ...order});
 
   const day = dayStart(state, v.total);
   saveState(state);
@@ -163,8 +166,8 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     const held = v.positions.find(p => p.symbol === symbol);
     if (held && held.pnlPct < 0) fail(`${symbol} 现在亏 ${held.pnlPct.toFixed(2)}%，不在亏损的仓位上加码`);
     if ((held?.value || 0) + amount > v.total * MAX_WEIGHT) fail(`${symbol} 会超过组合的 ${MAX_WEIGHT * 100}%（最多再买 ${(v.total * MAX_WEIGHT - (held?.value || 0)).toFixed(2)} USDT）`);
-    if (PROPOSALS) return propose(symbol, loss, long);
-    if (order) return arm(state, order, symbol, long, stop, take, reason);
+    if (PROPOSALS) return propose(symbol, loss, long, plan());
+    if (order) return arm(state, order, symbol, long, plan(), reason);
     const qty = amount * (1 - FEE) / price, p = state.positions[symbol] || {qty: 0, cost: 0};
     state.positions[symbol] = {qty: p.qty + qty, cost: p.cost + amount, stop, take, checked: new Date().toISOString()};
     state.cash -= amount;
@@ -185,8 +188,8 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   const pos = {side: action, qty: exposure / price, entry: price, margin: amount, cost: amount + fee, leverage, stop, take, funding: 0, opened: now, checked: now};
   const liq = liqPrice(pos);
   if (long ? stop <= liq : stop >= liq) fail(`止损 ${stop} 在强平价 ${fmt(liq)} 之外，降低杠杆或把止损挪近`);
-  if (PROPOSALS) return propose(symbol, loss, long);
-  if (order) return arm(state, order, symbol, long, stop, take, reason);
+  if (PROPOSALS) return propose(symbol, loss, long, plan());
+  if (order) return arm(state, order, symbol, long, plan(), reason);
   state.futures[symbol] = pos;
   state.cash -= amount + fee;
   saveState(state);
@@ -194,21 +197,21 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   console.log(`OK ${action} ${pos.qty} ${symbol} @ ${price}, ${leverage}x, margin ${amount} USDT, liquidation ${fmt(liq)}, risk ${loss.toFixed(2)} USDT`);
 })().catch(e => fail(e.message));
 
-function propose(symbol, loss, long) {
+function propose(symbol, loss, long, plan) {
   const order = process.argv[2] === 'order';
-  fs.appendFileSync(PROPOSALS, JSON.stringify({time: new Date().toISOString(), argv: process.argv.slice(2), symbol, side: long ? 'long' : 'short', risk: loss}) + '\n');
+  fs.appendFileSync(PROPOSALS, JSON.stringify({time: new Date().toISOString(), argv: process.argv.slice(2), symbol, side: long ? 'long' : 'short', risk: loss, plan}) + '\n');
   console.log(order ? `OK proposed order: passes every rule at the trigger (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run; once approved it waits up to ${ORDER_HOURS}h and fills at the first run after an hourly close ${process.argv[3]} ${process.argv[4]}, with the rules checked again then.`
     : `OK proposed: passes every rule (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run and fills it at the price then, or rejects it.`);
 }
 
 // Arms an order that passed the rules at its trigger (and the review): one per coin, MAX_ORDERS at once.
-function arm(state, {when, level}, symbol, long, stop, take, reason) {
+function arm(state, {when, level}, symbol, long, {stop, take, qty, risk}, reason) {
   state.orders = state.orders.filter(o => o.symbol !== symbol);
   if (state.orders.length >= MAX_ORDERS) fail(`最多同时挂 ${MAX_ORDERS} 张单，先 cancel 一张`);
   const now = Date.now(), side = long ? 'long' : 'short';
-  state.orders.push({symbol, side, when, level, stop, take, argv: process.argv.slice(5), placed: new Date(now).toISOString(), expires: new Date(now + ORDER_HOURS * 3600000).toISOString()});
+  state.orders.push({symbol, side, when, level, stop, take, qty, risk, argv: process.argv.slice(5), placed: new Date(now).toISOString(), expires: new Date(now + ORDER_HOURS * 3600000).toISOString()});
   saveState(state);
-  appendLog({action: 'order', symbol, side, when, level, stop, take, reason});
+  appendLog({action: 'order', symbol, side, when, level, stop, take, qty, risk, reason});
   console.log(`OK order armed: ${process.argv[5]} ${symbol} once an hourly candle closes ${when} ${level}, for ${ORDER_HOURS}h`);
 }
 // An entry filled by paper/orders.js is tagged, so it doesn't count toward the trader's trades per run.

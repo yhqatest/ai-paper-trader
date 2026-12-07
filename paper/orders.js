@@ -13,11 +13,13 @@ const HOUR = 3600000;
   const state = loadState(), now = Date.now();
   if (!state.orders.length) return console.log('No orders armed.');
   for (const o of [...state.orders]) {
-    const drop = reason => {
+    // why: expired, or triggered (its hourly close was reached but a rule failed at the fill); the levels go along for paper/replay.js.
+    const drop = (reason, why) => {
       const s = loadState();
       s.orders = s.orders.filter(x => !(x.symbol === o.symbol && x.placed === o.placed));
       saveState(s);
-      appendLog({action: 'cancelled', symbol: o.symbol, side: o.side, reason});
+      const {side, when, level, stop, take, qty, risk, placed} = o;
+      appendLog({action: 'cancelled', symbol: o.symbol, side, when, level, stop, take, qty, risk, placed, why, reason});
       console.log(`${o.symbol}: cancelled — ${reason}`);
     };
     const spot = o.argv[0] === 'buy', placed = Date.parse(o.placed);
@@ -26,7 +28,7 @@ const HOUR = 3600000;
     const hit = k.map(x => [+x[0], +x[4]]).sort((a, b) => a[0] - b[0])
       .find(([t, c]) => t + HOUR > placed && t + HOUR <= now && (o.when === 'above' ? c >= o.level : c <= o.level));
     if (!hit) {
-      if (now >= Date.parse(o.expires)) drop(`挂单 ${orderText(o)} 到期没有触发，作废`);
+      if (now >= Date.parse(o.expires)) drop(`挂单 ${orderText(o)} 到期没有触发，作废`, 'expired');
       else console.log(`${o.symbol}: waiting for an hourly close ${o.when} ${o.level}`);
       continue;
     }
@@ -39,7 +41,7 @@ const HOUR = 3600000;
       s.orders = s.orders.filter(x => !(x.symbol === o.symbol && x.placed === o.placed));
       saveState(s);
       process.stdout.write(`${o.symbol}: filled — ${r.stdout}`);
-    } else drop(`挂单 ${orderText(o)} 已触发，但成交时规则没通过：${(r.stderr || r.stdout).replace(/^REJECTED: /, '').trim()}`);
+    } else drop(`挂单 ${orderText(o)} 已触发，但成交时规则没通过：${(r.stderr || r.stdout).replace(/^REJECTED: /, '').trim()}`, 'triggered');
   }
 })().catch(e => { console.error(e.message); process.exit(1); });
 

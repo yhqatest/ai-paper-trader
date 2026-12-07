@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One wallet's turn in CI: the daily review if it is due, armed orders whose trigger closed (paper/orders.js), the trader, the reviewer for any proposed entries,
-# and a hold line if the run recorded no decision. Each wallet is its own AI with its own state, log and lessons.
+# the replay of trades not taken (paper/replay.js), and a hold line if the run recorded no decision. Each wallet is its own AI with its own state, log and lessons.
 #   paper/run.sh NAME STATE_DIR      (env: CLAUDE_CODE_OAUTH_TOKEN, RUN_ID; MODE aggressive/steady; START_CASH for a new wallet)
 # The prompts get the wallet's mode and limits filled in by paper/prompt.js.
 # Leaves the run's summary line in summary-NAME.txt for the commit message. A failed step doesn't stop the rest.
@@ -34,8 +34,11 @@ if [ -s "$PROPOSALS_FILE" ]; then
     const fs = require("fs"), {appendLog} = require("./paper/lib");
     for (const p of fs.readFileSync(process.env.PROPOSALS_FILE, "utf8").trim().split("\n").filter(Boolean).map(JSON.parse))
       if (p.decided !== "approve" && p.decided !== "reject")
-        appendLog({action: "rejected", symbol: p.symbol, side: p.side || (p.argv[0] === "short" ? "short" : "long"), reason: `审核没有处理，作废（原计划：${p.argv.at(-1)}）`});'
+        appendLog({action: "rejected", symbol: p.symbol, side: p.side || (p.argv[0] === "short" ? "short" : "long"), ...p.plan, reason: `审核没有处理，作废（原计划：${p.argv.at(-1)}）`});'
 fi
+
+# Play out the roads not taken (early exits, rejections, cancelled orders) for paper.html's 复盘; no AI involved.
+node paper/replay.js
 
 # The prompt asks for a last line starting with 总结：; fall back to the last line if it is missing.
 SUMMARY=$(grep '总结：' "claude-$NAME.log" | tail -1 | sed 's/.*总结：[[:space:]]*//')

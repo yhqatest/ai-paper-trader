@@ -1,0 +1,122 @@
+// Plays out the roads not taken, so the owner can see whether the AI's choices helped: run by paper/run.sh after each
+// wallet's turn, it writes $STATE_DIR/replay.json for paper.html's 复盘 section.
+//   - exits: the AI closed a position itself; what if it had held to its stop or take-profit?
+//   - rejected: the reviewer turned an entry down; what if it had been filled (an order: once its hourly close came)?
+//   - cancelled: an order was cancelled by the AI, or triggered but failed a rule at the fill; what if it had filled
+//     at that hourly close? Orders that expired untriggered would never have traded and are left out.
+// Each case runs against Bitget's 1-minute candles (hourly candles to skip ahead) for up to HORIZON after the entry:
+// the first candle to reach the stop or the take-profit decides (both in one minute counts as the stop); if neither
+// is reached it is marked at the last price. Unfinished cases are played again on later runs.
+// Rejections before 12-07 carry no levels and can't be replayed; old orders carry no size, so it is estimated from
+// the risk budget at the time (marked estimated).
+//   node paper/replay.js
+const fs = require('fs');
+const path = require('path');
+const {GOLD, FUT_FEE, loadState, readLog, bitget, riskBudget} = require('./lib');
+
+const MIN = 60000, HOUR = 60 * MIN, HORIZON = 48 * HOUR, ORDER_HOURS = 12;
+const FILE = path.join(process.env.STATE_DIR || path.join(__dirname, 'state'), 'replay.json');
+const OPEN = ['buy', 'long', 'short'], EXIT = ['sell', 'close', 'liquidated'];
+// Why the AI closed, cancelled or the reviewer rejected, cut short for the page.
+const brief = text => (text || '').replace(/〔审核：[\s\S]*?〕/g, '').trim().slice(0, 140);
+
+// Candles [time, open, high, low, close] from `from` to `to`, oldest first: the perpetual's, or the spot pair's if it has none.
+async function candles(symbol, hourly, from, to) {
+  const step = (hourly ? HOUR : MIN) * 200, out = [];
+  for (let end = Math.min(to, Date.now()); end > from; end -= step) {
+    const q = `symbol=${symbol}&endTime=${end}&limit=200`;
+    const k = await bitget(`/api/v2/mix/market/history-candles?${q}&productType=USDT-FUTURES&granularity=${hourly ? '1H' : '1m'}`)
+      .catch(() => bitget(`/api/v2/spot/market/history-candles?${q}&granularity=${hourly ? '1h' : '1min'}`));
+    out.push(...k.map(x => x.slice(0, 5).map(Number)));
+    if (k.length < 200) break;
+  }
+  return [...new Map(out.map(c => [c[0], c])).values()].filter(c => c[0] >= from && c[0] < to).sort((a, b) => a[0] - b[0]);
+}
+
+// From `from` until `until`, which of stop and take-profit comes first.
+async function play({symbol, side, entry, stop, take}, from, until) {
+  const long = side !== 'short';
+  const hit = c => (long ? c[3] <= stop : c[2] >= stop) ? ['stop', stop] : (long ? c[2] >= take : c[3] <= take) ? ['take', take] : null;
+  const hours = await candles(symbol, true, from - from % HOUR, until);
+  let last = entry;
+  for (const h of hours) {
+    if (h[0] > from && !hit(h)) { last = h[4]; continue; }
+    // The first (partial) hour, or one that reached a level: look minute by minute.
+    for (const m of await candles(symbol, false, Math.max(h[0], from), Math.min(h[0] + HOUR, until))) {
+      const r = hit(m);
+      if (r) return {outcome: r[0], exit: r[1], exitTime: m[0] + MIN};
+      last = m[4];
+    }
+  }
+  return {outcome: 'open', exit: last, exitTime: Math.min(until, Date.now())};
+}
+
+// The first hourly close past an order's level after it was placed, before it expired.
+async function trigger({symbol, when, level}, placed) {
+  for (const h of await candles(symbol, true, placed - placed % HOUR, placed + ORDER_HOURS * HOUR)) {
+    const close = h[0] + HOUR;
+    if (close > placed && close <= Math.min(placed + ORDER_HOURS * HOUR, Date.now()) && (when === 'above' ? h[4] >= level : h[4] <= level)) return {time: close, price: h[4]};
+  }
+  return null;
+}
+
+(async () => {
+  const log = readLog(), start = loadState().start || +process.env.START_CASH || 1000;
+  const old = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : {cases: []};
+  const done = new Map(old.cases.filter(c => c.done).map(c => [c.id, c]));
+  const cases = [];
+  let noLevels = 0;
+  const before = t => log.filter(e => e.time < t);
+  const totalAt = t => start + before(t).filter(e => e.pnl != null).reduce((a, e) => a + e.pnl, 0);
+
+  for (const e of log) {
+    const id = `${e.action}|${e.time}|${e.symbol}`, t = Date.parse(e.time);
+    if (done.has(id)) { cases.push(done.get(id)); continue; }
+    let c = null;
+    try {
+      if (EXIT.includes(e.action) && !e.trigger && e.action !== 'liquidated') {
+        // The position's stop and take-profit when the AI closed it: from the entry, or the last move since.
+        const open = before(e.time).filter(x => OPEN.includes(x.action) && x.symbol === e.symbol).at(-1);
+        const moved = open && before(e.time).filter(x => x.action === 'stops' && x.symbol === e.symbol && x.time > open.time).at(-1);
+        const {stop, take} = moved || open || {};
+        if (!stop || !take) continue; // the first spot buys had none
+        const side = e.side || 'long', r = await play({symbol: e.symbol, side, entry: e.price, stop, take}, t, t + HORIZON);
+        const alt = e.pnl + (side === 'short' ? -1 : 1) * e.qty * (r.exit - e.price);
+        c = {kind: 'exit', side, entry: open.price, at: e.price, stop, take, qty: e.qty, actual: e.pnl, alt, note: brief(e.reason), ...r, done: r.outcome !== 'open' || t + HORIZON <= Date.now()};
+      } else if (e.action === 'rejected' || e.action === 'order') {
+        // An order is followed to its fate: filled (a real trade), expired, replaced (re-armed, or cancelled and re-armed
+        // in the same run: a change of levels, not a cancel) or left armed are skipped; a manual cancel, or a trigger that
+        // failed a rule at the fill, is played out.
+        let why, at = e;
+        if (e.action === 'order') {
+          const fate = log.find(x => x.time > e.time && x.symbol === e.symbol && (x.action === 'order' || (x.action === 'cancelled' && x.side === e.side) || x.trigger === 'order'));
+          if (fate?.action !== 'cancelled') continue;
+          why = fate.why || (/到期/.test(fate.reason) ? 'expired' : /已触发/.test(fate.reason) ? 'triggered' : 'manual');
+          if (why === 'expired' || (why === 'manual' && log.some(x => x.action === 'order' && x.symbol === e.symbol && x.run === fate.run && x.time > fate.time))) continue;
+          at = fate;
+        } else if (!e.stop) { noLevels++; continue; }
+        // A failed trigger: the price when the fill was tried (the cancel); otherwise the first hourly close past the level.
+        const priceAt = async t => (await candles(e.symbol, false, t - t % MIN, t - t % MIN + MIN))[0]?.[1];
+        const fill = why === 'triggered' ? {time: Date.parse(at.time), price: await priceAt(Date.parse(at.time))}
+          : e.when ? await trigger(e, Date.parse(e.time)) : {time: t, price: e.price};
+        const base = {kind: e.action === 'order' ? 'cancelled' : 'rejected', why, side: e.side, when: e.when, level: e.level, stop: e.stop, take: e.take, actual: 0,
+          note: brief(e.action === 'rejected' ? e.reason.replace(/^审核(否决：|没有处理，)/, '').replace(/（原计划：[\s\S]*$/, '') || '审核没有处理' : at.reason.replace(/^.*规则没通过：/, ''))};
+        // No trigger in time, or the price already past the stop or take-profit there (the fill would be refused): no trade.
+        const past = fill?.price && (e.side === 'short' ? fill.price <= e.take || fill.price >= e.stop : fill.price >= e.take || fill.price <= e.stop);
+        if (!fill?.price || past) c = {...base, outcome: 'none', alt: 0, done: !!past || t + ORDER_HOURS * HOUR <= Date.now()};
+        else {
+          // Old orders don't record a size: use the risk budget the AI had then, as it usually sized to the full budget.
+          const estimated = !e.qty, qty = e.qty || riskBudget(totalAt(e.time), before(e.time), e.symbol).budget / Math.abs((e.level || e.price) - e.stop);
+          const r = await play({symbol: e.symbol, side: e.side, entry: fill.price, stop: e.stop, take: e.take}, fill.time, fill.time + HORIZON);
+          const alt = (e.side === 'short' ? -1 : 1) * qty * (r.exit - fill.price) - 2 * FUT_FEE * qty * fill.price;
+          c = {...base, entry: fill.price, entryTime: fill.time, qty, estimated, alt, ...r, done: r.outcome !== 'open' || fill.time + HORIZON <= Date.now()};
+        }
+        if (at !== e) c.cancelled = at.time;
+      }
+    } catch (err) { console.error(`${id}: ${err.message}`); continue; }
+    if (c) cases.push({id, time: e.time, symbol: e.symbol, gold: e.symbol === GOLD, ...c});
+  }
+  fs.writeFileSync(FILE, JSON.stringify({updated: new Date().toISOString(), noLevels, cases}, null, 1) + '\n');
+  const sum = k => cases.filter(c => c.kind === k).reduce((a, c) => a + c.alt - c.actual, 0);
+  console.log(`replay: ${cases.length} cases; held instead of closing ${sum('exit').toFixed(2)}, filling rejected ${sum('rejected').toFixed(2)}, keeping cancelled orders ${sum('cancelled').toFixed(2)} USDT; ${noLevels} rejections without levels`);
+})().catch(e => { console.error(e.message); process.exit(1); });

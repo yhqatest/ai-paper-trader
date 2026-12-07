@@ -25,7 +25,7 @@ if (!['approve', 'reject'].includes(cmd) || !p || !why) fail('用法: approve|re
 if (p.decided) fail(`#${nStr} 已经${p.decided === 'approve' ? '批准' : '否决'}过了`);
 if (cmd === 'reject') {
   p.decided = 'reject'; save();
-  appendLog({action: 'rejected', symbol: p.symbol, side: p.side || (p.argv[0] === 'short' ? 'short' : 'long'), reason: `审核否决：${why}（原计划：${p.argv.at(-1)}）`});
+  appendLog({action: 'rejected', symbol: p.symbol, side: p.side || (p.argv[0] === 'short' ? 'short' : 'long'), ...p.plan, reason: `审核否决：${why}（原计划：${p.argv.at(-1)}）`});
   return console.log(`OK rejected #${nStr}`);
 }
 // Approve: run the entry for real (without PROPOSALS_FILE), with the review appended to the reason.
