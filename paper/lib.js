@@ -14,13 +14,17 @@ const FEE = 0.001;            // Bitget spot taker fee
 const MIN_VOLUME = 1e7;       // only coins with ≥10M USDT traded in 24h, which keeps out thin small caps
 // Each wallet trades in a mode (env MODE, set per wallet in the workflow). On 2026-11-30 the owner put the 1,000 USDT
 // wallet on aggressive, chasing +20 USDT a day, and the 50 USDT one on steady. Normal is the rules before that.
+// On 2026-12-07 steady became the orders-only control: by then the 5 filled orders had made +325.6 USDT (5 wins) and the
+// 21 market-entry shorts +16.4, so the 50 wallet enters only through orders, at 2% risk so its results are big enough to read
+// (at 1% and 2x its trades moved cents). ordersOnly = every entry must be an order.
 const MODES = {
   aggressive: {label: '激进', risk: 0.05, side: 0.08, leverage: 10, futMargin: 0.8, weight: 0.5, dailyLoss: 0.1, target: 20},
-  steady: {label: '平稳', risk: 0.01, side: 0.025, leverage: 2, futMargin: 0.3, weight: 0.3, dailyLoss: 0.03, target: 0},
+  steady: {label: '只挂单', risk: 0.02, side: 0.04, leverage: 5, futMargin: 0.6, weight: 0.6, dailyLoss: 0.05, target: 0, ordersOnly: true},
   normal: {label: '标准', risk: 0.025, side: 0.04, leverage: 5, futMargin: 0.5, weight: 0.3, dailyLoss: 0.05, target: 0},
 };
 const MODE = MODES[process.env.MODE] ? process.env.MODE : 'normal', M = MODES[MODE];
 const DAILY_TARGET = M.target; // USDT a day the wallet aims for (0 = no target)
+const ORDERS_ONLY = !!M.ordersOnly; // entries only as orders (trade.js order …), no market entries
 const MAX_WEIGHT = M.weight;  // one coin ≤ this share of portfolio value
 const MAX_TRADES_PER_RUN = 3;
 // Futures: USDT-M perpetuals, isolated margin, one position per coin.
@@ -302,7 +306,7 @@ function value(state, tk, ftk = {}) {
   return {cash: state.cash, positions, futures, total: state.cash + sum(positions) + sum(futures)};
 }
 
-module.exports = {MODES, MODE, DAILY_TARGET, LESSONS, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
+module.exports = {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
   RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
   MAX_ORDERS, ORDER_HOURS, utc8,
   loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, lossStreak, riskBudget, dayStart, btcAt,

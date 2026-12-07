@@ -23,10 +23,12 @@
 //   - a take-profit at least 1.5× as far as the stop,
 //   - size such that hitting the stop loses at most the mode's risk per trade (half after 3 losing exits in a row),
 //   - no buying or going long while BTC's daily trend is down, and no shorting while BTC is ≥5% above its 3-day low
-//     unless that rebound has stalled (its 12-hour high ≥3 closed hours old and the last close ≥1% under it),
+//     unless that rebound has stalled (its 12-hour high ≥3 closed hours old and the last close ≥1% under it);
+//     a short order can still be armed during the rebound, the rule is checked when it fills,
 //   - all crypto positions on the same side within the mode's same-side risk if every stop is hit (gold is exempt from these three),
 //   - no new entries once the portfolio is down the mode's daily loss limit, and no adding to a losing spot position,
 //   - no re-entry on the same coin and side within 2 hours of a losing exit there.
+// In a wallet whose mode is orders-only (MODES in lib.js), every entry must be an order.
 // Gold trades at half the risk and at most 3x. The losing streak is counted apart for gold and for crypto.
 // Spot coins need ≥10M USDT of 24h volume (gold ≥1M).
 // Stops, take-profits, funding and liquidation are applied by settle (lib.js) every run.
@@ -34,7 +36,7 @@
 // filled, and a second AI approves or rejects it afterwards (paper/review.js). Exits and stop moves happen at once.
 const fs = require('fs');
 const {GOLD, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
-  GOLD_MAX_LEVERAGE, MIN_REWARD_RISK, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT, MAX_ORDERS, ORDER_HOURS,
+  GOLD_MAX_LEVERAGE, MIN_REWARD_RISK, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT, MAX_ORDERS, ORDER_HOURS, ORDERS_ONLY,
   loadState, saveState, readLog, appendLog, tickers, futuresTickers, hourlyAtr, atrStop, recentLoss, btcTrend, riskBudget, dayStart,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value} = require('./lib');
 
@@ -121,6 +123,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (futures) [amount, leverage, stop, take, reason] = [+args[1], +args[2], +args[3], +args[4], args[5]];
   else [amount, leverage, stop, take, reason] = [+args[1], 1, +args[2], +args[3], args[4]];
   if (!(amount > 0) || !(stop > 0) || !(take > 0) || !reason) fail(USAGE);
+  if (ORDERS_ONLY && !order && !process.env.ORDER_FILL) fail(`这个钱包只用挂单进场：用 order above|below LEVEL ${action} … 挂在关键位，小时线收过去才成交`);
   const exposure = amount * leverage, fee = exposure * (futures ? FUT_FEE : FEE);
 
   const day = dayStart(state, v.total);
@@ -132,7 +135,9 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (symbol !== GOLD) {
     const btc = await btcTrend();
     if (long && btc.trend === 'down') fail(`比特币日线是下跌趋势（${fmt(btc.close)} 低于正在下降的 20 日均线 ${fmt(btc.sma20)}），不做多；可以做空弱势币，或等比特币站回 20 日均线`);
-    if (!long && btc.bounce >= BOUNCE_NO_SHORT && !btc.stalled) fail(`比特币已经从 3 天低点 ${fmt(btc.low3)} 反弹了 ${(btc.bounce * 100).toFixed(1)}%（≥${BOUNCE_NO_SHORT * 100}%），而且反弹还没停（12 小时高点 ${fmt(btc.high12)} 是 ${btc.high12Age} 小时前）；等高点至少 3 小时没再创新、小时线收在高点 1% 以下，或比特币跌回低点附近再空`);
+    // Arming a short order is allowed during the rebound: the rule is checked again when it fills (paper/orders.js).
+    // Blocking it left no order armed for when the rebound stalled (12-05/06: 37 hours with nothing placed).
+    if (!long && !order && btc.bounce >= BOUNCE_NO_SHORT && !btc.stalled) fail(`比特币已经从 3 天低点 ${fmt(btc.low3)} 反弹了 ${(btc.bounce * 100).toFixed(1)}%（≥${BOUNCE_NO_SHORT * 100}%），而且反弹还没停（12 小时高点 ${fmt(btc.high12)} 是 ${btc.high12Age} 小时前）；等高点至少 3 小时没再创新、小时线收在高点 1% 以下，或比特币跌回低点附近再空`);
   }
   // Gold tracks the metal, not a thin small cap, so it keeps the old 1M floor; XAUT often trades under 10M a day.
   const minVolume = futures ? MIN_FUT_VOLUME : symbol === GOLD ? 1e6 : MIN_VOLUME;
