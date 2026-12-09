@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T21:03:27.392Z",
+ "updated": "2026-12-09T22:02:17.503Z",
  "noLevels": 30,
  "cases": [
   {
@@ -211,10 +211,10 @@
    "entryTime": 1796850130345,
    "qty": 0.00777748484049565,
    "estimated": false,
-   "alt": -0.03566654996045346,
+   "alt": -0.13319620986026864,
    "outcome": "open",
-   "exit": 3821.56,
-   "exitTime": 1796850206394,
+   "exit": 3809.02,
+   "exitTime": 1796853736301,
    "done": false,
    "cancelled": "2026-12-09T21:02:10.345Z"
   },
@@ -288,6 +288,24 @@
    "outcome": "none",
    "alt": 0,
    "done": false
+  },
+  {
+   "id": "rejected|2026-12-09T22:02:09.706Z|XAUTUSDT",
+   "time": "2026-12-09T22:02:09.706Z",
+   "symbol": "XAUTUSDT",
+   "gold": true,
+   "kind": "rejected",
+   "side": "long",
+   "when": "reject",
+   "zone": 3798,
+   "level": 3805,
+   "stop": 3749,
+   "take": 3891,
+   "actual": 0,
+   "note": "止盈3891在11-16/17的3870-3883阻力上方，按3870算从3805进场赚65、亏56，盈亏比约1.16，不到1.2；止损3749离FOMC两根大K线低点3701.9/3726.5仍在噪音内，21:30 CPI一根K线就能扫掉。回测同类形态21次平均-0.69R，比",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
@@ -347,7 +365,7 @@
    "side": "long",
    "source": "cancelled",
    "close": 1796850000000,
-   "pnl": -0.03566654996045346,
+   "pnl": -0.13319620986026864,
    "done": false,
    "ratio": 5.8,
    "loud": true
