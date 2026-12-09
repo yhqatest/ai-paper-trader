@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:02:34.405Z",
+ "updated": "2026-12-09T13:01:30.021Z",
  "noLevels": 21,
  "cases": [
   {
@@ -670,10 +670,10 @@
    "entryTime": 1796652000000,
    "qty": 0.8789808917197452,
    "estimated": false,
-   "alt": 11.387278318471326,
+   "alt": -6.051702573248348,
    "outcome": "open",
-   "exit": 765.2,
-   "exitTime": 1796817751112,
+   "exit": 785.04,
+   "exitTime": 1796821287055,
    "done": false
   },
   {
@@ -694,11 +694,11 @@
    "entryTime": 1796648451505,
    "qty": 0.023829787234042554,
    "estimated": false,
-   "alt": -41.92921885957453,
-   "outcome": "open",
-   "exit": 48561.4,
-   "exitTime": 1796817751714,
-   "done": false,
+   "alt": -67.26981460425542,
+   "outcome": "stop",
+   "exit": 49624.8,
+   "exitTime": 1796820600000,
+   "done": true,
    "cancelled": "2026-12-07T13:00:51.505Z"
   },
   {
@@ -714,12 +714,12 @@
    "take": 41500,
    "qty": 0.02144532942170525,
    "actual": -24.653993064580533,
-   "alt": -42.64662444939124,
+   "alt": -62.018619422606015,
    "note": "论点破坏，按承诺平仓：做空理由是高点48765→47634逐级降低、收在47000下方，但15:00放量（878，约2倍均量）盘中冲到48090、收在47619，收回47300平仓线上方约1/2小时波幅，抬高了反弹高点。不等49440止损，认错少亏。",
-   "outcome": "open",
-   "exit": 48561.4,
-   "exitTime": 1796817752112,
-   "done": false
+   "outcome": "stop",
+   "exit": 49464.72,
+   "exitTime": 1796819940000,
+   "done": true
   },
   {
    "id": "rejected|2026-12-07T16:16:44.164Z|ZECUSDT",
@@ -738,10 +738,10 @@
    "entryTime": 1796662800000,
    "qty": 1.3245033112582782,
    "estimated": false,
-   "alt": -23.8115814569537,
+   "alt": -50.089727152317835,
    "outcome": "open",
-   "exit": 765.2,
-   "exitTime": 1796817752809,
+   "exit": 785.04,
+   "exitTime": 1796821288668,
    "done": false
   },
   {
@@ -910,7 +910,7 @@
    "note": "SOL跟随BTC从58.61反弹到61.15，独立弱势消失，把名额换给低点在降低的ETH",
    "outcome": "none",
    "alt": 0,
-   "done": false,
+   "done": true,
    "cancelled": "2026-12-09T05:33:37.142Z"
   },
   {
@@ -1247,7 +1247,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1796652000000,
-   "pnl": 11.387278318471326,
+   "pnl": -6.051702573248348,
    "done": false,
    "ratio": 0.91,
    "loud": false
@@ -1259,8 +1259,8 @@
    "side": "short",
    "source": "cancelled",
    "close": 1796648400000,
-   "pnl": -41.92921885957453,
-   "done": false,
+   "pnl": -67.26981460425542,
+   "done": true,
    "ratio": 1.22,
    "loud": false
   },
@@ -1271,7 +1271,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1796662800000,
-   "pnl": -23.8115814569537,
+   "pnl": -50.089727152317835,
    "done": false,
    "ratio": 3.01,
    "loud": true
