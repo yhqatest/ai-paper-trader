@@ -1,6 +1,7 @@
 # AI paper trading every 15 minutes: Claude reads Bitget market data (paper/market.js), decides, and places
 # simulated orders through paper/trade.js. Its entries wait for a second Claude, the reviewer (paper/review.md),
 # who fills or rejects them; once a day a third pass rewrites the lessons the trader reads (paper/daily-review.md).
+# Four times a day one more pass writes a news brief both wallets read (paper/news.md, paper/news.js).
 # Two wallets run each time, each its own AI (paper/run.sh): 1,000 USDT at the root of the `paper` branch and
 # 50 USDT in w50/. The 1,000 wallet trades in aggressive mode (target +20 USDT a day), the 50 one in steady mode, which since 12-07 is the orders-only test
 # (MODES in paper/lib.js). Each keeps state.json, log.jsonl and lessons.md there. See paper/prompt.md. The dashboard is paper.html on chickenstock-xi.vercel.app (repo yinghui02/t-monitor).
@@ -41,11 +42,23 @@ jobs:
           if [ "${{ github.event_name }}" = schedule ] && [ "$age" -lt 12 ]; then echo run=false >> "$GITHUB_OUTPUT"; else echo run=true >> "$GITHUB_OUTPUT"; fi
       - run: npm install -g @anthropic-ai/claude-code
         if: steps.due.outputs.run == 'true'
+      # One news brief for both wallets, four times a day (paper/news.js); the wallets read it in market.js.
+      - name: News brief (every 6 hours)
+        if: steps.due.outputs.run == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          NEWS_FILE: ${{ github.workspace }}/state/news.md
+        run: |
+          node paper/news.js due || exit 0
+          claude -p "$(cat paper/news.md)" --model opus --allowedTools "WebSearch" "WebFetch" "Bash(node paper/news.js:*)" < /dev/null > news-brief.txt || exit 0
+          cat news-brief.txt
+          node paper/news.js save < news-brief.txt || true
       - name: Wallet 1,000 USDT (aggressive, aiming for +20 USDT a day)
         if: steps.due.outputs.run == 'true'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           RUN_ID: ${{ github.run_id }}
+          NEWS_FILE: ${{ github.workspace }}/state/news.md
           MODE: aggressive
         run: paper/run.sh main "$GITHUB_WORKSPACE/state"
       - name: Wallet 50 USDT (a second, independent AI, orders only)
@@ -53,6 +66,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           RUN_ID: ${{ github.run_id }}
+          NEWS_FILE: ${{ github.workspace }}/state/news.md
           START_CASH: 50
           MODE: steady
         run: paper/run.sh w50 "$GITHUB_WORKSPACE/state/w50"

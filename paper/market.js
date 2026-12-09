@@ -2,10 +2,12 @@
 //   node paper/market.js           → settles positions (stops, take-profits, funding, liquidation), then BTC's daily
 //                                    trend, portfolio, armed orders, today's P&L, your track record and risk budget, the daily review's
 //                                    lessons, recent decisions (including entries the reviewer rejected),
-//                                    BTC/ETH/gold, top movers (1h, 4h, 24h) and volume among liquid coins, futures funding
+//                                    BTC/ETH/gold, the shared news brief (paper/news.js), top movers (1h, 4h, 24h) and volume among
+//                                    liquid coins, futures funding
 //   node paper/market.js SOLUSDT   → that coin's 24h stats, hourly range (for the stop), its perpetual (mark, funding),
 //                                    last 48 hourly and 30 daily candles
 const fs = require('fs');
+const {spawnSync} = require('child_process');
 const {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, GOLD, MIN_VOLUME, MIN_FUT_VOLUME, MAX_LEVERAGE, GOLD_MAX_LEVERAGE, START_CASH, RISK_PER_TRADE, DAILY_RISK, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
   MAX_ORDERS, orderWhen, loadState, saveState, readLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, riskBudget, riskToday, dayStart, openRisk, settle, value} = require('./lib');
 
@@ -69,11 +71,9 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
   ch = await recentChanges([...new Set([...liquid.map(t => t.symbol), ...Object.keys(state.positions), GOLD, 'BTCUSDT', 'ETHUSDT'])]);
   const h4 = t => ch[t.symbol]?.h4 ?? 0;
   console.log(`\n== Majors and gold (${GOLD} = 1 oz of gold)\n${['BTCUSDT', 'ETHUSDT', GOLD].filter(s => tk[s]).map(s => row(tk[s])).join('\n')}`);
-  // Gold news once an hour (the first run of each UTC hour) or after a 0.5% hourly move, not every 15 minutes:
-  // by 12-07 gold had made −32 USDT over 9 trades while its search ran every run.
-  const hour = new Date().toISOString().slice(0, 13), goldMove = Math.abs(ch[GOLD]?.h1 ?? 0);
-  const newsDue = !readLog().some(e => e.action === 'gold' && e.time.slice(0, 13) === hour) || goldMove >= 0.005;
-  console.log(`gold news search: ${newsDue ? `DUE (${goldMove >= 0.005 ? `gold moved ${pct(goldMove)} in 1h` : 'first run this hour'})` : 'not due (searched earlier this hour, gold quiet) — skip WebSearch for gold'}`);
+  // One news brief for both wallets, four times a day (paper/news.js), instead of each wallet searching gold news hourly.
+  const news = spawnSync(process.execPath, [require.resolve('./news.js')], {encoding: 'utf8'});
+  console.log(`\n== News brief (gold, BTC and crypto, events ahead; shared, refreshed every 6 hours)\n${(news.stdout || news.stderr).trim()}`);
   const by = (key, dir) => liquid.slice().sort((a, b) => dir * (key(b) - key(a))).slice(0, 10).map(row).join('\n');
   console.log(`\n== Top gainers 24h (≥${MIN_VOLUME / 1e6}M volume, ${liquid.length} tradable coins)\n${by(t => +t.change24h, 1)}`);
   console.log(`\n== Top losers 24h\n${by(t => +t.change24h, -1)}`);
