@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T16:01:17.214Z",
+ "updated": "2026-12-09T17:01:54.973Z",
  "noLevels": 21,
  "cases": [
   {
@@ -738,11 +738,11 @@
    "entryTime": 1796662800000,
    "qty": 1.3245033112582782,
    "estimated": false,
-   "alt": -41.109594701986744,
+   "alt": -23.785091390728407,
    "outcome": "open",
-   "exit": 778.26,
-   "exitTime": 1796832076293,
-   "done": false
+   "exit": 765.18,
+   "exitTime": 1796835600000,
+   "done": true
   },
   {
    "id": "rejected|2026-12-07T16:31:48.904Z|BTCUSDT",
@@ -981,6 +981,23 @@
    "take": 3860,
    "actual": 0,
    "note": "黄金收上3795追突破正是“黄金突破后回落”的亏损模式：12-07刚冲到约3822后跌回3720–3790区间，回测同类收上24h高点11次只赢2次、平均-0.42R，不比随机进场好；触发大概率落在03:00美联储决议K线上，市场预期偏鹰，止损3760又在今天3757–3766反",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
+  },
+  {
+   "id": "rejected|2026-12-09T17:01:45.989Z|ETHUSDT",
+   "time": "2026-12-09T17:01:45.989Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "below",
+   "level": 1465,
+   "stop": 1500,
+   "take": 1402,
+   "actual": 0,
+   "note": "BTC刚放量突破三角、12小时高点50996就在00:00，ETH收破1465时BTC大概率仍在49000上方、远未收回47500，这正是12-04“BTC没先破就空ETH”-27.29的模式；回测同类17次平均-0.04R、低于随机进场+0.38R，且止盈1402压在1402.",
    "outcome": "none",
    "alt": 0,
    "done": false
@@ -1271,8 +1288,8 @@
    "side": "short",
    "source": "rejected",
    "close": 1796662800000,
-   "pnl": -41.109594701986744,
-   "done": false,
+   "pnl": -23.785091390728407,
+   "done": true,
    "ratio": 3.01,
    "loud": true
   }
