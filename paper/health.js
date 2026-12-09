@@ -1,7 +1,8 @@
 // Writes the wallet's health.json and experiment.json at the end of each run (paper/run.sh), for paper.html's 运行健康 card.
-//   node paper/health.js [reason]     (env: RUN_ID, MODE; a reason means the run went wrong: status error)
-// health.json: status (healthy / error), the last decision's time, the latest market data time in the log, the run.
-// A run that never gets here leaves the old file; the dashboard then flags it as stale once 30 minutes pass without a decision.
+//   node paper/health.js [reason]     (env: RUN_ID, MODE, AI_RAN 1/0, WAKE_REASON; a reason means the run went wrong: status error)
+// health.json: status (healthy / error), when this run checked in (checked_at, every 15 minutes even when the trader AI
+// didn't run), the last decision's time, whether the AI ran and why or why not, the latest market data time, the run.
+// A run that never gets here leaves the old file; the dashboard flags it as stale once checked_at is 30 minutes old.
 // experiment.json: the rule version and this wallet's mode; started_at is when this rule version first ran here.
 const fs = require('fs');
 const path = require('path');
@@ -14,7 +15,7 @@ const read = name => { try { return JSON.parse(fs.readFileSync(path.join(DIR, na
 const reason = process.argv[2], log = readLog(), last = log.at(-1);
 const marketAt = log.filter(e => e.market_data_at).at(-1)?.market_data_at || null;
 write('health.json', {status: reason ? 'error' : 'healthy', last_decision_at: last?.time || null, market_data_at: marketAt, market_source: SOURCE,
-  workflow_run: process.env.RUN_ID || 'local', checked_at: new Date().toISOString(), ...reason && {reason}});
+  workflow_run: process.env.RUN_ID || 'local', checked_at: new Date().toISOString(), ai_ran: process.env.AI_RAN === '1', wake_reason: process.env.WAKE_REASON || null, ...reason && {reason}});
 
 const m = MODES[MODE], old = read('experiment.json'), now = new Date().toISOString();
 const limits = `每笔风险 ${m.risk * 100}%、同方向 ${m.side * 100}%、最高 ${m.leverage}x、日亏 ${m.dailyLoss * 100}% 停手${m.target ? `、目标每天 +${m.target} USDT` : ''}${m.ordersOnly ? '、只用挂单开仓' : ''}`;

@@ -34,7 +34,7 @@ const {loadState, saveState, appendLog, bitget, orderTrigger, orderWhen, utc8} =
       continue;
     }
     const why = `挂单触发（${utc8(hit.time)} 小时线收在 ${hit.price}，${orderWhen(o)}）：`;
-    const argv = [...o.argv.slice(0, -1), why + o.argv.at(-1)], env = {...process.env, ORDER_FILL: '1'};
+    const argv = [...o.argv.slice(0, -1), why + o.argv.at(-1)], env = {...process.env, ORDER_FILL: '1', ORDER_LEVEL: String(o.level)};
     delete env.PROPOSALS_FILE;
     const r = spawnSync(process.execPath, [require.resolve('./trade.js'), ...argv], {env, encoding: 'utf8'});
     if (r.status === 0) {

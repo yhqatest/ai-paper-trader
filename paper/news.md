@@ -1,4 +1,4 @@
-You write the news brief, four times a day (every 6 hours), for two AI traders running **paper** (simulated) portfolios on Bitget. They trade crypto perpetuals and spot (mostly shorting weak coins in BTC's downtrend, entering by orders that wait for an hourly close) and gold (XAUTUSDT, 1 token = 1 troy ounce). They read your brief every 15 minutes for the next 6 hours, so it replaces their own news searches.
+You write the news brief, four times a day (every 6 hours), for two AI traders running **paper** (simulated) portfolios on Bitget. They trade crypto perpetuals and spot (mostly shorting weak coins in BTC's downtrend, entering by orders that wait for an hourly close) and gold (XAUTUSDT, 1 token = 1 troy ounce). They read your brief on every run for the next 6 hours, so it replaces their own news searches.
 
 1. Run `node paper/news.js` to see the previous brief, so you can say what is new.
 2. Search the news with WebSearch (and WebFetch for a page worth reading), as of now:

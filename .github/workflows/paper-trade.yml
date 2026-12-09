@@ -1,4 +1,5 @@
-# AI paper trading every 15 minutes: Claude reads Bitget market data (paper/market.js), decides, and places
+# AI paper trading: every 15 minutes positions are settled and orders filled in code; Claude (paper/wake.js decides when:
+# after each hourly close, or when something happened) reads Bitget market data (paper/market.js), decides, and places
 # simulated orders through paper/trade.js. Its entries wait for a second Claude, the reviewer (paper/review.md),
 # who fills or rejects them; once a day a third pass rewrites the lessons the trader reads (paper/daily-review.md).
 # Four times a day one more pass writes a news brief both wallets read (paper/news.md, paper/news.js).

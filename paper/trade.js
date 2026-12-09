@@ -6,6 +6,10 @@
 //   node paper/trade.js long  SYMBOL MARGIN_USDT LEVERAGE STOP TAKE "reason"   (opens at the ask)
 //   node paper/trade.js short SYMBOL MARGIN_USDT LEVERAGE STOP TAKE "reason"   (opens at the bid)
 //   node paper/trade.js close SYMBOL PERCENT "reason"                          (closes that % of the position)
+// A position filled from an order keeps a failure level: its trigger level a third of an hourly range back the other way.
+// Closing it early (sell / close) is allowed only once an hourly candle has closed past that level, or at ≥1R profit;
+// otherwise the stop and take-profit decide. By 12-09 the AI's own early exits were 1 win in 19 (−142.3 USDT), and the
+// replay put them about 26 USDT behind simply holding.
 // Both:
 //   node paper/trade.js stops SYMBOL STOP TAKE "reason"    (moves a position's stop-loss / take-profit)
 // Orders (an entry that waits for an hourly close past a level; paper/orders.js fills it at the next run after that close):
@@ -47,7 +51,7 @@ const {backtest, btText} = require('./backtest');
 const {GOLD, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
   GOLD_MAX_LEVERAGE, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT, MAX_ORDERS, ORDER_HOURS, ORDERS_ONLY, orderWhen,
   loadState, saveState, readLog, appendLog, tickers, futuresTickers, hourlyAtr, atrStop, recentLoss, btcTrend, riskBudget, riskToday, dayStart,
-  liqPrice, openRisk, sellSpot, closeFutures, settle, value} = require('./lib');
+  liqPrice, openRisk, sellSpot, closeFutures, settle, value, bitget} = require('./lib');
 
 const fail = msg => { console.error('REJECTED: ' + msg); process.exit(1); };
 const TRADES = ['buy', 'sell', 'long', 'short', 'close'];
@@ -117,6 +121,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     const [, pctStr, reason] = args, pct = +pctStr, t = tk[symbol];
     if (!(pct > 0) || !reason) fail(USAGE);
     if (!state.positions[symbol]) fail(`没有持有 ${symbol}`);
+    await earlyExit(symbol, state.positions[symbol], 'long', state.positions[symbol].cost / state.positions[symbol].qty, +t.bidPr, false);
     const r = sellSpot(state, symbol, Math.min(pct, 100) / 100, +t.bidPr, {reason});
     saveState(state);
     return console.log(`OK sold ${r.qty} ${symbol} @ ${t.bidPr} for ${r.back.toFixed(2)} USDT (pnl ${r.pnl.toFixed(2)})`);
@@ -126,6 +131,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     if (!(pct > 0) || !reason) fail(USAGE);
     if (!p) fail(`没有 ${symbol} 合约仓位`);
     const price = p.side === 'long' ? +t.bidPr : +t.askPr;
+    await earlyExit(symbol, p, p.side, p.entry, price, true);
     const r = closeFutures(state, symbol, Math.min(pct, 100) / 100, price, {reason});
     saveState(state);
     return console.log(`OK closed ${Math.min(pct, 100)}% of ${symbol} ${p.side} @ ${price}, got back ${r.back.toFixed(2)} USDT (pnl ${r.pnl.toFixed(2)})`);
@@ -209,7 +215,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     if (PROPOSALS && !amending) return propose(symbol, loss, long, plan(), false);
     if (order) return arm(state, order, symbol, long, plan(), [action, ...args], amending);
     const qty = amount * (1 - FEE) / price, p = state.positions[symbol] || {qty: 0, cost: 0};
-    state.positions[symbol] = {qty: p.qty + qty, cost: p.cost + amount, stop, take, checked: new Date().toISOString()};
+    state.positions[symbol] = {qty: p.qty + qty, cost: p.cost + amount, stop, take, checked: new Date().toISOString(), ...exitRule(true, atr, stop)};
     state.cash -= amount;
     saveState(state);
     appendLog({action, symbol, price, qty, usdt: amount, fee, stop, take, reason, ...filled()});
@@ -225,7 +231,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (amount > v.total * MAX_WEIGHT) fail(`保证金会超过组合的 ${MAX_WEIGHT * 100}%（最多 ${(v.total * MAX_WEIGHT).toFixed(2)} USDT）`);
   if (used + amount > v.total * MAX_FUT_MARGIN) fail(`合约保证金合计会超过组合的 ${MAX_FUT_MARGIN * 100}%（还能用 ${(v.total * MAX_FUT_MARGIN - used).toFixed(2)} USDT）`);
   const now = new Date().toISOString();
-  const pos = {side: action, qty: exposure / price, entry: price, margin: amount, cost: amount + fee, leverage, stop, take, funding: 0, opened: now, checked: now};
+  const pos = {side: action, qty: exposure / price, entry: price, margin: amount, cost: amount + fee, leverage, stop, take, funding: 0, opened: now, checked: now, ...exitRule(long, atr, stop)};
   const liq = liqPrice(pos);
   if (long ? stop <= liq : stop >= liq) fail(`止损 ${stop} 在强平价 ${fmt(liq)} 之外，降低杠杆或把止损挪近`);
   if (PROPOSALS && !amending) return propose(symbol, loss, long, plan(), true);
@@ -260,6 +266,26 @@ function arm(state, {when, level, zone}, symbol, long, {stop, take, qty, risk}, 
   const backtest = process.env.BACKTEST ? JSON.parse(process.env.BACKTEST) : undefined;
   appendLog({action: 'order', symbol, side, when, zone, level, stop, take, qty, risk, placed, expires, ...amending && {amended: true}, ...backtest && {backtest}, reason: argv.at(-1)});
   console.log(`OK order ${amending ? 'amended' : 'armed'}: ${argv[0]} ${symbol} at the first run after the trigger (${orderWhen({when, zone, level, side})}), until ${expires.slice(5, 16)} UTC; stop ${stop} take ${take}, risk ${risk.toFixed(2)} USDT`);
+}
+// At an order's fill (paper/orders.js passes its level): the failure level, a third of an hourly range back past the
+// trigger level, and the risk at entry (1R) for the early-exit rule.
+function exitRule(long, atr, stop) {
+  const level = +process.env.ORDER_LEVEL;
+  if (!process.env.ORDER_FILL || !(level > 0)) return {};
+  const fmtLevel = v => +v.toPrecision(6);
+  return {invalid: fmtLevel(level + (long ? -1 : 1) * atr / 3), risk0: Math.abs(level - stop)};
+}
+// The early-exit rule (see the top): a position with a failure level may be closed by the AI only after an hourly candle
+// closed past it, or at ≥1R profit.
+async function earlyExit(symbol, p, side, entry, price, futures) {
+  if (!p.invalid) return;
+  const long = side === 'long', gain = (long ? 1 : -1) * (price - entry);
+  if (p.risk0 && gain >= p.risk0) return;
+  const k = (await bitget(futures ? `/api/v2/mix/market/candles?symbol=${symbol}&productType=USDT-FUTURES&granularity=1H&limit=2`
+    : `/api/v2/spot/market/candles?symbol=${symbol}&granularity=1h&limit=2`)).map(x => x.map(Number)).sort((a, b) => a[0] - b[0]);
+  const close = k[0][4]; // the last closed hour
+  if (long ? close <= p.invalid : close >= p.invalid) return;
+  fail(`提前平仓只在小时线收盘越过失效价 ${p.invalid}（${long ? '收在它下方' : '收在它上方'}）或盈利 ≥1R 时允许；上一根小时线收在 ${close}，现在盈利 ${(gain / (p.risk0 || 1)).toFixed(2)}R。其余交给止损 ${p.stop} 和止盈 ${p.take}：AI 提前平仓 19 笔只赢 1 笔（−142.3 USDT），推演比拿着少赚约 26。要锁利润就用 stops 移止损`);
 }
 // An entry filled by paper/orders.js is tagged, so it doesn't count toward the trader's trades per run.
 const filled = () => process.env.ORDER_FILL ? {trigger: 'order'} : {};

@@ -3,7 +3,10 @@
 //   node paper/lessons.js due        → exit 0 if the last review was ≥24h ago (or never), else 1
 //   node paper/lessons.js            → current lessons, the overall record, and every decision of the last 48h in full
 //   node paper/lessons.js save "md"  → replaces lessons.md (markdown bullets, ≤3000 characters)
+//   node paper/lessons.js suggest "md" → replaces rule-suggestions.md: lessons that held for days and a tool could check,
+//                                       proposed to the owner as hard rules (≤1500 characters; nothing changes until they agree)
 const fs = require('fs');
+const path = require('path');
 const {LESSONS, readLog, record} = require('./lib');
 
 const DAY = 864e5;
@@ -12,6 +15,11 @@ const reviewed = () => Date.parse((read().match(/^<!-- reviewed (\S+) -->/) || [
 const [cmd, text] = process.argv.slice(2);
 
 if (cmd === 'due') process.exit(Date.now() - reviewed() >= DAY ? 0 : 1);
+if (cmd === 'suggest') {
+  if (!text || text.length > 1500) { console.error('REJECTED: 需要 1 到 1500 个字符的规则建议'); process.exit(1); }
+  fs.writeFileSync(path.join(path.dirname(LESSONS), 'rule-suggestions.md'), `<!-- suggested ${new Date().toISOString()} -->\n${text.trim()}\n`);
+  return console.log('OK rule suggestions saved for the owner');
+}
 if (cmd === 'save') {
   if (!text || text.length > 3000) { console.error('REJECTED: 需要 1 到 3000 个字符的教训'); process.exit(1); }
   fs.writeFileSync(LESSONS, `<!-- reviewed ${new Date().toISOString()} -->\n${text.trim()}\n`);
