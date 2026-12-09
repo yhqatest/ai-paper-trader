@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T20:02:18.040Z",
+ "updated": "2026-12-09T21:03:27.392Z",
  "noLevels": 30,
  "cases": [
   {
@@ -194,6 +194,31 @@
    "cancelled": "2026-12-07T03:02:20.378Z"
   },
   {
+   "id": "order|2026-12-09T07:31:16.620Z|XAUTUSDT",
+   "time": "2026-12-09T07:31:16.620Z",
+   "symbol": "XAUTUSDT",
+   "gold": true,
+   "kind": "cancelled",
+   "why": "triggered",
+   "side": "long",
+   "when": "above",
+   "level": 3793,
+   "stop": 3750,
+   "take": 3860,
+   "actual": 0,
+   "note": "止盈距离 38.3000 不到止损距离 71.7000 的 1.2 倍，赚亏比不够",
+   "entry": 3821.56,
+   "entryTime": 1796850130345,
+   "qty": 0.00777748484049565,
+   "estimated": false,
+   "alt": -0.03566654996045346,
+   "outcome": "open",
+   "exit": 3821.56,
+   "exitTime": 1796850206394,
+   "done": false,
+   "cancelled": "2026-12-09T21:02:10.345Z"
+  },
+  {
    "id": "order|2026-12-09T10:02:06.633Z|BTCUSDT",
    "time": "2026-12-09T10:02:06.633Z",
    "symbol": "BTCUSDT",
@@ -243,6 +268,23 @@
    "take": 41400,
    "actual": 0,
    "note": "46800不是区间外沿：近48小时低点在46201（12-09 00点）、46370（12-08 23点）、46064（12-07 22点），46840只是今天11点的一根影线，收破46800后下方约1倍小时波幅（526）就是46200-46370支撑，等于在大区间46064-4",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
+  },
+  {
+   "id": "rejected|2026-12-09T21:03:19.741Z|XAUTUSDT",
+   "time": "2026-12-09T21:03:19.741Z",
+   "symbol": "XAUTUSDT",
+   "gold": true,
+   "kind": "rejected",
+   "side": "long",
+   "when": "above",
+   "level": 3820,
+   "stop": 3770,
+   "take": 3900,
+   "actual": 0,
+   "note": "止损3770在3720-3798旧区间里面，正处在FOMC两根大K线（3701-3829）的噪音中，21:30 CPI很容易扫掉；止盈3900在11-16/17的3870-3883阻力上方，按3870算盈亏比只有约1.0。04点一根K线从3726拉到3829，此时在3820追多是",
    "outcome": "none",
    "alt": 0,
    "done": false
@@ -297,6 +339,18 @@
    "done": true,
    "ratio": 1.21,
    "loud": false
+  },
+  {
+   "id": "order|2026-12-09T07:31:16.620Z|XAUTUSDT",
+   "time": "2026-12-09T07:31:16.620Z",
+   "symbol": "XAUTUSDT",
+   "side": "long",
+   "source": "cancelled",
+   "close": 1796850000000,
+   "pnl": -0.03566654996045346,
+   "done": false,
+   "ratio": 5.8,
+   "loud": true
   }
  ]
 }

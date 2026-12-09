@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-09T20:45:48.814Z",
-  "market_data_at": "2026-12-09T20:01:43.606Z",
+  "last_decision_at": "2026-12-09T21:01:58.751Z",
+  "market_data_at": "2026-12-09T21:00:45.996Z",
   "market_source": "Bitget public API",
-  "workflow_run": "48401270386",
-  "checked_at": "2026-12-09T20:45:56.215Z",
+  "workflow_run": "48404133326",
+  "checked_at": "2026-12-09T21:02:08.758Z",
   "ai_ran": true,
-  "wake_reason": "XAUTUSDT 现价 3810.17 离挂单触发价 3805 不到 0.5 倍小时波幅"
+  "wake_reason": "新的小时线收盘"
 }
