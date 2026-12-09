@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T10:02:16.856Z",
+ "updated": "2026-12-09T11:02:50.226Z",
  "noLevels": 30,
  "cases": [
   {
@@ -192,6 +192,43 @@
    "alt": 0,
    "done": true,
    "cancelled": "2026-12-07T03:02:20.378Z"
+  },
+  {
+   "id": "order|2026-12-09T10:02:06.633Z|BTCUSDT",
+   "time": "2026-12-09T10:02:06.633Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "below",
+   "level": 46000,
+   "stop": 48900,
+   "take": 41000,
+   "actual": 0,
+   "note": "BTC 16点收48530、18点收48566，两次收在48450上方，18点盘中冲到49255越过区间上沿48765，三角收敛已向上破、46000跌破单离现价5倍波幅，按教训撤单等新区间；改挂上沿冲高失败单。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-09T11:02:01.587Z"
+  },
+  {
+   "id": "rejected|2026-12-09T11:02:45.036Z|BTCUSDT",
+   "time": "2026-12-09T11:02:45.036Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "reject",
+   "zone": 48900,
+   "level": 48300,
+   "stop": 49600,
+   "take": 46300,
+   "actual": 0,
+   "note": "18点冲到49255后收48566，触发价48300离失败高点约955（1.77倍小时波幅540），超过教训里的1.5倍上限，止盈46300只得1.54倍盈亏比；且15、18点放量（508/645）向上破了三角收敛上沿48765，不是被反复测试后的阻力失败。离FOMC只剩几小时，",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,

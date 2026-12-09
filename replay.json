@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T10:01:45.935Z",
+ "updated": "2026-12-09T11:01:33.587Z",
  "noLevels": 21,
  "cases": [
   {
@@ -670,10 +670,10 @@
    "entryTime": 1796652000000,
    "qty": 0.8789808917197452,
    "estimated": false,
-   "alt": 19.70243755414015,
+   "alt": 6.385877044586028,
    "outcome": "open",
-   "exit": 755.74,
-   "exitTime": 1796810497791,
+   "exit": 770.89,
+   "exitTime": 1796814089714,
    "done": false
   },
   {
@@ -694,10 +694,10 @@
    "entryTime": 1796648451505,
    "qty": 0.023829787234042554,
    "estimated": false,
-   "alt": -32.26862311489366,
+   "alt": -41.65994226382979,
    "outcome": "open",
-   "exit": 48156,
-   "exitTime": 1796810503087,
+   "exit": 48550.1,
+   "exitTime": 1796814090478,
    "done": false,
    "cancelled": "2026-12-07T13:00:51.505Z"
   },
@@ -714,11 +714,11 @@
    "take": 41500,
    "qty": 0.02144532942170525,
    "actual": -24.653993064580533,
-   "alt": -33.952687901831894,
+   "alt": -42.404292226925904,
    "note": "论点破坏，按承诺平仓：做空理由是高点48765→47634逐级降低、收在47000下方，但15:00放量（878，约2倍均量）盘中冲到48090、收在47619，收回47300平仓线上方约1/2小时波幅，抬高了反弹高点。不等49440止损，认错少亏。",
    "outcome": "open",
-   "exit": 48156,
-   "exitTime": 1796810503466,
+   "exit": 48550.1,
+   "exitTime": 1796814091033,
    "done": false
   },
   {
@@ -738,10 +738,10 @@
    "entryTime": 1796662800000,
    "qty": 1.3245033112582782,
    "estimated": false,
-   "alt": -11.281780132450336,
+   "alt": -31.348005298013224,
    "outcome": "open",
-   "exit": 755.74,
-   "exitTime": 1796810504018,
+   "exit": 770.89,
+   "exitTime": 1796814091578,
    "done": false
   },
   {
@@ -816,11 +816,11 @@
    "entryTime": 1796724119050,
    "qty": 0.04380302956915087,
    "estimated": false,
-   "alt": -31.87469193202936,
-   "outcome": "open",
-   "exit": 48156,
-   "exitTime": 1796810504371,
-   "done": false
+   "alt": -63.34388345024671,
+   "outcome": "stop",
+   "exit": 48874.425,
+   "exitTime": 1796811720000,
+   "done": true
   },
   {
    "id": "order|2026-12-08T10:16:45.040Z|BTCUSDT",
@@ -931,6 +931,25 @@
    "alt": 0,
    "done": false,
    "cancelled": "2026-12-09T05:33:46.740Z"
+  },
+  {
+   "id": "order|2026-12-09T05:34:32.400Z|ETHUSDT",
+   "time": "2026-12-09T05:34:32.400Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "below",
+   "level": 1398,
+   "stop": 1433,
+   "take": 1335,
+   "actual": 0,
+   "note": "ETH 18:00冲到1463.63、收1447.65，高点1448→1439逐级降低的结构已被打破，跟BTC一起突破，不再是独立弱势；收破1398的空单前提没了，撤单。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-09T11:01:11.272Z"
   },
   {
    "id": "rejected|2026-12-09T05:34:36.659Z|XAUTUSDT",
@@ -1228,7 +1247,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1796652000000,
-   "pnl": 19.70243755414015,
+   "pnl": 6.385877044586028,
    "done": false,
    "ratio": 0.91,
    "loud": false
@@ -1240,7 +1259,7 @@
    "side": "short",
    "source": "cancelled",
    "close": 1796648400000,
-   "pnl": -32.26862311489366,
+   "pnl": -41.65994226382979,
    "done": false,
    "ratio": 1.22,
    "loud": false
@@ -1252,7 +1271,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1796662800000,
-   "pnl": -11.281780132450336,
+   "pnl": -31.348005298013224,
    "done": false,
    "ratio": 3.01,
    "loud": true
