@@ -1,8 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-09T07:16:19.310Z",
+  "last_decision_at": "2026-12-09T07:30:51.097Z",
   "market_data_at": "2026-12-09T07:16:15.275Z",
   "market_source": "Bitget public API",
-  "workflow_run": "48250432803",
-  "checked_at": "2026-12-09T07:16:32.950Z"
+  "workflow_run": "48252557654",
+  "checked_at": "2026-12-09T07:31:01.692Z",
+  "ai_ran": true,
+  "wake_reason": "第一次按新节奏运行"
 }
