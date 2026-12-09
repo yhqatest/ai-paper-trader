@@ -7,7 +7,7 @@
 //                                    last 48 hourly and 30 daily candles
 const fs = require('fs');
 const {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, GOLD, MIN_VOLUME, MIN_FUT_VOLUME, MAX_LEVERAGE, GOLD_MAX_LEVERAGE, START_CASH, RISK_PER_TRADE, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
-  MAX_ORDERS, loadState, saveState, readLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, riskBudget, dayStart, openRisk, settle, value} = require('./lib');
+  MAX_ORDERS, orderWhen, loadState, saveState, readLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, riskBudget, dayStart, openRisk, settle, value} = require('./lib');
 
 const pct = (v, d = 2) => `${(+v * 100).toFixed(d)}%`;
 let ch = {};
@@ -47,7 +47,7 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
   console.log(`== Portfolio (${new Date().toISOString()})\ntotal ${v.total.toFixed(2)} USDT (start ${state.start || START_CASH}, ${((v.total / (state.start || START_CASH) - 1) * 100).toFixed(2)}%), cash ${v.cash.toFixed(2)}`);
   v.positions.forEach(p => console.log(`  spot ${p.symbol} qty ${p.qty} value ${p.value.toFixed(2)} cost ${p.cost.toFixed(2)} pnl ${p.pnlPct.toFixed(2)}%`));
   v.futures.forEach(f => console.log(`  ${f.side.toUpperCase()} ${f.symbol} ${f.leverage}x qty ${f.qty} entry ${f.entry} now ${f.price} equity ${f.value.toFixed(2)} cost ${f.cost.toFixed(2)} pnl ${f.pnlPct.toFixed(2)}% stop ${f.stop} take ${f.take} liquidation ${f.liq.toPrecision(6)} funding paid ${f.funding.toFixed(4)}`));
-  console.log(state.orders.length ? `armed orders (${state.orders.length}/${MAX_ORDERS}; filled at the first run after the trigger closes):\n${state.orders.map(o => `  ${o.argv.slice(0, -1).join(' ')} — when an hourly candle closes ${o.when} ${o.level}, expires ${o.expires.slice(5, 16)} UTC`).join('\n')}` : 'armed orders: none');
+  console.log(state.orders.length ? `armed orders (${state.orders.length}/${MAX_ORDERS}; filled at the first run after the trigger closes):\n${state.orders.map(o => `  ${o.argv.slice(0, -1).join(' ')} — fills after: ${orderWhen(o)}, expires ${o.expires.slice(5, 16)} UTC (amend to move its stop / take-profit or extend it)`).join('\n')}` : 'armed orders: none');
   const today = v.total / day.total - 1, todayUsdt = v.total - day.total;
   console.log(`today (UTC+8 ${day.date}) ${(today * 100).toFixed(2)}% (${todayUsdt >= 0 ? '+' : ''}${todayUsdt.toFixed(2)} USDT) from ${day.total.toFixed(2)}${today <= -DAILY_LOSS_STOP ? ' → DAILY LOSS LIMIT HIT, no new entries today' : ''}`);
   if (DAILY_TARGET) console.log(`daily target +${DAILY_TARGET} USDT: ${todayUsdt >= DAILY_TARGET ? 'HIT — protect it, tighten stops and only take A+ setups' : `${(DAILY_TARGET - todayUsdt).toFixed(2)} USDT to go`}`);

@@ -18,8 +18,9 @@ const MIN_VOLUME = 1e7;       // only coins with ≥10M USDT traded in 24h, whic
 // 21 market-entry shorts +16.4, so the 50 wallet enters only through orders, at 2% risk so its results are big enough to read
 // (at 1% and 2x its trades moved cents). ordersOnly = every entry must be an order.
 const MODES = {
-  aggressive: {label: '激进', risk: 0.05, side: 0.08, leverage: 10, futMargin: 0.8, weight: 0.5, dailyLoss: 0.1, target: 20},
-  steady: {label: '只挂单', risk: 0.02, side: 0.04, leverage: 5, futMargin: 0.6, weight: 0.6, dailyLoss: 0.05, target: 0, ordersOnly: true},
+// On 2026-12-09 aggressive went orders-only too: by then its 38 market entries had made −44.3 USDT and its 6 order fills +300.9.
+  aggressive: {label: '激进', risk: 0.05, side: 0.08, leverage: 10, futMargin: 0.8, weight: 0.5, dailyLoss: 0.1, target: 20, ordersOnly: true},
+  steady: {label: '稳健', risk: 0.02, side: 0.04, leverage: 5, futMargin: 0.6, weight: 0.6, dailyLoss: 0.05, target: 0, ordersOnly: true},
   normal: {label: '标准', risk: 0.025, side: 0.04, leverage: 5, futMargin: 0.5, weight: 0.3, dailyLoss: 0.05, target: 0},
 };
 const MODE = MODES[process.env.MODE] ? process.env.MODE : 'normal', M = MODES[MODE];
@@ -37,18 +38,27 @@ const MMR = 0.005;            // maintenance margin rate used for the liquidatio
 const RISK_PER_TRADE = M.risk; // a stopped-out entry loses ≤ this share of the portfolio (half that after a losing streak)
 const LOSS_STREAK = 3;        // this many losing exits in a row halves the risk until a win
 const MIN_REWARD_RISK = 1.5;  // take-profit distance ≥1.5× the stop distance
+// An order is checked at 1.5× from its trigger level when armed; at the fill the price is a little past the level, which
+// eats into the ratio. By 12-09 eleven triggered orders had been dropped at 1.3–1.48×, and played out they would have
+// made about +284 USDT (take-profits +486, stops −183), so the fill only needs this much.
+const FILL_REWARD_RISK = 1.2;
 const ATR_STOP = 1.5;         // stop ≥1.5× the coin's average hourly range away, so normal swings don't hit it
 const GOLD_ATR_STOP = 2;      // gold's breakouts kept wicking back through stops at 1.5×, so it needs 2×
 // Gold is exempt from the BTC rules, so it became where the bot went when crypto was blocked: 2 wins in 8, −33 USDT
 // by 12-02, the last two 5x shorts −31.7. Until it earns more, gold trades at half the risk and ≤3x.
 const GOLD_RISK = 0.5;        // gold's risk per trade = this × the mode's
 const GOLD_MAX_LEVERAGE = 3;
+// Gold shorts: 0 wins in 2, −31.7 USDT. Gold is long only.
+// Longs, spot or futures, only in the majors and gold: the first 8 longs, all in small coins, were all stopped out.
+const LONG_COINS = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'XRPUSDT', 'BNBUSDT', 'XAUTUSDT'];
 const SCRATCH = 0.002;        // a losing exit smaller than this share of the starting cash (a stop moved to break-even) doesn't count toward a losing streak
 const STALL_HOURS = 3;        // BTC's rebound counts as stalled once its 12-hour high is this many closed hours old…
 const STALL_DROP = 0.01;      // …and the last hourly close is at least this far below that high
 // Orders: an entry that fills on its own once an hourly candle closes past a level (paper/orders.js, every run).
 const MAX_ORDERS = 3;         // armed at once per wallet
-const ORDER_HOURS = 12;       // an order not triggered by then is dropped
+// An order not triggered by then is dropped. 12 hours had the trader cancelling and re-placing the same order every few
+// hours (12-05 to 12-08: 35 placed, 32 cancelled, 2 filled); now it amends one instead (trade.js amend), which also extends it.
+const ORDER_HOURS = 24;
 const COOLDOWN_HOURS = 2;     // no re-entry on the same coin and side within 2h of a losing exit: all three instant re-entries lost
 const DAILY_LOSS_STOP = M.dailyLoss; // no new entries once the portfolio is this far below where it started the day (UTC+8)
 const SIDE_RISK = M.side;     // all crypto positions on one side together lose ≤ this share if every stop is hit (BTC and alts move together)
@@ -121,6 +131,28 @@ async function hourlyAtr(symbol, futures) {
 
 // How far the stop must be, in multiples of the hourly range, for this coin.
 const atrStop = symbol => symbol === GOLD ? GOLD_ATR_STOP : ATR_STOP;
+
+// When an order triggers, given hourly candles [time, open, high, low, close] oldest first: the first candle closing after
+// `from` and by `to` that closes at or past the level (above / below), or, for a reject order, that closes back under
+// (short) / over (long) the level once price has reached the zone since `from`, in that candle or an earlier one: a push
+// into resistance (support) that failed. Returns {time: the close's time, price: the close} or null.
+const HOUR = 3600000;
+function orderTrigger(o, candles, from, to) {
+  let touched = false;
+  for (const [t, , high, low, close] of candles) {
+    if (t + HOUR <= from || t + HOUR > to) continue;
+    if (o.when === 'reject') {
+      touched ||= o.side === 'short' ? high >= o.zone : low <= o.zone;
+      if (!touched || (o.side === 'short' ? close > o.level : close < o.level)) continue;
+    } else if (o.when === 'above' ? close < o.level : close > o.level) continue;
+    return {time: t + HOUR, price: close};
+  }
+  return null;
+}
+// An order's trigger in Chinese, for logs and messages.
+const orderWhen = o => o.when === 'reject'
+  ? `${o.side === 'short' ? `冲到 ${o.zone} 以上后小时线收回 ${o.level} 下方` : `跌到 ${o.zone} 以下后小时线收回 ${o.level} 上方`}`
+  : `小时线收${o.when === 'above' ? '上' : '下'} ${o.level}`;
 
 // The most recent losing exit on this coin and side (spot sells count as long) within the cooldown, if any.
 function recentLoss(log, symbol, side, now = Date.now()) {
@@ -307,7 +339,7 @@ function value(state, tk, ftk = {}) {
 }
 
 module.exports = {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
-  RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
-  MAX_ORDERS, ORDER_HOURS, utc8,
+  RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
+  MAX_ORDERS, ORDER_HOURS, orderTrigger, orderWhen, utc8,
   loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, lossStreak, riskBudget, dayStart, btcAt,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value};

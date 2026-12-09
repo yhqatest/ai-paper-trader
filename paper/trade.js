@@ -11,6 +11,12 @@
 // Orders (an entry that waits for an hourly close past a level; paper/orders.js fills it at the next run after that close):
 //   node paper/trade.js order above|below LEVEL buy|long|short SYMBOL … "reason"   (the entry's own arguments follow;
 //                                                           checked as if filled at LEVEL, then reviewed like any entry)
+//   node paper/trade.js order reject ZONE LEVEL long|short SYMBOL … "reason"   (a failed push: fills once price has reached
+//                                                           ZONE and an hourly candle closes back past LEVEL, e.g. a short
+//                                                           after a wick into the top of a range closes back under it)
+//   node paper/trade.js amend SYMBOL STOP TAKE [AMOUNT] "reason"   (moves an armed order's stop / take-profit, and its size
+//                                                           if given, and extends it ORDER_HOURS from now; the trigger stays,
+//                                                           every rule is checked again, no second review)
 //   node paper/trade.js cancel SYMBOL "reason"             (drops that coin's order)
 // Decisions:
 //   node paper/trade.js hold "reason"                      (records a no-trade decision)
@@ -20,7 +26,8 @@
 // a cap per coin (futures: by margin), a cap on futures margin in total, a leverage cap, ≤3 trades per run.
 // Every entry (buy, long, short) also needs:
 //   - a stop at least 1.5× the coin's average hourly range away (gold 2×; for futures, before the liquidation price),
-//   - a take-profit at least 1.5× as far as the stop,
+//   - a take-profit at least 1.5× as far as the stop (an order filling: 1.2× from the fill price, it passed 1.5× from its level),
+//   - longs only in the majors and gold (LONG_COINS), and no gold shorts,
 //   - size such that hitting the stop loses at most the mode's risk per trade (half after 3 losing exits in a row),
 //   - no buying or going long while BTC's daily trend is down, and no shorting while BTC is ≥5% above its 3-day low
 //     unless that rebound has stalled (its 12-hour high ≥3 closed hours old and the last close ≥1% under it);
@@ -28,7 +35,7 @@
 //   - all crypto positions on the same side within the mode's same-side risk if every stop is hit (gold is exempt from these three),
 //   - no new entries once the portfolio is down the mode's daily loss limit, and no adding to a losing spot position,
 //   - no re-entry on the same coin and side within 2 hours of a losing exit there.
-// In a wallet whose mode is orders-only (MODES in lib.js), every entry must be an order.
+// In a wallet whose mode is orders-only (MODES in lib.js; both wallets since 12-09), every entry must be an order.
 // Gold trades at half the risk and at most 3x. The losing streak is counted apart for gold and for crypto.
 // Spot coins need ≥10M USDT of 24h volume (gold ≥1M).
 // Stops, take-profits, funding and liquidation are applied by settle (lib.js) every run.
@@ -36,26 +43,44 @@
 // filled, and a second AI approves or rejects it afterwards (paper/review.js). Exits and stop moves happen at once.
 const fs = require('fs');
 const {GOLD, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
-  GOLD_MAX_LEVERAGE, MIN_REWARD_RISK, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT, MAX_ORDERS, ORDER_HOURS, ORDERS_ONLY,
+  GOLD_MAX_LEVERAGE, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT, MAX_ORDERS, ORDER_HOURS, ORDERS_ONLY, orderWhen,
   loadState, saveState, readLog, appendLog, tickers, futuresTickers, hourlyAtr, atrStop, recentLoss, btcTrend, riskBudget, dayStart,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value} = require('./lib');
 
 const fail = msg => { console.error('REJECTED: ' + msg); process.exit(1); };
 const TRADES = ['buy', 'sell', 'long', 'short', 'close'];
-const USAGE = '用法: buy SYMBOL USDT STOP TAKE "reason" | sell SYMBOL PERCENT "reason" | long/short SYMBOL MARGIN LEVERAGE STOP TAKE "reason" | close SYMBOL PERCENT "reason" | stops SYMBOL STOP TAKE "reason" | order above|below LEVEL buy|long|short SYMBOL … "reason" | cancel SYMBOL "reason" | hold "reason" | gold buy|watch|sell "view"';
+const USAGE = '用法: buy SYMBOL USDT STOP TAKE "reason" | sell SYMBOL PERCENT "reason" | long/short SYMBOL MARGIN LEVERAGE STOP TAKE "reason" | close SYMBOL PERCENT "reason" | stops SYMBOL STOP TAKE "reason" | order above|below LEVEL buy|long|short SYMBOL … "reason" | order reject ZONE LEVEL long|short SYMBOL … "reason" | amend SYMBOL STOP TAKE [AMOUNT] "reason" | cancel SYMBOL "reason" | hold "reason" | gold buy|watch|sell "view"';
 const fmt = v => (+v).toPrecision(6);
 const PROPOSALS = process.env.PROPOSALS_FILE;
 const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(PROPOSALS, 'utf8').trim().split('\n').filter(Boolean).length : 0;
 
 (async () => {
   let [action, ...args] = process.argv.slice(2);
-  // An order: `order above|below LEVEL` in front of an entry's own arguments.
-  let order = null;
+  // An order: `order above|below LEVEL` or `order reject ZONE LEVEL` in front of an entry's own arguments.
+  // amending = the armed order being amended, its entry arguments rebuilt with the new stop, take-profit and size.
+  let order = null, amending = null;
   if (action === 'order') {
-    const [when, level] = [args.shift(), +args.shift()];
+    const when = args.shift(), zone = when === 'reject' ? +args.shift() : undefined, level = +args.shift();
     action = args.shift();
-    if (!['above', 'below'].includes(when) || !(level > 0) || !['buy', 'long', 'short'].includes(action)) fail(USAGE);
+    if (!['above', 'below', 'reject'].includes(when) || !(level > 0) || !['buy', 'long', 'short'].includes(action)) fail(USAGE);
     order = {when, level};
+    if (when === 'reject') {
+      if (action === 'buy') fail('被拒挂单只用合约（long / short）');
+      if (action === 'short' ? !(zone > level) : !(zone > 0 && zone < level)) fail(`被拒挂单：空单的冲高区 ZONE 要在 LEVEL 上方，多单的下探区要在 LEVEL 下方`);
+      order.zone = zone;
+    }
+  }
+  if (action === 'amend') {
+    const [symbol, stop, take, ...rest] = args, reason = rest.pop(), amount = rest[0];
+    amending = loadState().orders.find(o => o.symbol === symbol);
+    if (!amending) fail(`没有 ${symbol} 的挂单`);
+    if (!(+stop > 0) || !(+take > 0) || !reason || (amount != null && !(+amount > 0))) fail(USAGE);
+    const a = [...amending.argv], at = a[0] === 'buy' ? 3 : 4;
+    [a[at], a[at + 1]] = [stop, take];
+    if (amount != null) a[2] = amount;
+    a[a.length - 1] = `${a.at(-1).replace(/〔改单：[\s\S]*?〕/g, '')}〔改单：${reason}〕`;
+    [action, ...args] = a;
+    order = {when: amending.when, level: amending.level, zone: amending.zone};
   }
   if (action === 'cancel') {
     const [symbol, reason] = args, state = loadState(), had = state.orders.filter(o => o.symbol === symbol);
@@ -77,7 +102,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   const symbol = args[0];
   if (![...TRADES, 'stops'].includes(action) || !/^[A-Z0-9]+USDT$/.test(symbol || '')) fail(USAGE);
   const run = process.env.RUN_ID || 'local';
-  if (action !== 'stops' && !process.env.ORDER_FILL && readLog().filter(e => e.run === run && TRADES.includes(e.action) && !e.trigger).length + proposals() >= MAX_TRADES_PER_RUN) fail(`每次最多 ${MAX_TRADES_PER_RUN} 笔交易`);
+  if (action !== 'stops' && !amending && !process.env.ORDER_FILL && readLog().filter(e => e.run === run && TRADES.includes(e.action) && !e.trigger).length + proposals() >= MAX_TRADES_PER_RUN) fail(`每次最多 ${MAX_TRADES_PER_RUN} 笔交易`);
 
   const state = loadState();
   // Settle first so a stop or liquidation since the last check can't be traded around.
@@ -124,8 +149,10 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (futures) [amount, leverage, stop, take, reason] = [+args[1], +args[2], +args[3], +args[4], args[5]];
   else [amount, leverage, stop, take, reason] = [+args[1], 1, +args[2], +args[3], args[4]];
   if (!(amount > 0) || !(stop > 0) || !(take > 0) || !reason) fail(USAGE);
-  if (ORDERS_ONLY && !order && !process.env.ORDER_FILL) fail(`这个钱包只用挂单进场：用 order above|below LEVEL ${action} … 挂在关键位，小时线收过去才成交`);
-  const exposure = amount * leverage, fee = exposure * (futures ? FUT_FEE : FEE);
+  if (ORDERS_ONLY && !order && !process.env.ORDER_FILL) fail(`这个钱包只用挂单进场：用 order above|below LEVEL ${action} … 挂在关键位，小时线收过去才成交；区间上沿/下沿被拒用 order reject ZONE LEVEL ${action} …`);
+  if (long && !LONG_COINS.includes(symbol)) fail(`只做多主流币和黄金（${LONG_COINS.map(s => s.replace('USDT', '')).join('、')}）：最早 8 笔小币做多全部止损`);
+  if (!long && symbol === GOLD) fail('黄金只做多：做空黄金 2 笔全亏（−31.7 USDT）');
+  let exposure = amount * leverage, fee = exposure * (futures ? FUT_FEE : FEE);
   // The entry's levels and size, kept with proposals, orders and their rejections so paper/replay.js can play them out.
   const plan = () => ({price, stop, take, qty: exposure / price, risk: loss, ...order});
 
@@ -148,12 +175,19 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (long ? !(stop < price && take > price) : !(stop > price && take < price)) fail(`${action} 的止损要在${order ? '触发价' : '现价'} ${price} ${long ? '下方' : '上方'}，止盈在${long ? '上方' : '下方'}`);
   const risk = Math.abs(price - stop), atr = await hourlyAtr(symbol, futures), mult = atrStop(symbol);
   if (risk < mult * atr) fail(`止损离现价只有 ${fmt(risk)}（${(risk / price * 100).toFixed(2)}%），小于 ${mult} 倍小时平均波动 ${fmt(mult * atr)}（${(mult * atr / price * 100).toFixed(2)}%），正常波动就会打到；止损放远一点、仓位缩小`);
-  if (Math.abs(take - price) < MIN_REWARD_RISK * risk) fail(`止盈距离 ${fmt(Math.abs(take - price))} 不到止损距离 ${fmt(risk)} 的 ${MIN_REWARD_RISK} 倍，赚亏比不够`);
+  const minRR = process.env.ORDER_FILL ? FILL_REWARD_RISK : MIN_REWARD_RISK;
+  if (Math.abs(take - price) < minRR * risk) fail(`止盈距离 ${fmt(Math.abs(take - price))} 不到止损距离 ${fmt(risk)} 的 ${minRR} 倍，赚亏比不够`);
   const {streak, halved, budget} = riskBudget(v.total, readLog(), symbol);
-  const loss = exposure * risk / price + fee * 2;
+  let loss = exposure * risk / price + fee * 2;
   if (loss > budget) {
     const most = budget / (risk / price + (futures ? FUT_FEE : FEE) * 2) / leverage;
-    fail(`打到止损会亏 ${loss.toFixed(2)} USDT，超过上限 ${budget.toFixed(2)}（组合的 ${(budget / v.total * 100).toFixed(2)}%${symbol === GOLD ? '，黄金减半' : ''}${halved ? `，${symbol === GOLD ? '黄金' : '币'}已连亏 ${streak} 笔所以减半` : ''}）；${futures ? '保证金' : '金额'}最多 ${most.toFixed(2)} USDT`);
+    // An order fills past its level, farther from the stop than it was sized for: it shrinks to fit rather than being
+    // dropped (12-07 BTC: refused at 66.89 > 64, re-armed lower, and that one lost −24.65).
+    if (process.env.ORDER_FILL) {
+      reason += `（成交价离止损比触发价远，${futures ? '保证金' : '金额'}从 ${amount} 缩到 ${most.toFixed(2)}，风险不超过 ${budget.toFixed(2)}）`;
+      amount = Math.floor(most * 100) / 100;
+      exposure = amount * leverage; fee = exposure * (futures ? FUT_FEE : FEE); loss = exposure * risk / price + fee * 2;
+    } else fail(`打到止损会亏 ${loss.toFixed(2)} USDT，超过上限 ${budget.toFixed(2)}（组合的 ${(budget / v.total * 100).toFixed(2)}%${symbol === GOLD ? '，黄金减半' : ''}${halved ? `，${symbol === GOLD ? '黄金' : '币'}已连亏 ${streak} 笔所以减半` : ''}）；${futures ? '保证金' : '金额'}最多 ${most.toFixed(2)} USDT`);
   }
   if (symbol !== GOLD) {
     const side = long ? 'long' : 'short', open = openRisk(state)[side], cap = v.total * SIDE_RISK;
@@ -166,8 +200,8 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     const held = v.positions.find(p => p.symbol === symbol);
     if (held && held.pnlPct < 0) fail(`${symbol} 现在亏 ${held.pnlPct.toFixed(2)}%，不在亏损的仓位上加码`);
     if ((held?.value || 0) + amount > v.total * MAX_WEIGHT) fail(`${symbol} 会超过组合的 ${MAX_WEIGHT * 100}%（最多再买 ${(v.total * MAX_WEIGHT - (held?.value || 0)).toFixed(2)} USDT）`);
-    if (PROPOSALS) return propose(symbol, loss, long, plan());
-    if (order) return arm(state, order, symbol, long, plan(), reason);
+    if (PROPOSALS && !amending) return propose(symbol, loss, long, plan());
+    if (order) return arm(state, order, symbol, long, plan(), [action, ...args], amending);
     const qty = amount * (1 - FEE) / price, p = state.positions[symbol] || {qty: 0, cost: 0};
     state.positions[symbol] = {qty: p.qty + qty, cost: p.cost + amount, stop, take, checked: new Date().toISOString()};
     state.cash -= amount;
@@ -188,8 +222,8 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   const pos = {side: action, qty: exposure / price, entry: price, margin: amount, cost: amount + fee, leverage, stop, take, funding: 0, opened: now, checked: now};
   const liq = liqPrice(pos);
   if (long ? stop <= liq : stop >= liq) fail(`止损 ${stop} 在强平价 ${fmt(liq)} 之外，降低杠杆或把止损挪近`);
-  if (PROPOSALS) return propose(symbol, loss, long, plan());
-  if (order) return arm(state, order, symbol, long, plan(), reason);
+  if (PROPOSALS && !amending) return propose(symbol, loss, long, plan());
+  if (order) return arm(state, order, symbol, long, plan(), [action, ...args], amending);
   state.futures[symbol] = pos;
   state.cash -= amount + fee;
   saveState(state);
@@ -200,19 +234,21 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
 function propose(symbol, loss, long, plan) {
   const order = process.argv[2] === 'order';
   fs.appendFileSync(PROPOSALS, JSON.stringify({time: new Date().toISOString(), argv: process.argv.slice(2), symbol, side: long ? 'long' : 'short', risk: loss, plan}) + '\n');
-  console.log(order ? `OK proposed order: passes every rule at the trigger (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run; once approved it waits up to ${ORDER_HOURS}h and fills at the first run after an hourly close ${process.argv[3]} ${process.argv[4]}, with the rules checked again then.`
+  console.log(order ? `OK proposed order: passes every rule at the trigger (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run; once approved it waits up to ${ORDER_HOURS}h and fills at the first run after the trigger (${orderWhen({...plan, side: long ? 'long' : 'short'})}), with the rules checked again then.`
     : `OK proposed: passes every rule (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run and fills it at the price then, or rejects it.`);
 }
 
-// Arms an order that passed the rules at its trigger (and the review): one per coin, MAX_ORDERS at once.
-function arm(state, {when, level}, symbol, long, {stop, take, qty, risk}, reason) {
+// Arms an order that passed the rules at its trigger (and the review): one per coin, MAX_ORDERS at once. argv = the entry's
+// own arguments, which paper/orders.js runs at the fill. An amended order keeps when it was placed (its trigger counts from
+// then) and is logged as an order again, marked amended.
+function arm(state, {when, level, zone}, symbol, long, {stop, take, qty, risk}, argv, amending) {
   state.orders = state.orders.filter(o => o.symbol !== symbol);
   if (state.orders.length >= MAX_ORDERS) fail(`最多同时挂 ${MAX_ORDERS} 张单，先 cancel 一张`);
-  const now = Date.now(), side = long ? 'long' : 'short';
-  state.orders.push({symbol, side, when, level, stop, take, qty, risk, argv: process.argv.slice(5), placed: new Date(now).toISOString(), expires: new Date(now + ORDER_HOURS * 3600000).toISOString()});
+  const now = Date.now(), side = long ? 'long' : 'short', placed = amending?.placed || new Date(now).toISOString(), expires = new Date(now + ORDER_HOURS * 3600000).toISOString();
+  state.orders.push({symbol, side, when, zone, level, stop, take, qty, risk, argv, placed, expires});
   saveState(state);
-  appendLog({action: 'order', symbol, side, when, level, stop, take, qty, risk, reason});
-  console.log(`OK order armed: ${process.argv[5]} ${symbol} once an hourly candle closes ${when} ${level}, for ${ORDER_HOURS}h`);
+  appendLog({action: 'order', symbol, side, when, zone, level, stop, take, qty, risk, placed, expires, ...amending && {amended: true}, reason: argv.at(-1)});
+  console.log(`OK order ${amending ? 'amended' : 'armed'}: ${argv[0]} ${symbol} at the first run after the trigger (${orderWhen({when, zone, level, side})}), until ${expires.slice(5, 16)} UTC; stop ${stop} take ${take}, risk ${risk.toFixed(2)} USDT`);
 }
 // An entry filled by paper/orders.js is tagged, so it doesn't count toward the trader's trades per run.
 const filled = () => process.env.ORDER_FILL ? {trigger: 'order'} : {};

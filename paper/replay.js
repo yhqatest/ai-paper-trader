@@ -12,9 +12,13 @@
 //   node paper/replay.js
 const fs = require('fs');
 const path = require('path');
-const {GOLD, FUT_FEE, loadState, readLog, bitget, riskBudget} = require('./lib');
+const {GOLD, FUT_FEE, ORDER_HOURS, loadState, readLog, bitget, riskBudget, orderTrigger} = require('./lib');
 
-const MIN = 60000, HOUR = 60 * MIN, HORIZON = 48 * HOUR, ORDER_HOURS = 12;
+const MIN = 60000, HOUR = 60 * MIN, HORIZON = 48 * HOUR;
+// Orders carry no placed / expires before 12-09 (nor do rejected ones): placed when logged, lasting 12 hours until orders
+// went to 24 that day. An amended order counts from when it was first placed.
+const placedAt = e => Date.parse(e.placed || e.time);
+const expiresAt = e => e.expires ? Date.parse(e.expires) : placedAt(e) + (e.time < '2026-12-09T03:00' ? 12 : ORDER_HOURS) * HOUR;
 const FILE = path.join(process.env.STATE_DIR || path.join(__dirname, 'state'), 'replay.json');
 const OPEN = ['buy', 'long', 'short'], EXIT = ['sell', 'close', 'liquidated'];
 // Why the AI closed, cancelled or the reviewer rejected, cut short for the page.
@@ -51,13 +55,10 @@ async function play({symbol, side, entry, stop, take}, from, until) {
   return {outcome: 'open', exit: last, exitTime: Math.min(until, Date.now())};
 }
 
-// The first hourly close past an order's level after it was placed, before it expired.
-async function trigger({symbol, when, level}, placed) {
-  for (const h of await candles(symbol, true, placed - placed % HOUR, placed + ORDER_HOURS * HOUR)) {
-    const close = h[0] + HOUR;
-    if (close > placed && close <= Math.min(placed + ORDER_HOURS * HOUR, Date.now()) && (when === 'above' ? h[4] >= level : h[4] <= level)) return {time: close, price: h[4]};
-  }
-  return null;
+// The order's trigger (orderTrigger in lib.js) after it was placed, before it expired.
+async function trigger(e) {
+  const placed = placedAt(e), until = Math.min(expiresAt(e), Date.now());
+  return orderTrigger(e, await candles(e.symbol, true, placed - placed % HOUR, until), placed, until);
 }
 
 (async () => {
@@ -98,12 +99,12 @@ async function trigger({symbol, when, level}, placed) {
         // A failed trigger: the price when the fill was tried (the cancel); otherwise the first hourly close past the level.
         const priceAt = async t => (await candles(e.symbol, false, t - t % MIN, t - t % MIN + MIN))[0]?.[1];
         const fill = why === 'triggered' ? {time: Date.parse(at.time), price: await priceAt(Date.parse(at.time))}
-          : e.when ? await trigger(e, Date.parse(e.time)) : {time: t, price: e.price};
-        const base = {kind: e.action === 'order' ? 'cancelled' : 'rejected', why, side: e.side, when: e.when, level: e.level, stop: e.stop, take: e.take, actual: 0,
+          : e.when ? await trigger(e) : {time: t, price: e.price};
+        const base = {kind: e.action === 'order' ? 'cancelled' : 'rejected', why, side: e.side, when: e.when, zone: e.zone, level: e.level, stop: e.stop, take: e.take, actual: 0,
           note: brief(e.action === 'rejected' ? e.reason.replace(/^审核(否决：|没有处理，)/, '').replace(/（原计划：[\s\S]*$/, '') || '审核没有处理' : at.reason.replace(/^.*规则没通过：/, ''))};
         // No trigger in time, or the price already past the stop or take-profit there (the fill would be refused): no trade.
         const past = fill?.price && (e.side === 'short' ? fill.price <= e.take || fill.price >= e.stop : fill.price >= e.take || fill.price <= e.stop);
-        if (!fill?.price || past) c = {...base, outcome: 'none', alt: 0, done: !!past || t + ORDER_HOURS * HOUR <= Date.now()};
+        if (!fill?.price || past) c = {...base, outcome: 'none', alt: 0, done: !!past || (e.when ? expiresAt(e) : t) <= Date.now()};
         else {
           // Old orders don't record a size: use the risk budget the AI had then, as it usually sized to the full budget.
           const estimated = !e.qty, qty = e.qty || riskBudget(totalAt(e.time), before(e.time), e.symbol).budget / Math.abs((e.level || e.price) - e.stop);
