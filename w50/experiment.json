@@ -1,0 +1,9 @@
+{
+  "id": "steady-2026-12-09",
+  "name": "50 USDT · 稳健模式",
+  "model": "Claude Opus（交易 + 审核 + 每日复盘）",
+  "rule_version": "2026-12-09",
+  "started_at": "2026-12-09T03:32:13.366Z",
+  "benchmark": "同一时点用起始资金买入并持有 BTC",
+  "variant": "steady：每笔风险 2%、同方向 4%、最高 5x、日亏 5% 停手、只用挂单开仓"
+}
