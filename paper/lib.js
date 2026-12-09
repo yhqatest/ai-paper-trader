@@ -63,6 +63,9 @@ const DAILY_LOSS_STOP = M.dailyLoss; // no new entries once the portfolio is thi
 const SIDE_RISK = M.side;     // all crypto positions on one side together lose ≤ this share if every stop is hit (BTC and alts move together)
 const BOUNCE_NO_SHORT = 0.05; // no new crypto shorts while BTC is ≥5% above its 3-day low: shorts into the rebound after a crash kept failing
 const LESSONS = path.join(DIR, 'lessons.md'); // the daily review's lessons, read by every run
+// The rules this run trades under, stamped on every log line and in experiment.json (paper/health.js) so results from
+// different rule sets aren't mixed up. Bump it with every material change to the rules, prompts, model or fills.
+const RULE_VERSION = '2026-12-09';
 const GOLD = 'XAUTUSDT';      // Tether Gold, 1 token = 1 troy oz; the owner wants gold watched every run
 
 function loadState() {
@@ -78,15 +81,22 @@ function saveState(s) {
 function readLog() {
   return fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [];
 }
+// Each line also gets the rule version, whether it is a simulated fill (execution) or a decision, and the time of the
+// latest Bitget data this process read, when it read any (holds and gold views don't fetch).
+const EXECUTIONS = ['buy', 'sell', 'long', 'short', 'close', 'liquidated'];
+let marketAt = null;
 function appendLog(entry) {
   fs.mkdirSync(DIR, {recursive: true});
-  fs.appendFileSync(LOG, JSON.stringify({time: new Date().toISOString(), run: process.env.RUN_ID || 'local', ...entry}) + '\n');
+  const line = {time: new Date().toISOString(), run: process.env.RUN_ID || 'local', ...entry, rule_version: RULE_VERSION,
+    event_type: EXECUTIONS.includes(entry.action) ? 'execution' : 'decision', ...marketAt && {market_data_at: marketAt}};
+  fs.appendFileSync(LOG, JSON.stringify(line) + '\n');
 }
 
 async function bitget(pathAndQuery) {
   const r = await fetch('https://api.bitget.com' + pathAndQuery, {signal: AbortSignal.timeout(15000)});
   const j = await r.json();
   if (j.code !== '00000') throw new Error(`Bitget ${j.code}: ${j.msg}`);
+  if (j.requestTime) marketAt = new Date(+j.requestTime).toISOString();
   return j.data;
 }
 // symbol → ticker, online crypto/USDT pairs only (Bitget's tokenized stocks have base coins like `rNVDA`).
@@ -337,7 +347,7 @@ function value(state, tk, ftk = {}) {
   return {cash: state.cash, positions, futures, total: state.cash + sum(positions) + sum(futures)};
 }
 
-module.exports = {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
+module.exports = {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, RULE_VERSION, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
   RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
   MAX_ORDERS, ORDER_HOURS, orderTrigger, orderWhen, utc8,
   loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, lossStreak, riskBudget, dayStart, btcAt,
