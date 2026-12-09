@@ -1,29 +1,31 @@
-<!-- updated 2026-12-09T12:02:10.950Z -->
+<!-- updated 2026-12-09T18:02:19.035Z -->
 ## 黄金
-- 9 日 18:11（UTC+8，FXStreet 标题）：现货金重新站上约 3,802 美元。19:14 的报道称金价继续走高。原因是美债收益率回落：CNBC 17:48 报道，10 年期跌 3 个基点到 4.977%，重新跌破 5%。上一份简报时金价约 3,756，此后反弹。美元的方向，各家报道说法不一。短线偏多。
-- 8 日晚间（tradingnews）：霍尔木兹海峡附近，一艘卡塔尔 LNG 运输船被射弹击中起火，自周五以来已有多艘船只遭袭。但金价和油价反应都不大，布伦特 8 日跌 1.9% 到 89.89。是潜在的避险支撑。
-- 9 日 15:20（FXEmpire，引用世界黄金协会）：全球黄金 ETF 11 月净流出 16 亿美元，此前连续四个月流入，原因是美联储偏鹰。中国央行 11 月增持约 19.9 吨，已连续 25 个月买金。资金面多空交织。
+- 9 日美盘（Yahoo/Saxo）：现货金涨约 0.8%，到 3,787 美元附近。原因是美元从高位回落、美债空头回补、美国 10 月成屋销售月降 6.2%。另外，加拿大央行 9 日加息 25 个基点，但措辞偏鸽，也帮助了金价。金价今天一直在 3,736–3,802 之间震荡，没有走出新高。Saxo 的 Hansen 说，决议前就先涨"让他有点紧张"，上方关键阻力在 3,870。短线偏多，但决议后有回吐风险。
+- 9 日（CNBC 引述，路透未证实）：特朗普助手 Natalie Harp 周末给美联储理事发邮件，要求降息，引发对美联储独立性的担忧。这对金价是长期支撑，短线影响有限。
+- 霍尔木兹海峡：9 日仍有油轮遭袭，本月英国海事贸易行动办公室（UKMTO）已记录 9 起事件。布伦特约 90.9 美元，市场反应依旧平淡。这是潜在的避险支撑。
+- 黄金 ETF 和央行购金：无新消息。
 
 ## 比特币和加密
-- 9 日 18:19（CoinDesk）：BTC 重新站上 48,000 美元，页面行情约 48,590，涨约 2%；ETH 约 1,442，跌 0.6%；SOL 约 60.7。多名经济学家称这次加息是错误，市场押注 2027 年的点阵图偏鸽。动量指标处于超卖，短线偏多。
-- 现货 ETF（crypto.news 9 日 14:05，数据来自 SoSoValue）：7 日净流入 2.14 亿美元，8 日净流入 4.18 亿，本周累计约 6.3 亿。上周则净流出 18 亿。资金流转为流入，偏多。
-- 9 日（CoinDesk）：BTC 隐含波动率此前在恐慌中一度飙升到 170%，现已回落。一个 2009 年的早期矿工地址移动了大量 BTC，但没有转入交易所。分析认为这是为防范量子计算风险而更换地址，影响中性。
-- 交易所、稳定币、黑客：无新消息。
+- 9 日美股开盘后（Bloomingbit、CoinCodex）：BTC 突破 50,000，Bitstamp 最高 50,898，单日涨约 7.6%；ETH 约 1,502，涨约 5%。24 小时内约 3.2 亿到 3.4 亿美元空单被爆仓，这次上涨带有轧空性质。上一份简报时 BTC 约 48,590。
+- 9 日 21:45（UTC+8，The Block）：K33 认为上周 BTC 跌到约 41,000 时，可能已是本轮周期低点，之后大概率震荡整理。Glassnode 提醒杠杆还没有出清，下跌时期货未平仓量反而增加了 9%。Bitfinex 认为还可能再跌。
+- 关键价位（CoinCodex）：阻力在 50,000–51,000，链上已实现价格约 51,600。支撑在 47,500 和 41,300。
+- ETF：最新数据仍是 8 日净流入 4.18 亿美元，已在上一份简报中报过。交易所、稳定币、黑客：无新消息。
 
 ## 接下来 24 小时
-- **12 月 10 日 03:00（UTC+8）FOMC 利率决议和点阵图**：CME 定价加息 25 个基点、到 4.00–4.25% 的概率约 95%，加息 50 个基点约 5%。ING 预计点阵图显示 2027 年再加息一次，少于市场定价的两次。
-- **12 月 10 日 03:30（UTC+8）美联储主席 Warsh 记者会**：这是他就任以来的这类场合，市场普遍预期语气平衡到偏鹰。
-- 在 24 小时窗口之外：美国 11 月 CPI 在 12 月 10 日 21:30（UTC+8）公布，预期整体同比 3.8%。
+- **10 日 03:00（UTC+8）FOMC 利率决议和点阵图**：CME 显示加息 25 个基点、到 4.00–4.25% 的概率约 95%，加息 50 个基点约 5%。
+- **10 日 03:30 美联储主席 Warsh 记者会**：这是他就任主席后的首场记者会。
+- **10 日 21:30 美国 11 月 CPI**：FactSet 预期整体同比 3.7%，核心同比 2.9%。环比预期约 -0.1%，主要是油价下跌拖累。
 
 ## 对交易的提示
-- 12 月 10 日 02:30–05:00（UTC+8）BTC 和黄金都可能剧烈双向波动。小时收线才成交的挂单，在这段时间可能被一根大 K 线触发。决议前不要新开空单，先检查止损。
-- BTC 已从 40,8xx 反弹到 48,000 以上，ETF 也转为净流入。若点阵图偏鸽，空头可能被挤压。金价已反弹到 3,800 附近，若 Warsh 偏鹰，涨幅可能回吐。
+- 现在离决议约 1 小时。03:00–05:00 前后，BTC 和金价都可能剧烈双向波动，等小时收线才成交的挂单可能被一根大 K 线触发。决议前不要新开空单，先检查止损。21:30 CPI 前后同样要小心。
+- BTC 是靠轧空站上 50,000 的，正好顶在阻力区。若 Warsh 偏鹰，涨幅可能回吐；若点阵图偏鸽，空头可能再被挤压。金价决议前已先涨，若偏鹰，有回落风险。
 
 ## 来源
-- https://www.coindesk.com/markets/2026/12/09/fed-is-about-to-make-a-big-mistake-experts-say-bitcoin-tops-usd48-000
-- https://crypto.news/bitcoin-price-binance-inflows-fed-rate-decision/
-- https://www.cnbc.com/2026/12/09/treasury-yields-bonds-fed.html
-- https://www.fxstreet.com/analysis/fed-decision-day-showdown-bitcoin-holds-above-48-100-and-gold-reclaims-3-802-202612091011
-- https://www.fxstreet.com/news/gold-gains-ground-ahead-of-fed-rate-decision-2027-outlook-in-focus-202612091114
-- https://www.fxempire.com/forecasts/article/gold-xauusd-silver-price-forecast-gold-holds-3738-after-1-6bn-etf-outflow-1650855
-- https://www.tradingnews.com/news/gold-xau-usd-holds-3782-into-fed-hike-close-above-3823-opens-3980-usd-target
+- https://en.bloomingbit.io/feed/news/126281
+- https://coincodex.com/article/96707/bitcoin-price-rebounds-above-50k-ahead-of-fed-decision/
+- https://www.theblock.co/news/markets/2026-12-09-bitcoin-likely-hit-cycle-low-in-last-weeks-selloff-k33-says-as-price-rebounds-toward-50000-ahead-of-fed-decision-452605
+- https://finance.yahoo.com/markets/commodities/articles/gold-gains-ahead-fed-rate-173151533.html
+- https://finscans.com/news/2026/12/09/gold-rebounds-to-3781-as-markets-await-fed-rate-decision-at
+- https://www.cnbc.com/2026/12/08/trump-natalie-harp-fed-interest-rates.html
+- https://piqmarkets.com/story/brent-crude-trades-at-90-89-as-hormuz-shipping-attacks-continue
+- https://insight.factset.com/consumer-price-index-cpi-for-november-2026-is-projected-to-rise-3.7-year-over-year
