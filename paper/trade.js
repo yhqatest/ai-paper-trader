@@ -206,7 +206,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     const held = v.positions.find(p => p.symbol === symbol);
     if (held && held.pnlPct < 0) fail(`${symbol} 现在亏 ${held.pnlPct.toFixed(2)}%，不在亏损的仓位上加码`);
     if ((held?.value || 0) + amount > v.total * MAX_WEIGHT) fail(`${symbol} 会超过组合的 ${MAX_WEIGHT * 100}%（最多再买 ${(v.total * MAX_WEIGHT - (held?.value || 0)).toFixed(2)} USDT）`);
-    if (PROPOSALS && !amending) return propose(symbol, loss, long, plan());
+    if (PROPOSALS && !amending) return propose(symbol, loss, long, plan(), false);
     if (order) return arm(state, order, symbol, long, plan(), [action, ...args], amending);
     const qty = amount * (1 - FEE) / price, p = state.positions[symbol] || {qty: 0, cost: 0};
     state.positions[symbol] = {qty: p.qty + qty, cost: p.cost + amount, stop, take, checked: new Date().toISOString()};
@@ -228,7 +228,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   const pos = {side: action, qty: exposure / price, entry: price, margin: amount, cost: amount + fee, leverage, stop, take, funding: 0, opened: now, checked: now};
   const liq = liqPrice(pos);
   if (long ? stop <= liq : stop >= liq) fail(`止损 ${stop} 在强平价 ${fmt(liq)} 之外，降低杠杆或把止损挪近`);
-  if (PROPOSALS && !amending) return propose(symbol, loss, long, plan());
+  if (PROPOSALS && !amending) return propose(symbol, loss, long, plan(), true);
   if (order) return arm(state, order, symbol, long, plan(), [action, ...args], amending);
   state.futures[symbol] = pos;
   state.cash -= amount + fee;
@@ -238,9 +238,9 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
 })().catch(e => fail(e.message));
 
 // An order is proposed with its 时光机 backtest (paper/backtest.js), which the reviewer sees and the log keeps.
-async function propose(symbol, loss, long, plan) {
+async function propose(symbol, loss, long, plan, futures) {
   const order = process.argv[2] === 'order', side = long ? 'long' : 'short';
-  const bt = order ? await backtest({symbol, futures: process.argv[5] !== 'buy', side, ...plan}).catch(() => null) : undefined;
+  const bt = order ? await backtest({symbol, futures, side, ...plan}).catch(() => null) : undefined;
   fs.appendFileSync(PROPOSALS, JSON.stringify({time: new Date().toISOString(), argv: process.argv.slice(2), symbol, side, risk: loss, plan, ...order && {backtest: bt}}) + '\n');
   if (order) console.log(btText(bt, plan.when));
   console.log(order ? `OK proposed order: passes every rule at the trigger (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run; once approved it waits up to ${ORDER_HOURS}h and fills at the first run after the trigger (${orderWhen({...plan, side: long ? 'long' : 'short'})}), with the rules checked again then.`

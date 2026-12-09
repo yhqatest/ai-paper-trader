@@ -23,9 +23,10 @@ const {loadState, saveState, appendLog, bitget, orderTrigger, orderWhen, utc8} =
       console.log(`${o.symbol}: cancelled — ${reason}`);
     };
     const spot = o.argv[0] === 'buy', placed = Date.parse(o.placed);
-    // An amended order still counts from when it was placed, so a reject order's touch of the zone can be days back.
-    const k = await bitget(spot ? `/api/v2/spot/market/candles?symbol=${o.symbol}&granularity=1h&limit=200`
-      : `/api/v2/mix/market/candles?symbol=${o.symbol}&productType=USDT-FUTURES&granularity=1H&limit=200`);
+    // An amended order still counts from when it was placed, so a reject order's touch of the zone can be days back
+    // (1,000 hours, Bitget's most per request, is about 41 days).
+    const k = await bitget(spot ? `/api/v2/spot/market/candles?symbol=${o.symbol}&granularity=1h&limit=1000`
+      : `/api/v2/mix/market/candles?symbol=${o.symbol}&productType=USDT-FUTURES&granularity=1H&limit=1000`);
     const hit = orderTrigger(o, k.map(x => x.slice(0, 5).map(Number)).sort((a, b) => a[0] - b[0]), placed, now);
     if (!hit) {
       if (now >= Date.parse(o.expires)) drop(`挂单 ${orderText(o)} 到期没有触发，作废`, 'expired');

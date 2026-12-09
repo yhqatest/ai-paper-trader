@@ -15,7 +15,7 @@
 //   node paper/replay.js
 const fs = require('fs');
 const path = require('path');
-const {GOLD, FUT_FEE, ORDER_HOURS, loadState, readLog, bitget, riskBudget, orderTrigger} = require('./lib');
+const {GOLD, FUT_FEE, ORDER_HOURS, loadState, readLog, bitget, futuresTickers, riskBudget, orderTrigger} = require('./lib');
 
 const MIN = 60000, HOUR = 60 * MIN, HORIZON = 48 * HOUR, VOLUME_X = 1.5, LOOK_HOURS = 24;
 // Orders carry no placed / expires before 12-09 (nor do rejected ones): placed when logged, lasting 12 hours until orders
@@ -28,12 +28,17 @@ const OPEN = ['buy', 'long', 'short'], EXIT = ['sell', 'close', 'liquidated'];
 const brief = text => (text || '').replace(/〔审核：[\s\S]*?〕/g, '').trim().slice(0, 140);
 
 // Candles [time, open, high, low, close, volume] from `from` to `to`, oldest first: the perpetual's, or the spot pair's if it has none.
+// A failed perpetual request is retried, not answered from spot: falling back on any error (Bitget's rate limit, mostly)
+// mixed the two, whose prices and volumes differ (12-09: one HYPE trigger candle read 2.41x volume, then 1.37x).
+let perps;
+const retry = async (f, n = 3) => { for (let i = 1; ; i++) try { return await f(); } catch (e) { if (i >= n) throw e; await new Promise(r => setTimeout(r, 1500 * i)); } };
 async function candles(symbol, hourly, from, to) {
-  const step = (hourly ? HOUR : MIN) * 200, out = [];
+  perps ||= retry(() => futuresTickers()).then(t => new Set(Object.keys(t)));
+  const perp = (await perps).has(symbol), step = (hourly ? HOUR : MIN) * 200, out = [];
   for (let end = Math.min(to, Date.now()); end > from; end -= step) {
     const q = `symbol=${symbol}&endTime=${end}&limit=200`;
-    const k = await bitget(`/api/v2/mix/market/history-candles?${q}&productType=USDT-FUTURES&granularity=${hourly ? '1H' : '1m'}`)
-      .catch(() => bitget(`/api/v2/spot/market/history-candles?${q}&granularity=${hourly ? '1h' : '1min'}`));
+    const k = await retry(() => perp ? bitget(`/api/v2/mix/market/history-candles?${q}&productType=USDT-FUTURES&granularity=${hourly ? '1H' : '1m'}`)
+      : bitget(`/api/v2/spot/market/history-candles?${q}&granularity=${hourly ? '1h' : '1min'}`));
     out.push(...k.map(x => x.slice(0, 6).map(Number)));
     if (k.length < 200) break;
   }
