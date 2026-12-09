@@ -25,7 +25,7 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
     } else console.log(`${sym}: no spot pair, perpetual only`);
     const atr = await hourlyAtr(sym, !t), last = +(t || f).lastPr, mult = atrStop(sym);
     console.log(`average hourly range (24h) ${atr.toPrecision(4)} = ${(atr / last * 100).toFixed(2)}% → stop at least ${mult}× = ${(mult * atr).toPrecision(4)} (${(mult * atr / last * 100).toFixed(2)}%) away, take-profit at least ${MIN_REWARD_RISK}× the stop distance`);
-    console.log(f ? `perpetual: last ${f.lastPr} mark ${f.markPrice} bid ${f.bidPr} ask ${f.askPr} funding ${pct(f.fundingRate, 4)}/period vol ${(+f.usdtVolume / 1e6).toFixed(1)}M USDT${+f.usdtVolume < MIN_FUT_VOLUME ? ' (too thin to trade)' : ''}` : 'perpetual: none');
+    console.log(f ? `perpetual: last ${f.lastPr} mark ${f.markPrice} bid ${f.bidPr} ask ${f.askPr} funding ${pct(f.fundingRate, 4)}/period vol ${(+f.usdtVolume / 1e6).toFixed(1)}M USDT${+f.usdtVolume < (f.symbol === GOLD ? 1e6 : MIN_FUT_VOLUME) ? ' (too thin to trade)' : ''}` : 'perpetual: none');
     if (!t) return;
     const candles = await bitget(`/api/v2/spot/market/candles?symbol=${sym}&granularity=1h&limit=48`);
     console.log('hourly candles (time, open, high, low, close, base volume):');

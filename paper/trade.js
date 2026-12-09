@@ -168,8 +168,9 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     // Blocking it left no order armed for when the rebound stalled (12-05/06: 37 hours with nothing placed).
     if (!long && !order && btc.bounce >= BOUNCE_NO_SHORT && !btc.stalled) fail(`比特币已经从 3 天低点 ${fmt(btc.low3)} 反弹了 ${(btc.bounce * 100).toFixed(1)}%（≥${BOUNCE_NO_SHORT * 100}%），而且反弹还没停（12 小时高点 ${fmt(btc.high12)} 是 ${btc.high12Age} 小时前）；等高点至少 3 小时没再创新、小时线收在高点 1% 以下，或比特币跌回低点附近再空`);
   }
-  // Gold tracks the metal, not a thin small cap, so it keeps the old 1M floor; XAUT often trades under 10M a day.
-  const minVolume = futures ? MIN_FUT_VOLUME : symbol === GOLD ? 1e6 : MIN_VOLUME;
+  // Gold tracks the metal, not a thin small cap, so it keeps the old 1M floor, spot and perpetual; XAUT often trades under
+  // 10M a day, and the perpetual is the only way to short it.
+  const minVolume = symbol === GOLD ? 1e6 : futures ? MIN_FUT_VOLUME : MIN_VOLUME;
   if (+t.usdtVolume < minVolume) fail(`${symbol} 24h 成交额 ${(+t.usdtVolume / 1e6).toFixed(1)}M < ${minVolume / 1e6}M USDT`);
   if (long ? !(stop < price && take > price) : !(stop > price && take < price)) fail(`${action} 的止损要在${order ? '触发价' : '现价'} ${price} ${long ? '下方' : '上方'}，止盈在${long ? '上方' : '下方'}`);
   const risk = Math.abs(price - stop), atr = await hourlyAtr(symbol, futures), mult = atrStop(symbol);
