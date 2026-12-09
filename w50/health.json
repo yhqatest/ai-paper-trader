@@ -1,9 +1,8 @@
 {
-  "status": "error",
-  "last_decision_at": "2026-12-09T05:15:40.791Z",
-  "market_data_at": null,
+  "status": "healthy",
+  "last_decision_at": "2026-12-09T05:37:07.119Z",
+  "market_data_at": "2026-12-09T05:37:07.046Z",
   "market_source": "Bitget public API",
-  "workflow_run": "48234591403",
-  "checked_at": "2026-12-09T05:15:40.830Z",
-  "reason": "交易 AI 异常退出（退出码 1）；这一轮 AI 没有记录决定"
+  "workflow_run": "48236516582",
+  "checked_at": "2026-12-09T05:37:13.096Z"
 }
