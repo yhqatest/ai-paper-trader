@@ -15,7 +15,7 @@
 //   node paper/replay.js
 const fs = require('fs');
 const path = require('path');
-const {GOLD, FUT_FEE, ORDER_HOURS, loadState, readLog, bitget, futuresTickers, riskBudget, orderTrigger} = require('./lib');
+const {GOLD, FUT_FEE, ORDER_HOURS, loadState, readLog, bitget, futuresTickers, riskBudget, orderTrigger, stopFill} = require('./lib');
 
 const MIN = 60000, HOUR = 60 * MIN, HORIZON = 48 * HOUR, VOLUME_X = 1.5, LOOK_HOURS = 24;
 // Orders carry no placed / expires before 12-09 (nor do rejected ones): placed when logged, lasting 12 hours until orders
@@ -48,7 +48,8 @@ async function candles(symbol, hourly, from, to) {
 // From `from` until `until`, which of stop and take-profit comes first.
 async function play({symbol, side, entry, stop, take}, from, until) {
   const long = side !== 'short';
-  const hit = c => (long ? c[3] <= stop : c[2] >= stop) ? ['stop', stop] : (long ? c[2] >= take : c[3] <= take) ? ['take', take] : null;
+  // A stop fills like a live one (stopFill in lib.js: past a gap, plus slippage); a take-profit at its price.
+  const hit = c => (long ? c[3] <= stop : c[2] >= stop) ? ['stop', stopFill(symbol, long, stop, c[1])] : (long ? c[2] >= take : c[3] <= take) ? ['take', take] : null;
   const hours = await candles(symbol, true, from - from % HOUR, until);
   let last = entry;
   for (const h of hours) {

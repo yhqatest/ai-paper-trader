@@ -6,10 +6,10 @@
 //   gap, in hourly ranges (a failed push).
 // Each match enters at its close with the order's stop and take-profit distances in hourly ranges (ATR then), and is played
 // on hourly candles for up to 48 hours: stop or take-profit, whichever comes first (both in one candle counts as the stop),
-// else marked at the last close; R is net of futures fees. Matches don't overlap: the next starts after the last one ended.
+// else marked at the last close; R is net of fees and, on a stop, of the same slippage live stops fill with (lib.js). Matches don't overlap: the next starts after the last one ended.
 // The baseline enters the same way at every hourly close, so the setup's edge over a random entry shows.
 //   const {backtest, btText} = require('./backtest');   used by trade.js when an order is proposed
-const {bitget, FUT_FEE, FEE} = require('./lib');
+const {bitget, FUT_FEE, FEE, slip} = require('./lib');
 
 const DAYS = 30, LOOK = 24, HOLD = 48;
 
@@ -25,11 +25,11 @@ async function backtest({symbol, futures, side, when, level, zone, stop, take}) 
   // From candle i's close, in the trade's direction: [R, outcome, last candle index] or null if the data ends first.
   const play = i => {
     const a = atr(i + 1), entry = k[i][4], s = entry + (short ? 1 : -1) * ds * a, t = entry + (short ? -1 : 1) * dt * a;
-    const feeR = 2 * fee * entry / (ds * a);
+    const feeR = 2 * fee * entry / (ds * a), slipR = slip(symbol) * s / (ds * a);
     for (let j = i + 1; j <= i + HOLD; j++) {
       if (j >= k.length) return null;
       const [, , high, low, close] = k[j];
-      if (short ? high >= s : low <= s) return [-1 - feeR, 'stop', j];
+      if (short ? high >= s : low <= s) return [-1 - feeR - slipR, 'stop', j];
       if (short ? low <= t : high >= t) return [dt / ds - feeR, 'take', j];
       if (j === i + HOLD) return [(short ? entry - close : close - entry) / (ds * a) - feeR, 'open', j];
     }

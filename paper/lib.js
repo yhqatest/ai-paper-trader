@@ -69,7 +69,7 @@ const BOUNCE_NO_SHORT = 0.05; // no new crypto shorts while BTC is ≥5% above i
 const LESSONS = path.join(DIR, 'lessons.md'); // the daily review's lessons, read by every run
 // The rules this run trades under, stamped on every log line and in experiment.json (paper/health.js) so results from
 // different rule sets aren't mixed up. Bump it with every material change to the rules, prompts, model or fills.
-const RULE_VERSION = '2026-12-09.4';
+const RULE_VERSION = '2026-12-09.5';
 const GOLD = 'XAUTUSDT';      // Tether Gold, 1 token = 1 troy oz; the owner wants gold watched every run
 
 function loadState() {
@@ -284,6 +284,16 @@ function closeFutures(state, symbol, frac, price, extra) {
 // when the gap is over 1000 minutes), in time order: spot stop-loss / take-profit, and for futures funding
 // settlements, stop-loss / take-profit and liquidation. Within one candle the stop counts before the take-profit.
 // Times in log reasons are UTC+8. Returns lines describing what happened.
+// A stop-loss is a market order once touched, so it fills worse than its price: at the candle's open if price gapped past
+// it, then STOP_SLIP further (12-09, after NautilusTrader's fill models; filling every stop at its exact price flattered
+// the record, most on fast days like 12-04). On the stops so far it would have cost about 4.6 USDT. Take-profits are
+// limit orders and fill at their price.
+const STOP_SLIP = {BTCUSDT: 0.0005, ETHUSDT: 0.0005, XAUTUSDT: 0.0005}, OTHER_SLIP = 0.001;
+const slip = symbol => STOP_SLIP[symbol] ?? OTHER_SLIP;
+function stopFill(symbol, long, stop, open) {
+  const worst = long ? Math.min(stop, open) : Math.max(stop, open);
+  return +(worst * (1 + (long ? -1 : 1) * slip(symbol))).toPrecision(8);
+}
 const utc8 = ms => new Date(ms + 8 * 3600000).toISOString().slice(5, 16).replace('T', ' ');
 async function settle(state) {
   const out = [], now = Date.now();
@@ -293,11 +303,12 @@ async function settle(state) {
     const candles = await bitget(`/api/v2/spot/market/candles?symbol=${symbol}&granularity=${now - from > 1000 * 60000 ? '15min' : '1min'}&startTime=${from}&endTime=${now}&limit=1000`);
     p.checked = new Date(now).toISOString();
     for (const k of candles.sort((a, b) => a[0] - b[0])) {
-      const [high, low] = [+k[2], +k[3]];
-      const hit = low <= p.stop ? ['stop', p.stop, '止损'] : p.take && high >= p.take ? ['take', p.take, '止盈'] : null;
+      const [open, high, low] = [+k[1], +k[2], +k[3]];
+      const hit = low <= p.stop ? ['stop', stopFill(symbol, true, p.stop, open), '止损'] : p.take && high >= p.take ? ['take', p.take, '止盈'] : null;
       if (!hit) continue;
-      const r = sellSpot(state, symbol, 1, hit[1], {trigger: hit[0], reason: `${utc8(+k[0])} 触发${hit[2]} ${hit[1]}`});
-      out.push(`${symbol} spot ${hit[0] === 'stop' ? 'stop-loss' : 'take-profit'} hit at ${hit[1]} (${utc8(+k[0])}), pnl ${r.pnl.toFixed(2)} USDT`);
+      const level = hit[0] === 'stop' ? p.stop : p.take;
+      const r = sellSpot(state, symbol, 1, hit[1], {trigger: hit[0], reason: `${utc8(+k[0])} 触发${hit[2]} ${level}${hit[1] !== level ? `，含滑点成交 ${hit[1]}` : ''}`});
+      out.push(`${symbol} spot ${hit[0] === 'stop' ? 'stop-loss' : 'take-profit'} hit at ${level}${hit[1] !== level ? `, filled ${hit[1]} with slippage` : ''} (${utc8(+k[0])}), pnl ${r.pnl.toFixed(2)} USDT`);
       break;
     }
   }
@@ -318,13 +329,14 @@ async function settle(state) {
     p.checked = new Date(now).toISOString();
     for (const k of candles.sort((a, b) => a[0] - b[0])) {
       fund(+k[0]);
-      const [high, low] = [+k[2], +k[3]], liq = liqPrice(p), long = p.side === 'long';
+      const [open, high, low] = [+k[1], +k[2], +k[3]], liq = liqPrice(p), long = p.side === 'long';
       const hit = level => long ? low <= level : high >= level, nearer = (a, b) => long ? Math.max(a, b) : Math.min(a, b);
       const at = utc8(+k[0]);
       if (hit(nearer(p.stop, liq))) {
         if (nearer(p.stop, liq) === p.stop) {
-          const r = closeFutures(state, symbol, 1, p.stop, {trigger: 'stop', reason: `${at} 触发止损 ${p.stop}`});
-          out.push(`${symbol} ${p.side} stop-loss hit at ${p.stop} (${at}), pnl ${r.pnl.toFixed(2)} USDT`);
+          const fill = stopFill(symbol, long, p.stop, open);
+          const r = closeFutures(state, symbol, 1, fill, {trigger: 'stop', reason: `${at} 触发止损 ${p.stop}，含滑点成交 ${fill}`});
+          out.push(`${symbol} ${p.side} stop-loss hit at ${p.stop}, filled ${fill} with slippage (${at}), pnl ${r.pnl.toFixed(2)} USDT`);
         } else {
           delete state.futures[symbol];
           appendLog({action: 'liquidated', symbol, side: p.side, leverage: p.leverage, price: liq, qty: p.qty, usdt: 0, pnl: -p.cost, reason: `${at} 价格触及强平价 ${liq.toPrecision(6)}，保证金全部亏损`});
@@ -360,6 +372,6 @@ function value(state, tk, ftk = {}) {
 
 module.exports = {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, RULE_VERSION, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
   RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT,
-  MAX_ORDERS, ORDER_HOURS, orderTrigger, orderWhen, utc8,
+  MAX_ORDERS, ORDER_HOURS, orderTrigger, orderWhen, utc8, slip, stopFill,
   loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, lossStreak, riskBudget, riskToday, dayStart, btcAt,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value};
