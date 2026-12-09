@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T03:31:35.758Z",
+ "updated": "2026-12-09T03:45:27.132Z",
  "noLevels": 21,
  "cases": [
   {
@@ -673,7 +673,7 @@
    "alt": 29.547023541401337,
    "outcome": "open",
    "exit": 744.54,
-   "exitTime": 1796787093501,
+   "exitTime": 1796787919993,
    "done": false
   },
   {
@@ -697,7 +697,7 @@
    "alt": -4.9692188595745375,
    "outcome": "open",
    "exit": 47010.4,
-   "exitTime": 1796787094120,
+   "exitTime": 1796787920591,
    "done": false,
    "cancelled": "2026-12-07T13:00:51.505Z"
   },
@@ -718,7 +718,7 @@
    "note": "论点破坏，按承诺平仓：做空理由是高点48765→47634逐级降低、收在47000下方，但15:00放量（878，约2倍均量）盘中冲到48090、收在47619，收回47300平仓线上方约1/2小时波幅，抬高了反弹高点。不等49440止损，认错少亏。",
    "outcome": "open",
    "exit": 47010.4,
-   "exitTime": 1796787094505,
+   "exitTime": 1796787920976,
    "done": false
   },
   {
@@ -741,7 +741,7 @@
    "alt": 3.5526569536424386,
    "outcome": "open",
    "exit": 744.54,
-   "exitTime": 1796787095086,
+   "exitTime": 1796787921692,
    "done": false
   },
   {
@@ -819,7 +819,7 @@
    "alt": 18.306058742389816,
    "outcome": "open",
    "exit": 47010.4,
-   "exitTime": 1796787095551,
+   "exitTime": 1796787922103,
    "done": false
   },
   {
@@ -893,6 +893,297 @@
    "outcome": "none",
    "alt": 0,
    "done": false
+  }
+ ],
+ "volumeX": 1.5,
+ "volume": [
+  {
+   "id": "fill|2026-12-02T17:00:53.659Z|ZECUSDT",
+   "time": "2026-12-02T17:00:53.659Z",
+   "symbol": "ZECUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1796230800000,
+   "pnl": 39.22730690578754,
+   "done": true,
+   "ratio": 0.68,
+   "loud": false
+  },
+  {
+   "id": "fill|2026-12-04T09:00:47.650Z|XRPUSDT",
+   "time": "2026-12-04T09:00:47.650Z",
+   "symbol": "XRPUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1796374800000,
+   "pnl": 68.34227057115194,
+   "done": true,
+   "ratio": 1,
+   "loud": false
+  },
+  {
+   "id": "fill|2026-12-04T14:00:47.497Z|SOLUSDT",
+   "time": "2026-12-04T14:00:47.497Z",
+   "symbol": "SOLUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1796392800000,
+   "pnl": 62.50157064532303,
+   "done": true,
+   "ratio": 1.88,
+   "loud": true
+  },
+  {
+   "id": "fill|2026-12-04T20:00:47.383Z|BTCUSDT",
+   "time": "2026-12-04T20:00:47.383Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1796414400000,
+   "pnl": 79.26249289710074,
+   "done": true,
+   "ratio": 1.21,
+   "loud": false
+  },
+  {
+   "id": "fill|2026-12-04T22:00:44.230Z|ETHUSDT",
+   "time": "2026-12-04T22:00:44.230Z",
+   "symbol": "ETHUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1796421600000,
+   "pnl": 76.24473677759721,
+   "done": true,
+   "ratio": 1.25,
+   "loud": false
+  },
+  {
+   "id": "fill|2026-12-07T14:00:49.126Z|BTCUSDT",
+   "time": "2026-12-07T14:00:49.126Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1796652000000,
+   "pnl": -24.653993064580533,
+   "done": true,
+   "ratio": 1.01,
+   "loud": false
+  },
+  {
+   "id": "order|2026-12-02T08:02:02.965Z|BTCUSDT",
+   "time": "2026-12-02T08:02:02.965Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796205600000,
+   "pnl": 66.23803765746055,
+   "done": true,
+   "ratio": 0.76,
+   "loud": false
+  },
+  {
+   "id": "order|2026-12-02T13:02:07.068Z|XRPUSDT",
+   "time": "2026-12-02T13:02:07.068Z",
+   "symbol": "XRPUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796227200000,
+   "pnl": 34.952149828546695,
+   "done": true,
+   "ratio": 1.21,
+   "loud": false
+  },
+  {
+   "id": "order|2026-12-03T05:47:00.237Z|BTCUSDT",
+   "time": "2026-12-03T05:47:00.237Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796277600000,
+   "pnl": 21.088738919713663,
+   "done": true,
+   "ratio": 8.49,
+   "loud": true
+  },
+  {
+   "id": "order|2026-12-03T10:46:43.485Z|XAUTUSDT",
+   "time": "2026-12-03T10:46:43.485Z",
+   "symbol": "XAUTUSDT",
+   "side": "long",
+   "source": "cancelled",
+   "close": 1796295600000,
+   "pnl": -23.30333723425222,
+   "done": true,
+   "ratio": 6.09,
+   "loud": true
+  },
+  {
+   "id": "order|2026-12-03T16:17:00.453Z|BTCUSDT",
+   "time": "2026-12-03T16:17:00.453Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796317200000,
+   "pnl": 70.8241592299219,
+   "done": true,
+   "ratio": 1.02,
+   "loud": false
+  },
+  {
+   "id": "order|2026-12-03T23:32:13.475Z|XRPUSDT",
+   "time": "2026-12-03T23:32:13.475Z",
+   "symbol": "XRPUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796371200000,
+   "pnl": 78.28041035743526,
+   "done": true,
+   "ratio": 1.04,
+   "loud": false
+  },
+  {
+   "id": "order|2026-12-04T09:02:41.091Z|BTCUSDT",
+   "time": "2026-12-04T09:02:41.091Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796407200000,
+   "pnl": 85.57040830724344,
+   "done": true,
+   "ratio": 0.55,
+   "loud": false
+  },
+  {
+   "id": "order|2026-12-04T13:47:14.447Z|XAUTUSDT",
+   "time": "2026-12-04T13:47:14.447Z",
+   "symbol": "XAUTUSDT",
+   "side": "long",
+   "source": "cancelled",
+   "close": 1796403600000,
+   "pnl": 6.268642852220097,
+   "done": true,
+   "ratio": 2.55,
+   "loud": true
+  },
+  {
+   "id": "order|2026-12-04T15:17:22.329Z|NEARUSDT",
+   "time": "2026-12-04T15:17:22.329Z",
+   "symbol": "NEARUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796407200000,
+   "pnl": 83.47459763116049,
+   "done": true,
+   "ratio": 0.7,
+   "loud": false
+  },
+  {
+   "id": "order|2026-12-04T16:46:57.906Z|XAUTUSDT",
+   "time": "2026-12-04T16:46:57.906Z",
+   "symbol": "XAUTUSDT",
+   "side": "long",
+   "source": "cancelled",
+   "close": 1796421600000,
+   "pnl": -5.518634729034222,
+   "done": true,
+   "ratio": 0.79,
+   "loud": false
+  },
+  {
+   "id": "order|2026-12-04T18:02:26.045Z|BTCUSDT",
+   "time": "2026-12-04T18:02:26.045Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796410800000,
+   "pnl": 80.32247720881361,
+   "done": true,
+   "ratio": 1.99,
+   "loud": true
+  },
+  {
+   "id": "order|2026-12-04T22:02:37.952Z|SOLUSDT",
+   "time": "2026-12-04T22:02:37.952Z",
+   "symbol": "SOLUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796425200000,
+   "pnl": 9.802155898743713,
+   "done": true,
+   "ratio": 5.69,
+   "loud": true
+  },
+  {
+   "id": "order|2026-12-05T02:46:56.231Z|HYPEUSDT",
+   "time": "2026-12-05T02:46:56.231Z",
+   "symbol": "HYPEUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796475600000,
+   "pnl": -102.78521903266368,
+   "done": true,
+   "ratio": 2.41,
+   "loud": true
+  },
+  {
+   "id": "order|2026-12-05T10:01:52.616Z|BTCUSDT",
+   "time": "2026-12-05T10:01:52.616Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796475600000,
+   "pnl": -79.22978311794382,
+   "done": true,
+   "ratio": 1.82,
+   "loud": true
+  },
+  {
+   "id": "order|2026-12-05T10:47:02.687Z|HYPEUSDT",
+   "time": "2026-12-05T10:47:02.687Z",
+   "symbol": "HYPEUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796475600000,
+   "pnl": -80.82979282134583,
+   "done": true,
+   "ratio": 2.41,
+   "loud": true
+  },
+  {
+   "id": "rejected|2026-12-07T04:16:30.526Z|ZECUSDT",
+   "time": "2026-12-07T04:16:30.526Z",
+   "symbol": "ZECUSDT",
+   "side": "short",
+   "source": "rejected",
+   "close": 1796652000000,
+   "pnl": 29.547023541401337,
+   "done": false,
+   "ratio": 0.91,
+   "loud": false
+  },
+  {
+   "id": "order|2026-12-07T09:31:38.046Z|BTCUSDT",
+   "time": "2026-12-07T09:31:38.046Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796648400000,
+   "pnl": -4.9692188595745375,
+   "done": false,
+   "ratio": 1.22,
+   "loud": false
+  },
+  {
+   "id": "rejected|2026-12-07T16:16:44.164Z|ZECUSDT",
+   "time": "2026-12-07T16:16:44.164Z",
+   "symbol": "ZECUSDT",
+   "side": "short",
+   "source": "rejected",
+   "close": 1796662800000,
+   "pnl": 3.5526569536424386,
+   "done": false,
+   "ratio": 3.01,
+   "loud": true
   }
  ]
 }
