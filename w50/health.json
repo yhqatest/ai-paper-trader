@@ -1,8 +1,8 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-09T03:46:09.194Z",
+  "last_decision_at": "2026-12-09T04:02:21.596Z",
   "market_data_at": null,
   "market_source": "Bitget public API",
-  "workflow_run": "48223122895",
-  "checked_at": "2026-12-09T03:46:17.673Z"
+  "workflow_run": "48225143405",
+  "checked_at": "2026-12-09T04:02:29.901Z"
 }
