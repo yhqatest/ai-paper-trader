@@ -48,7 +48,6 @@ const GOLD_ATR_STOP = 2;      // gold's breakouts kept wicking back through stop
 // by 12-02, the last two 5x shorts −31.7. Until it earns more, gold trades at half the risk and ≤3x.
 const GOLD_RISK = 0.5;        // gold's risk per trade = this × the mode's
 const GOLD_MAX_LEVERAGE = 3;
-// Gold shorts: 0 wins in 2, −31.7 USDT. Gold is long only.
 // Longs, spot or futures, only in the majors and gold: the first 8 longs, all in small coins, were all stopped out.
 const LONG_COINS = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'XRPUSDT', 'BNBUSDT', 'XAUTUSDT'];
 const SCRATCH = 0.002;        // a losing exit smaller than this share of the starting cash (a stop moved to break-even) doesn't count toward a losing streak

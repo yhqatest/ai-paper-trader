@@ -27,7 +27,7 @@
 // Every entry (buy, long, short) also needs:
 //   - a stop at least 1.5× the coin's average hourly range away (gold 2×; for futures, before the liquidation price),
 //   - a take-profit at least 1.5× as far as the stop (an order filling: 1.2× from the fill price, it passed 1.5× from its level),
-//   - longs only in the majors and gold (LONG_COINS), and no gold shorts,
+//   - longs only in the majors and gold (LONG_COINS),
 //   - size such that hitting the stop loses at most the mode's risk per trade (half after 3 losing exits in a row),
 //   - no buying or going long while BTC's daily trend is down, and no shorting while BTC is ≥5% above its 3-day low
 //     unless that rebound has stalled (its 12-hour high ≥3 closed hours old and the last close ≥1% under it);
@@ -151,7 +151,6 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (!(amount > 0) || !(stop > 0) || !(take > 0) || !reason) fail(USAGE);
   if (ORDERS_ONLY && !order && !process.env.ORDER_FILL) fail(`这个钱包只用挂单进场：用 order above|below LEVEL ${action} … 挂在关键位，小时线收过去才成交；区间上沿/下沿被拒用 order reject ZONE LEVEL ${action} …`);
   if (long && !LONG_COINS.includes(symbol)) fail(`只做多主流币和黄金（${LONG_COINS.map(s => s.replace('USDT', '')).join('、')}）：最早 8 笔小币做多全部止损`);
-  if (!long && symbol === GOLD) fail('黄金只做多：做空黄金 2 笔全亏（−31.7 USDT）');
   let exposure = amount * leverage, fee = exposure * (futures ? FUT_FEE : FEE);
   // The entry's levels and size, kept with proposals, orders and their rejections so paper/replay.js can play them out.
   const plan = () => ({price, stop, take, qty: exposure / price, risk: loss, ...order});
