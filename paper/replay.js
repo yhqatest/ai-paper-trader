@@ -7,6 +7,9 @@
 // Each case runs against Bitget's 1-minute candles (hourly candles to skip ahead) for up to HORIZON after the entry:
 // the first candle to reach the stop or the take-profit decides (both in one minute counts as the stop); if neither
 // is reached it is marked at the last price. Unfinished cases are played again on later runs.
+// Volume (12-09, not a rule yet): for every order that triggered, filled or not, the trigger candle's volume against the
+// 24 hours before it, with what it made (a fill) or would have made (a case above), so the 复盘 can show what requiring
+// ≥VOLUME_X would have changed before anyone makes it a rule.
 // Rejections before 12-07 carry no levels and can't be replayed; old orders carry no size, so it is estimated from
 // the risk budget at the time (marked estimated).
 //   node paper/replay.js
@@ -14,7 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const {GOLD, FUT_FEE, ORDER_HOURS, loadState, readLog, bitget, riskBudget, orderTrigger} = require('./lib');
 
-const MIN = 60000, HOUR = 60 * MIN, HORIZON = 48 * HOUR;
+const MIN = 60000, HOUR = 60 * MIN, HORIZON = 48 * HOUR, VOLUME_X = 1.5, LOOK_HOURS = 24;
 // Orders carry no placed / expires before 12-09 (nor do rejected ones): placed when logged, lasting 12 hours until orders
 // went to 24 that day. An amended order counts from when it was first placed.
 const placedAt = e => Date.parse(e.placed || e.time);
@@ -24,14 +27,14 @@ const OPEN = ['buy', 'long', 'short'], EXIT = ['sell', 'close', 'liquidated'];
 // Why the AI closed, cancelled or the reviewer rejected, cut short for the page.
 const brief = text => (text || '').replace(/〔审核：[\s\S]*?〕/g, '').trim().slice(0, 140);
 
-// Candles [time, open, high, low, close] from `from` to `to`, oldest first: the perpetual's, or the spot pair's if it has none.
+// Candles [time, open, high, low, close, volume] from `from` to `to`, oldest first: the perpetual's, or the spot pair's if it has none.
 async function candles(symbol, hourly, from, to) {
   const step = (hourly ? HOUR : MIN) * 200, out = [];
   for (let end = Math.min(to, Date.now()); end > from; end -= step) {
     const q = `symbol=${symbol}&endTime=${end}&limit=200`;
     const k = await bitget(`/api/v2/mix/market/history-candles?${q}&productType=USDT-FUTURES&granularity=${hourly ? '1H' : '1m'}`)
       .catch(() => bitget(`/api/v2/spot/market/history-candles?${q}&granularity=${hourly ? '1h' : '1min'}`));
-    out.push(...k.map(x => x.slice(0, 5).map(Number)));
+    out.push(...k.map(x => x.slice(0, 6).map(Number)));
     if (k.length < 200) break;
   }
   return [...new Map(out.map(c => [c[0], c])).values()].filter(c => c[0] >= from && c[0] < to).sort((a, b) => a[0] - b[0]);
@@ -65,6 +68,7 @@ async function trigger(e) {
   const log = readLog(), start = loadState().start || +process.env.START_CASH || 1000;
   const old = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : {cases: []};
   const done = new Map(old.cases.filter(c => c.done).map(c => [c.id, c]));
+  const doneVolume = new Map((old.volume || []).filter(v => v.done).map(v => [v.id, v]));
   const cases = [];
   let noLevels = 0;
   const before = t => log.filter(e => e.time < t);
@@ -117,7 +121,30 @@ async function trigger(e) {
     } catch (err) { console.error(`${id}: ${err.message}`); continue; }
     if (c) cases.push({id, time: e.time, symbol: e.symbol, gold: e.symbol === GOLD, ...c});
   }
-  fs.writeFileSync(FILE, JSON.stringify({updated: new Date().toISOString(), noLevels, cases}, null, 1) + '\n');
+  // Trigger candles: a fill's is the hour that closed just before it (orders fill at the first run after the close); a case's
+  // closed at its entry (an hourly close past the level) or, triggered but blocked, just before the attempt.
+  const volume = [];
+  const triggers = [
+    ...log.filter(e => e.trigger === 'order' && OPEN.includes(e.action)).map(e => {
+      const exit = log.find(x => x.time > e.time && x.symbol === e.symbol && EXIT.includes(x.action));
+      return {id: `fill|${e.time}|${e.symbol}`, time: e.time, symbol: e.symbol, side: e.action === 'short' ? 'short' : 'long', source: 'filled',
+        close: Date.parse(e.time) - Date.parse(e.time) % HOUR, pnl: exit?.pnl ?? null, done: !!exit};
+    }),
+    ...cases.filter(c => c.kind !== 'exit' && c.when && c.entryTime).map(c => ({id: c.id, time: c.time, symbol: c.symbol, side: c.side, source: c.kind,
+      close: c.why === 'triggered' ? c.entryTime - c.entryTime % HOUR : c.entryTime, pnl: c.alt, done: c.done})),
+  ];
+  for (const t of triggers) {
+    if (doneVolume.has(t.id)) { volume.push(doneVolume.get(t.id)); continue; }
+    try {
+      const k = await candles(t.symbol, true, t.close - (LOOK_HOURS + 1) * HOUR, t.close), bar = k.at(-1), prior = k.slice(0, -1);
+      if (!bar || bar[0] !== t.close - HOUR || prior.length < 12) continue;
+      const ratio = bar[5] / (prior.reduce((a, c) => a + c[5], 0) / prior.length);
+      volume.push({...t, ratio: +ratio.toFixed(2), loud: ratio >= VOLUME_X});
+    } catch (err) { console.error(`${t.id}: ${err.message}`); }
+  }
+  fs.writeFileSync(FILE, JSON.stringify({updated: new Date().toISOString(), noLevels, cases, volumeX: VOLUME_X, volume}, null, 1) + '\n');
+  const vs = loud => volume.filter(v => v.loud === loud && v.pnl != null), tot = a => a.reduce((x, v) => x + v.pnl, 0).toFixed(2);
+  console.log(`volume ≥${VOLUME_X}x on the trigger candle: ${vs(true).length} trades ${tot(vs(true))} USDT; quieter: ${vs(false).length} trades ${tot(vs(false))} USDT`);
   const sum = k => cases.filter(c => c.kind === k).reduce((a, c) => a + c.alt - c.actual, 0);
   console.log(`replay: ${cases.length} cases; held instead of closing ${sum('exit').toFixed(2)}, filling rejected ${sum('rejected').toFixed(2)}, keeping cancelled orders ${sum('cancelled').toFixed(2)} USDT; ${noLevels} rejections without levels`);
 })().catch(e => { console.error(e.message); process.exit(1); });

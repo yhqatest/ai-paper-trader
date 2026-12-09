@@ -19,9 +19,12 @@ const MIN_VOLUME = 1e7;       // only coins with ≥10M USDT traded in 24h, whic
 // (at 1% and 2x its trades moved cents). ordersOnly = every entry must be an order.
 const MODES = {
 // On 2026-12-09 aggressive went orders-only too: by then its 38 market entries had made −44.3 USDT and its 6 order fills +300.9.
-  aggressive: {label: '激进', risk: 0.05, side: 0.08, leverage: 10, futMargin: 0.8, weight: 0.5, dailyLoss: 0.1, target: 20, ordersOnly: true},
-  steady: {label: '稳健', risk: 0.02, side: 0.04, leverage: 5, futMargin: 0.6, weight: 0.6, dailyLoss: 0.05, target: 0, ordersOnly: true},
-  normal: {label: '标准', risk: 0.025, side: 0.04, leverage: 5, futMargin: 0.5, weight: 0.3, dailyLoss: 0.05, target: 0},
+// dailyRisk (12-09, from Jakeschincariol/day-trader-skill): the losses at the stop of every entry filled today, win or lose,
+// stay within this share of the day's start, three full-size entries. At 10% the 1,000 wallet's 12-04 would have lost its
+// third and fourth fills (+68, +62.5); at 15% only part of the fourth.
+  aggressive: {label: '激进', risk: 0.05, side: 0.08, leverage: 10, futMargin: 0.8, weight: 0.5, dailyLoss: 0.1, dailyRisk: 0.15, target: 20, ordersOnly: true},
+  steady: {label: '稳健', risk: 0.02, side: 0.04, leverage: 5, futMargin: 0.6, weight: 0.6, dailyLoss: 0.05, dailyRisk: 0.06, target: 0, ordersOnly: true},
+  normal: {label: '标准', risk: 0.025, side: 0.04, leverage: 5, futMargin: 0.5, weight: 0.3, dailyLoss: 0.05, dailyRisk: 0.075, target: 0},
 };
 const MODE = MODES[process.env.MODE] ? process.env.MODE : 'normal', M = MODES[MODE];
 const DAILY_TARGET = M.target; // USDT a day the wallet aims for (0 = no target)
@@ -59,13 +62,14 @@ const MAX_ORDERS = 3;         // armed at once per wallet
 // hours (12-05 to 12-08: 35 placed, 32 cancelled, 2 filled); now it amends one instead (trade.js amend), which also extends it.
 const ORDER_HOURS = 24;
 const COOLDOWN_HOURS = 2;     // no re-entry on the same coin and side within 2h of a losing exit: all three instant re-entries lost
+const DAILY_RISK = M.dailyRisk;      // today's filled entries together may lose ≤ this share of the day's start at their stops
 const DAILY_LOSS_STOP = M.dailyLoss; // no new entries once the portfolio is this far below where it started the day (UTC+8)
 const SIDE_RISK = M.side;     // all crypto positions on one side together lose ≤ this share if every stop is hit (BTC and alts move together)
 const BOUNCE_NO_SHORT = 0.05; // no new crypto shorts while BTC is ≥5% above its 3-day low: shorts into the rebound after a crash kept failing
 const LESSONS = path.join(DIR, 'lessons.md'); // the daily review's lessons, read by every run
 // The rules this run trades under, stamped on every log line and in experiment.json (paper/health.js) so results from
 // different rule sets aren't mixed up. Bump it with every material change to the rules, prompts, model or fills.
-const RULE_VERSION = '2026-12-09';
+const RULE_VERSION = '2026-12-09.2';
 const GOLD = 'XAUTUSDT';      // Tether Gold, 1 token = 1 troy oz; the owner wants gold watched every run
 
 function loadState() {
@@ -214,6 +218,13 @@ function riskBudget(total, log, symbol) {
   return {streak, halved: streak >= LOSS_STREAK, budget: total * RISK_PER_TRADE * (symbol === GOLD ? GOLD_RISK : 1) * (streak >= LOSS_STREAK ? 0.5 : 1)};
 }
 
+// What today's (UTC+8) filled entries would lose at their stops as filled, win or lose, gold included.
+function riskToday(log, now = Date.now()) {
+  const start = new Date(new Date(now + 8 * 3600000).toISOString().slice(0, 10) + 'T00:00:00+08:00').toISOString();
+  return log.filter(e => ['buy', 'long', 'short'].includes(e.action) && e.time >= start && e.stop)
+    .reduce((a, e) => a + e.qty * Math.abs(e.price - e.stop) + 2 * (e.fee || 0), 0);
+}
+
 // Where the portfolio stood when today (UTC+8) began, recorded the first time it's asked for each day.
 function dayStart(state, total) {
   const date = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
@@ -348,7 +359,7 @@ function value(state, tk, ftk = {}) {
 }
 
 module.exports = {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, RULE_VERSION, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
-  RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
+  RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT,
   MAX_ORDERS, ORDER_HOURS, orderTrigger, orderWhen, utc8,
-  loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, lossStreak, riskBudget, dayStart, btcAt,
+  loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, lossStreak, riskBudget, riskToday, dayStart, btcAt,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value};

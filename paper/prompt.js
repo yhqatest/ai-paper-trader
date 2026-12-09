@@ -1,7 +1,7 @@
 // Prints a prompt file with this wallet's mode filled in ({{NAME}} placeholders), for paper/run.sh.
 //   MODE=aggressive node paper/prompt.js paper/prompt.md
 const fs = require('fs');
-const {MODE, DAILY_TARGET, RISK_PER_TRADE, SIDE_RISK, DAILY_LOSS_STOP, MAX_LEVERAGE, MAX_FUT_MARGIN, MAX_WEIGHT} = require('./lib');
+const {MODE, DAILY_TARGET, RISK_PER_TRADE, SIDE_RISK, DAILY_LOSS_STOP, DAILY_RISK, MAX_LEVERAGE, MAX_FUT_MARGIN, MAX_WEIGHT} = require('./lib');
 
 const GOAL = {
   aggressive: `This wallet is in **aggressive** mode. The owner's goal is **+${DAILY_TARGET} USDT a day** (market.js shows how far today is from it). The limits are wider than in the other wallet: use them. Put the full risk budget on your best setups, use 3–5x on clean futures setups (higher only when the stop is tight and the liquidation price far beyond it), and keep orders armed at the levels that matter every run instead of waiting for a perfect market. Once today's target is hit, protect it: move stops up and take only A+ setups. Never force a bad trade to reach the target: a −${DAILY_TARGET * 2.5} USDT day takes 2.5 good days to repay.`,
@@ -14,6 +14,6 @@ const REVIEW = {
   normal: 'When in doubt, reject: a missed trade costs nothing.',
 };
 const pct = x => `${+(x * 100).toFixed(1)}%`;
-const vars = {MODE_GOAL: GOAL[MODE], REVIEW_STANCE: REVIEW[MODE], RISK: pct(RISK_PER_TRADE), SIDE: pct(SIDE_RISK), DAILY_LOSS: pct(DAILY_LOSS_STOP),
+const vars = {MODE_GOAL: GOAL[MODE], REVIEW_STANCE: REVIEW[MODE], RISK: pct(RISK_PER_TRADE), SIDE: pct(SIDE_RISK), DAILY_LOSS: pct(DAILY_LOSS_STOP), DAILY_RISK: pct(DAILY_RISK),
   LEVERAGE: MAX_LEVERAGE, FUT_MARGIN: pct(MAX_FUT_MARGIN), WEIGHT: pct(MAX_WEIGHT)};
 process.stdout.write(fs.readFileSync(process.argv[2], 'utf8').replace(/\{\{(\w+)\}\}/g, (m, k) => k in vars ? vars[k] : m));

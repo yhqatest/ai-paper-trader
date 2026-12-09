@@ -7,6 +7,7 @@
 const fs = require('fs');
 const {spawnSync} = require('child_process');
 const {appendLog} = require('./lib');
+const {btText} = require('./backtest');
 
 const FILE = process.env.PROPOSALS_FILE;
 const fail = msg => { console.error('REJECTED: ' + msg); process.exit(1); };
@@ -17,7 +18,7 @@ const save = () => fs.writeFileSync(FILE, list.map(p => JSON.stringify(p)).join(
 const [cmd, nStr, why] = process.argv.slice(2);
 if (!cmd) {
   if (!list.some(p => !p.decided)) return console.log('No entries waiting for review.');
-  list.forEach((p, i) => !p.decided && console.log(`#${i + 1} ${p.argv.slice(0, -1).join(' ')} (risk ${p.risk.toFixed(2)} USDT, proposed ${p.time.slice(11, 16)} UTC)\n   reason: ${p.argv.at(-1)}`));
+  list.forEach((p, i) => !p.decided && console.log(`#${i + 1} ${p.argv.slice(0, -1).join(' ')} (risk ${p.risk.toFixed(2)} USDT, proposed ${p.time.slice(11, 16)} UTC)\n   reason: ${p.argv.at(-1)}${'backtest' in p ? `\n   ${btText(p.backtest, p.plan.when)}` : ''}`));
   return;
 }
 const p = list[+nStr - 1];
@@ -25,12 +26,12 @@ if (!['approve', 'reject'].includes(cmd) || !p || !why) fail('用法: approve|re
 if (p.decided) fail(`#${nStr} 已经${p.decided === 'approve' ? '批准' : '否决'}过了`);
 if (cmd === 'reject') {
   p.decided = 'reject'; save();
-  appendLog({action: 'rejected', symbol: p.symbol, side: p.side || (p.argv[0] === 'short' ? 'short' : 'long'), ...p.plan, reason: `审核否决：${why}（原计划：${p.argv.at(-1)}）`});
+  appendLog({action: 'rejected', symbol: p.symbol, side: p.side || (p.argv[0] === 'short' ? 'short' : 'long'), ...p.plan, ...p.backtest && {backtest: p.backtest}, reason: `审核否决：${why}（原计划：${p.argv.at(-1)}）`});
   return console.log(`OK rejected #${nStr}`);
 }
 // Approve: run the entry for real (without PROPOSALS_FILE), with the review appended to the reason.
 const argv = [...p.argv.slice(0, -1), `${p.argv.at(-1)}〔审核：${why}〕`];
-const env = {...process.env}; delete env.PROPOSALS_FILE;
+const env = {...process.env, ...p.backtest && {BACKTEST: JSON.stringify(p.backtest)}}; delete env.PROPOSALS_FILE;
 const r = spawnSync(process.execPath, [require.resolve('./trade.js'), ...argv], {env, encoding: 'utf8'});
 process.stdout.write(r.stdout); process.stderr.write(r.stderr);
 if (r.status === 0) { p.decided = 'approve'; save(); }

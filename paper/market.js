@@ -6,8 +6,8 @@
 //   node paper/market.js SOLUSDT   → that coin's 24h stats, hourly range (for the stop), its perpetual (mark, funding),
 //                                    last 48 hourly and 30 daily candles
 const fs = require('fs');
-const {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, GOLD, MIN_VOLUME, MIN_FUT_VOLUME, MAX_LEVERAGE, GOLD_MAX_LEVERAGE, START_CASH, RISK_PER_TRADE, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
-  MAX_ORDERS, orderWhen, loadState, saveState, readLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, riskBudget, dayStart, openRisk, settle, value} = require('./lib');
+const {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, GOLD, MIN_VOLUME, MIN_FUT_VOLUME, MAX_LEVERAGE, GOLD_MAX_LEVERAGE, START_CASH, RISK_PER_TRADE, DAILY_RISK, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
+  MAX_ORDERS, orderWhen, loadState, saveState, readLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, riskBudget, riskToday, dayStart, openRisk, settle, value} = require('./lib');
 
 const pct = (v, d = 2) => `${(+v * 100).toFixed(d)}%`;
 let ch = {};
@@ -50,6 +50,8 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
   console.log(state.orders.length ? `armed orders (${state.orders.length}/${MAX_ORDERS}; filled at the first run after the trigger closes):\n${state.orders.map(o => `  ${o.argv.slice(0, -1).join(' ')} — fills after: ${orderWhen(o)}, expires ${o.expires.slice(5, 16)} UTC (amend to move its stop / take-profit or extend it)`).join('\n')}` : 'armed orders: none');
   const today = v.total / day.total - 1, todayUsdt = v.total - day.total;
   console.log(`today (UTC+8 ${day.date}) ${(today * 100).toFixed(2)}% (${todayUsdt >= 0 ? '+' : ''}${todayUsdt.toFixed(2)} USDT) from ${day.total.toFixed(2)}${today <= -DAILY_LOSS_STOP ? ' → DAILY LOSS LIMIT HIT, no new entries today' : ''}`);
+  const used = riskToday(readLog());
+  console.log(`daily risk: today's fills risk ${used.toFixed(2)} of ${(day.total * DAILY_RISK).toFixed(2)} USDT at their stops (${DAILY_RISK * 100}% of the day's start, win or lose); an order filling past that shrinks or is dropped`);
   if (DAILY_TARGET) console.log(`daily target +${DAILY_TARGET} USDT: ${todayUsdt >= DAILY_TARGET ? 'HIT — protect it, tighten stops and only take A+ setups' : `${(DAILY_TARGET - todayUsdt).toFixed(2)} USDT to go`}`);
   const rec = record(readLog()), crypto = riskBudget(v.total, readLog(), 'BTCUSDT'), gold = riskBudget(v.total, readLog(), GOLD);
   console.log(`\n== Your track record (${rec.exits.length} exits)\nwins ${rec.wins}, losses ${rec.losses}${rec.exits.length ? `, win rate ${(rec.wins / rec.exits.length * 100).toFixed(0)}%` : ''}, average win ${rec.avgWin.toFixed(2)}, average loss ${rec.avgLoss.toFixed(2)}, total ${rec.total.toFixed(2)} USDT, current losing streak ${rec.streak}`);

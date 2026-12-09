@@ -34,6 +34,7 @@
 //     a short order can still be armed during the rebound, the rule is checked when it fills,
 //   - all crypto positions on the same side within the mode's same-side risk if every stop is hit (gold is exempt from these three),
 //   - no new entries once the portfolio is down the mode's daily loss limit, and no adding to a losing spot position,
+//   - today's filled entries within the mode's daily risk at their stops, win or lose (checked when an entry fills),
 //   - no re-entry on the same coin and side within 2 hours of a losing exit there.
 // In a wallet whose mode is orders-only (MODES in lib.js; both wallets since 12-09), every entry must be an order.
 // Gold trades at half the risk and at most 3x. The losing streak is counted apart for gold and for crypto.
@@ -42,9 +43,10 @@
 // With PROPOSALS_FILE set (the trader's pass in CI), an entry that passes every rule is queued there instead of
 // filled, and a second AI approves or rejects it afterwards (paper/review.js). Exits and stop moves happen at once.
 const fs = require('fs');
+const {backtest, btText} = require('./backtest');
 const {GOLD, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
-  GOLD_MAX_LEVERAGE, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, COOLDOWN_HOURS, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT, MAX_ORDERS, ORDER_HOURS, ORDERS_ONLY, orderWhen,
-  loadState, saveState, readLog, appendLog, tickers, futuresTickers, hourlyAtr, atrStop, recentLoss, btcTrend, riskBudget, dayStart,
+  GOLD_MAX_LEVERAGE, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT, MAX_ORDERS, ORDER_HOURS, ORDERS_ONLY, orderWhen,
+  loadState, saveState, readLog, appendLog, tickers, futuresTickers, hourlyAtr, atrStop, recentLoss, btcTrend, riskBudget, riskToday, dayStart,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value} = require('./lib');
 
 const fail = msg => { console.error('REJECTED: ' + msg); process.exit(1); };
@@ -177,14 +179,18 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (risk < mult * atr) fail(`止损离现价只有 ${fmt(risk)}（${(risk / price * 100).toFixed(2)}%），小于 ${mult} 倍小时平均波动 ${fmt(mult * atr)}（${(mult * atr / price * 100).toFixed(2)}%），正常波动就会打到；止损放远一点、仓位缩小`);
   const minRR = process.env.ORDER_FILL ? FILL_REWARD_RISK : MIN_REWARD_RISK;
   if (Math.abs(take - price) < minRR * risk) fail(`止盈距离 ${fmt(Math.abs(take - price))} 不到止损距离 ${fmt(risk)} 的 ${minRR} 倍，赚亏比不够`);
-  const {streak, halved, budget} = riskBudget(v.total, readLog(), symbol);
+  let {streak, halved, budget} = riskBudget(v.total, readLog(), symbol);
+  // Today's risk is spent when an entry fills (an order is armed at full size and shrinks at the fill if today is nearly used).
+  const dayLeft = day.total * DAILY_RISK - riskToday(readLog());
+  if (!order && dayLeft < budget * 0.2) fail(`今天已成交的单打到止损合计会亏 ${(day.total * DAILY_RISK - dayLeft).toFixed(2)} USDT，每日风险额度 ${(day.total * DAILY_RISK).toFixed(2)}（当天起点的 ${DAILY_RISK * 100}%，约 3 笔满额单，不管输赢）只剩 ${Math.max(0, dayLeft).toFixed(2)}，今天不再开新仓`);
+  if (!order) budget = Math.min(budget, dayLeft);
   let loss = exposure * risk / price + fee * 2;
   if (loss > budget) {
     const most = budget / (risk / price + (futures ? FUT_FEE : FEE) * 2) / leverage;
-    // An order fills past its level, farther from the stop than it was sized for: it shrinks to fit rather than being
-    // dropped (12-07 BTC: refused at 66.89 > 64, re-armed lower, and that one lost −24.65).
+    // An order fills past its level, farther from the stop than it was sized for, or with little of today's risk left: it
+    // shrinks to fit rather than being dropped (12-07 BTC: refused at 66.89 > 64, re-armed lower, and that one lost −24.65).
     if (process.env.ORDER_FILL) {
-      reason += `（成交价离止损比触发价远，${futures ? '保证金' : '金额'}从 ${amount} 缩到 ${most.toFixed(2)}，风险不超过 ${budget.toFixed(2)}）`;
+      reason += `（${budget < dayLeft ? '成交价离止损比触发价远' : '今天的风险额度只剩这么多'}，${futures ? '保证金' : '金额'}从 ${amount} 缩到 ${most.toFixed(2)}，风险不超过 ${budget.toFixed(2)}）`;
       amount = Math.floor(most * 100) / 100;
       exposure = amount * leverage; fee = exposure * (futures ? FUT_FEE : FEE); loss = exposure * risk / price + fee * 2;
     } else fail(`打到止损会亏 ${loss.toFixed(2)} USDT，超过上限 ${budget.toFixed(2)}（组合的 ${(budget / v.total * 100).toFixed(2)}%${symbol === GOLD ? '，黄金减半' : ''}${halved ? `，${symbol === GOLD ? '黄金' : '币'}已连亏 ${streak} 笔所以减半` : ''}）；${futures ? '保证金' : '金额'}最多 ${most.toFixed(2)} USDT`);
@@ -231,9 +237,12 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   console.log(`OK ${action} ${pos.qty} ${symbol} @ ${price}, ${leverage}x, margin ${amount} USDT, liquidation ${fmt(liq)}, risk ${loss.toFixed(2)} USDT`);
 })().catch(e => fail(e.message));
 
-function propose(symbol, loss, long, plan) {
-  const order = process.argv[2] === 'order';
-  fs.appendFileSync(PROPOSALS, JSON.stringify({time: new Date().toISOString(), argv: process.argv.slice(2), symbol, side: long ? 'long' : 'short', risk: loss, plan}) + '\n');
+// An order is proposed with its 时光机 backtest (paper/backtest.js), which the reviewer sees and the log keeps.
+async function propose(symbol, loss, long, plan) {
+  const order = process.argv[2] === 'order', side = long ? 'long' : 'short';
+  const bt = order ? await backtest({symbol, futures: process.argv[5] !== 'buy', side, ...plan}).catch(() => null) : undefined;
+  fs.appendFileSync(PROPOSALS, JSON.stringify({time: new Date().toISOString(), argv: process.argv.slice(2), symbol, side, risk: loss, plan, ...order && {backtest: bt}}) + '\n');
+  if (order) console.log(btText(bt, plan.when));
   console.log(order ? `OK proposed order: passes every rule at the trigger (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run; once approved it waits up to ${ORDER_HOURS}h and fills at the first run after the trigger (${orderWhen({...plan, side: long ? 'long' : 'short'})}), with the rules checked again then.`
     : `OK proposed: passes every rule (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run and fills it at the price then, or rejects it.`);
 }
@@ -247,7 +256,9 @@ function arm(state, {when, level, zone}, symbol, long, {stop, take, qty, risk}, 
   const now = Date.now(), side = long ? 'long' : 'short', placed = amending?.placed || new Date(now).toISOString(), expires = new Date(now + ORDER_HOURS * 3600000).toISOString();
   state.orders.push({symbol, side, when, zone, level, stop, take, qty, risk, argv, placed, expires});
   saveState(state);
-  appendLog({action: 'order', symbol, side, when, zone, level, stop, take, qty, risk, placed, expires, ...amending && {amended: true}, reason: argv.at(-1)});
+  // The backtest the reviewer saw comes along from review.js.
+  const backtest = process.env.BACKTEST ? JSON.parse(process.env.BACKTEST) : undefined;
+  appendLog({action: 'order', symbol, side, when, zone, level, stop, take, qty, risk, placed, expires, ...amending && {amended: true}, ...backtest && {backtest}, reason: argv.at(-1)});
   console.log(`OK order ${amending ? 'amended' : 'armed'}: ${argv[0]} ${symbol} at the first run after the trigger (${orderWhen({when, zone, level, side})}), until ${expires.slice(5, 16)} UTC; stop ${stop} take ${take}, risk ${risk.toFixed(2)} USDT`);
 }
 // An entry filled by paper/orders.js is tagged, so it doesn't count toward the trader's trades per run.
