@@ -1,9 +1,9 @@
 {
-  "id": "aggressive-2026-12-09.2",
+  "id": "aggressive-2026-12-09.3",
   "name": "1000 USDT · 激进模式",
   "model": "Claude Opus（交易 + 审核 + 每日复盘）",
-  "rule_version": "2026-12-09.2",
-  "started_at": "2026-12-09T03:45:27.278Z",
+  "rule_version": "2026-12-09.3",
+  "started_at": "2026-12-09T06:17:20.151Z",
   "benchmark": "同一时点用起始资金买入并持有 BTC",
   "variant": "aggressive：每笔风险 5%、同方向 8%、最高 10x、日亏 10% 停手、目标每天 +20 USDT、只用挂单开仓"
 }
