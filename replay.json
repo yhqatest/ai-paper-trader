@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T01:01:06.507Z",
+ "updated": "2026-12-10T02:02:07.304Z",
  "noLevels": 21,
  "cases": [
   {
@@ -931,11 +931,11 @@
    "entryTime": 1796850000000,
    "qty": 0.15810276679841898,
    "estimated": false,
-   "alt": -5.881783399209506,
-   "outcome": "open",
-   "exit": 3794.29,
-   "exitTime": 1796864463417,
-   "done": false,
+   "alt": -11.600360474308332,
+   "outcome": "stop",
+   "exit": 3758.12,
+   "exitTime": 1796865600000,
+   "done": true,
    "cancelled": "2026-12-09T05:33:46.740Z"
   },
   {
@@ -974,11 +974,11 @@
    "entryTime": 1796850000000,
    "qty": 0.1976284584980237,
    "estimated": false,
-   "alt": -7.352229249011883,
-   "outcome": "open",
-   "exit": 3794.29,
-   "exitTime": 1796864464140,
-   "done": false
+   "alt": -14.500450592885416,
+   "outcome": "stop",
+   "exit": 3758.12,
+   "exitTime": 1796865600000,
+   "done": true
   },
   {
    "id": "rejected|2026-12-09T10:01:32.409Z|XAUTUSDT",
@@ -997,11 +997,11 @@
    "entryTime": 1796850000000,
    "qty": 0.4743083003952569,
    "estimated": false,
-   "alt": -17.645350197628517,
-   "outcome": "open",
-   "exit": 3794.29,
-   "exitTime": 1796864464747,
-   "done": false
+   "alt": -34.801081422924995,
+   "outcome": "stop",
+   "exit": 3758.12,
+   "exitTime": 1796865600000,
+   "done": true
   },
   {
    "id": "rejected|2026-12-09T17:01:45.989Z|ETHUSDT",
@@ -1038,11 +1038,11 @@
    "entryTime": 1796850047278,
    "qty": 0.4730617608409987,
    "estimated": false,
-   "alt": -17.59897608409993,
-   "outcome": "open",
-   "exit": 3794.29,
-   "exitTime": 1796864465425,
-   "done": false,
+   "alt": -29.981367674113155,
+   "outcome": "stop",
+   "exit": 3768.115,
+   "exitTime": 1796865300000,
+   "done": true,
    "cancelled": "2026-12-09T21:00:47.278Z"
   },
   {
@@ -1059,6 +1059,23 @@
    "take": 3895,
    "actual": 0,
    "note": "回测同类19次平均-0.63R，比任意进场-0.49R还差，样本够多；止盈3895为凑赚亏比放到Saxo 3870阻力之上，且在11-14至11-17的3877–3915日线高点阻力区里，按3870算从3815成交只有约1.2倍。黄金突破后回落是记录里的亏损形态，04:00是决议",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
+  },
+  {
+   "id": "rejected|2026-12-10T02:01:57.626Z|SOLUSDT",
+   "time": "2026-12-10T02:01:57.626Z",
+   "symbol": "SOLUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "below",
+   "level": 59.9,
+   "stop": 61.6,
+   "take": 56.8,
+   "actual": 0,
+   "note": "触发位59.9不是新破位：12-07低点60.13在12-08已被跌破，12-08 11:00至12-09 14:00在58.6–60.5横了约30小时，收破59.9只是回到旧震荡区中部，下方58.59/58.61双底支撑紧挨着，止盈56.8要先穿过它（到58.6仅约0.76R）",
    "outcome": "none",
    "alt": 0,
    "done": false
@@ -1361,8 +1378,8 @@
    "side": "long",
    "source": "cancelled",
    "close": 1796850000000,
-   "pnl": -5.881783399209506,
-   "done": false,
+   "pnl": -11.600360474308332,
+   "done": true,
    "ratio": 5.8,
    "loud": true
   },
@@ -1373,8 +1390,8 @@
    "side": "long",
    "source": "rejected",
    "close": 1796850000000,
-   "pnl": -7.352229249011883,
-   "done": false,
+   "pnl": -14.500450592885416,
+   "done": true,
    "ratio": 5.8,
    "loud": true
   },
@@ -1385,8 +1402,8 @@
    "side": "long",
    "source": "rejected",
    "close": 1796850000000,
-   "pnl": -17.645350197628517,
-   "done": false,
+   "pnl": -34.801081422924995,
+   "done": true,
    "ratio": 5.8,
    "loud": true
   },
@@ -1397,8 +1414,8 @@
    "side": "long",
    "source": "cancelled",
    "close": 1796850000000,
-   "pnl": -17.59897608409993,
-   "done": false,
+   "pnl": -29.981367674113155,
+   "done": true,
    "ratio": 5.8,
    "loud": true
   }
