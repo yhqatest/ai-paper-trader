@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T08:35:00.235Z",
+ "updated": "2026-12-10T09:01:45.069Z",
  "noLevels": 30,
  "cases": [
   {
@@ -251,8 +251,14 @@
    "take": 46300,
    "actual": 0,
    "note": "18点冲到49255后收48566，触发价48300离失败高点约955（1.77倍小时波幅540），超过教训里的1.5倍上限，止盈46300只得1.54倍盈亏比；且15、18点放量（508/645）向上破了三角收敛上沿48765，不是被反复测试后的阻力失败。离FOMC只剩几小时，",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 47601.9,
+   "entryTime": 1796893200000,
+   "qty": 0.0007246376811594203,
+   "estimated": false,
+   "alt": -0.041392956521739126,
+   "outcome": "open",
+   "exit": 47601.9,
+   "exitTime": 1796893304169,
    "done": false
   },
   {
@@ -323,6 +329,18 @@
    "loud": false
   },
   {
+   "id": "fill|2026-12-10T09:01:24.311Z|SOLUSDT",
+   "time": "2026-12-10T09:01:24.311Z",
+   "symbol": "SOLUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1796893200000,
+   "pnl": null,
+   "done": false,
+   "ratio": 1.68,
+   "loud": true
+  },
+  {
    "id": "order|2026-12-03T16:47:35.731Z|BTCUSDT",
    "time": "2026-12-03T16:47:35.731Z",
    "symbol": "BTCUSDT",
@@ -369,6 +387,18 @@
    "done": true,
    "ratio": 5.8,
    "loud": true
+  },
+  {
+   "id": "rejected|2026-12-09T11:02:45.036Z|BTCUSDT",
+   "time": "2026-12-09T11:02:45.036Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "rejected",
+   "close": 1796893200000,
+   "pnl": -0.041392956521739126,
+   "done": false,
+   "ratio": 1.41,
+   "loud": false
   }
  ]
 }

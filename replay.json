@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T08:45:54.233Z",
+ "updated": "2026-12-10T09:01:22.899Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1016,8 +1016,14 @@
    "take": 1402,
    "actual": 0,
    "note": "BTC刚放量突破三角、12小时高点50996就在00:00，ETH收破1465时BTC大概率仍在49000上方、远未收回47500，这正是12-04“BTC没先破就空ETH”-27.29的模式；回测同类17次平均-0.04R、低于随机进场+0.38R，且止盈1402压在1402.",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 1454.19,
+   "entryTime": 1796893200000,
+   "qty": 1.0921501706484642,
+   "estimated": false,
+   "alt": -1.905832627986348,
+   "outcome": "open",
+   "exit": 1454.19,
+   "exitTime": 1796893281900,
    "done": false
   },
   {
@@ -1076,8 +1082,14 @@
    "take": 56.8,
    "actual": 0,
    "note": "触发位59.9不是新破位：12-07低点60.13在12-08已被跌破，12-08 11:00至12-09 14:00在58.6–60.5横了约30小时，收破59.9只是回到旧震荡区中部，下方58.59/58.61双底支撑紧挨着，止盈56.8要先穿过它（到58.6仅约0.76R）",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 59.591,
+   "entryTime": 1796893200000,
+   "qty": 29.382303839732888,
+   "estimated": false,
+   "alt": -2.101105041736227,
+   "outcome": "open",
+   "exit": 59.591,
+   "exitTime": 1796893282389,
    "done": false
   }
  ],
@@ -1153,6 +1165,18 @@
    "pnl": -24.653993064580533,
    "done": true,
    "ratio": 1.01,
+   "loud": false
+  },
+  {
+   "id": "fill|2026-12-10T09:00:45.727Z|BTCUSDT",
+   "time": "2026-12-10T09:00:45.727Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1796893200000,
+   "pnl": null,
+   "done": false,
+   "ratio": 1.41,
    "loud": false
   },
   {
@@ -1408,6 +1432,18 @@
    "loud": true
   },
   {
+   "id": "rejected|2026-12-09T17:01:45.989Z|ETHUSDT",
+   "time": "2026-12-09T17:01:45.989Z",
+   "symbol": "ETHUSDT",
+   "side": "short",
+   "source": "rejected",
+   "close": 1796893200000,
+   "pnl": -1.905832627986348,
+   "done": false,
+   "ratio": 1.82,
+   "loud": true
+  },
+  {
    "id": "order|2026-12-09T18:03:43.012Z|XAUTUSDT",
    "time": "2026-12-09T18:03:43.012Z",
    "symbol": "XAUTUSDT",
@@ -1417,6 +1453,18 @@
    "pnl": -29.981367674113155,
    "done": true,
    "ratio": 5.8,
+   "loud": true
+  },
+  {
+   "id": "rejected|2026-12-10T02:01:57.626Z|SOLUSDT",
+   "time": "2026-12-10T02:01:57.626Z",
+   "symbol": "SOLUSDT",
+   "side": "short",
+   "source": "rejected",
+   "close": 1796893200000,
+   "pnl": -2.101105041736227,
+   "done": false,
+   "ratio": 1.68,
    "loud": true
   }
  ]
