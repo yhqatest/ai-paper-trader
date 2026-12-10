@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T22:45:49.474Z",
+ "updated": "2026-12-10T23:01:54.010Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1020,10 +1020,10 @@
    "entryTime": 1796893200000,
    "qty": 1.0921501706484642,
    "estimated": false,
-   "alt": -7.890815563139952,
+   "alt": 3.4893892150171246,
    "outcome": "open",
-   "exit": 1459.67,
-   "exitTime": 1796942748515,
+   "exit": 1449.25,
+   "exitTime": 1796943711288,
    "done": false
   },
   {
@@ -1086,10 +1086,10 @@
    "entryTime": 1796893200000,
    "qty": 29.382303839732888,
    "estimated": false,
-   "alt": 22.374354056761224,
+   "alt": 39.91558944908179,
    "outcome": "open",
-   "exit": 58.758,
-   "exitTime": 1796942748914,
+   "exit": 58.161,
+   "exitTime": 1796943712209,
    "done": false
   },
   {
@@ -1105,12 +1105,57 @@
    "take": 45000,
    "qty": 0.035604004000638755,
    "actual": -21.402887713332234,
-   "alt": 7.051832283978154,
+   "alt": 21.047766256629195,
    "note": "按规则平仓：做空理由是16:00收破47750，但17:00、18:00、19:00三根收盘逐级抬高（47785→47917→48242），19:00收48242已越过失效位47988约0.4倍小时波幅，破位被收回。按12-05/12-07的教训不等止损49300，CPI前先出场",
    "outcome": "open",
-   "exit": 47336.9,
-   "exitTime": 1796942749200,
+   "exit": 46943.8,
+   "exitTime": 1796943712664,
    "done": false
+  },
+  {
+   "id": "order|2026-12-10T12:02:20.462Z|SOLUSDT",
+   "time": "2026-12-10T12:02:20.462Z",
+   "symbol": "SOLUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "triggered",
+   "side": "short",
+   "when": "below",
+   "level": 58.4,
+   "stop": 59.9,
+   "take": 55.7,
+   "actual": 0,
+   "note": "止盈距离 1.95200 不到止损距离 2.24800 的 1.2 倍，赚亏比不够",
+   "entry": 58.161,
+   "entryTime": 1796943646947,
+   "qty": 19.52054794520548,
+   "estimated": false,
+   "alt": -1.362401506849315,
+   "outcome": "open",
+   "exit": 58.161,
+   "exitTime": 1796943713087,
+   "done": false,
+   "cancelled": "2026-12-10T23:00:46.947Z"
+  },
+  {
+   "id": "order|2026-12-10T12:02:21.697Z|ETHUSDT",
+   "time": "2026-12-10T12:02:21.697Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "reject",
+   "zone": 1528,
+   "level": 1505,
+   "stop": 1550,
+   "take": 1435,
+   "actual": 0,
+   "note": "ETH已经跌到1437，离1528反抽被拒区约6倍小时波幅，这张单不会再触发，名额让给SOL收破单；ETH跟BTC是同一个赌注，靠BTC收破46100的单子覆盖。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-10T23:01:14.334Z"
   }
  ],
  "volumeX": 1.5,
@@ -1458,7 +1503,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1796893200000,
-   "pnl": -7.890815563139952,
+   "pnl": 3.4893892150171246,
    "done": false,
    "ratio": 1.82,
    "loud": true
@@ -1482,10 +1527,22 @@
    "side": "short",
    "source": "rejected",
    "close": 1796893200000,
-   "pnl": 22.374354056761224,
+   "pnl": 39.91558944908179,
    "done": false,
    "ratio": 1.68,
    "loud": true
+  },
+  {
+   "id": "order|2026-12-10T12:02:20.462Z|SOLUSDT",
+   "time": "2026-12-10T12:02:20.462Z",
+   "symbol": "SOLUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1796943600000,
+   "pnl": -1.362401506849315,
+   "done": false,
+   "ratio": 1.29,
+   "loud": false
   }
  ]
 }
