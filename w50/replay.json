@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T15:45:54.676Z",
+ "updated": "2026-12-10T16:02:36.787Z",
  "noLevels": 30,
  "cases": [
   {
@@ -255,10 +255,10 @@
    "entryTime": 1796893200000,
    "qty": 0.0007246376811594203,
    "estimated": false,
-   "alt": -0.22820455072463453,
+   "alt": 0.23621573913043376,
    "outcome": "open",
-   "exit": 47859.7,
-   "exitTime": 1796917553768,
+   "exit": 47218.8,
+   "exitTime": 1796918555793,
    "done": false
   },
   {
@@ -341,6 +341,18 @@
    "loud": true
   },
   {
+   "id": "fill|2026-12-10T16:02:10.198Z|BTCUSDT",
+   "time": "2026-12-10T16:02:10.198Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1796918400000,
+   "pnl": null,
+   "done": false,
+   "ratio": 1.69,
+   "loud": true
+  },
+  {
    "id": "order|2026-12-03T16:47:35.731Z|BTCUSDT",
    "time": "2026-12-03T16:47:35.731Z",
    "symbol": "BTCUSDT",
@@ -395,7 +407,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1796893200000,
-   "pnl": -0.22820455072463453,
+   "pnl": 0.23621573913043376,
    "done": false,
    "ratio": 1.41,
    "loud": false
