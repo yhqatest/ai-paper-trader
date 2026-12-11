@@ -1,35 +1,33 @@
-<!-- updated 2026-12-11T00:02:25.565Z -->
+<!-- updated 2026-12-11T06:10:57.898Z -->
 ## 黄金
-- 10 日（周四）金价继续下跌。Golden State Mint 报当天约 3,720，周三曾冲上 3,850，涨幅已经全部回吐（10 日发布）。Babypips 的收盘回顾称现货收在约 3,694，日跌 3.4%，美元指数涨 1.1% 到 105.76。这个收盘价只有这一个来源，但它已经低于上一份简报说的支撑 3,702。
-- 原因是联储 9 日加息，并暗示 2027 年还要加息，加上 CPI 公布后美元走强。美股大跌时金价没有起到避险作用，和股市一起跌了。短期偏空。
-- 央行购金、地缘冲突：无新消息。
+- 11 日亚洲时段金价连跌第二天，跌破 3,650，创本周新低（FXStreet，11 日约 04:41 UTC）。investinglive 在 04:45 报"跌破 3,660"。上一份简报的收盘价是 3,694，现在又低了约 45。下一个技术位：3,636 已经跌破，往下是 3,586、3,515。FinScans 的这些点位是 AI 生成的，仅供参考。
+- 原因没有变：联储加息后，美元指数停在 21 个月高点附近（105.76）。FinScans 称市场认为 2027 年 1 月再加息的概率超过 75%，这个数字还没在一手来源核实。偏空。
+- 央行购金、地缘冲突：无新消息。霍尔木兹海峡的局势还在持续，但没找到 11 日的新进展。
 
 ## 比特币和加密
-- 10 日美股大跌。据美联社（11 日发布）的收盘数据，标普 500 跌 2.9% 到 7,046，道指跌 3.1%，纳指跌 3%，费城半导体指数跌 4.6%，标普 500 里将近 95% 的股票下跌。原因是 CPI 仍在 3.7%、联储偏鹰，再加上 Nscale 暂停了一个 AI 数据中心的建设。
-- BTC 跟着跌：10 日晚间跌了约 6.9%，到 46,967 附近，跌破 47,000；Babypips 给的日收盘价约 47,292。CoinDesk 行情栏显示 BTC 约 46,934（-5.7%），ETH 约 1,449（-3.2%），SOL 约 58（-5.6%）。比上一份简报的 47,600 又低了约 700。
-- 爆仓：据 CoinGlass，24 小时爆仓约 5.31 亿美元（Wisevoter，10 日），远小于 4 日那次的 36 亿。
-- 监管：FDIC 通过了 GENIUS 法案的稳定币规则（CoinDesk，10 日），对行情影响不大。ETF 资金流：9 日净流入 1.771 亿美元，10 日的数据还没出来。交易所、稳定币、黑客：无新消息。
+- 亚洲股市跟着美股大跌（11 日）：Kospi 跌约 4.4%，触发了 sidecar（暂停程序化卖单）；日经跌约 3%，台股跌约 5%。
+- 据 crypto.news（11 日 06:02 UTC），BTC 约 46,663，24 小时跌 4.3%，区间 46,418–48,849，日线 RSI 约 29.8，进入超卖。比上一份简报的约 47,000 又低了约 300。ETH 约 1,448（The Block 的行情栏）。
+- ETF 资金流：10 日美国现货 BTC ETF 净流出 4,105 万美元，结束了连续 3 天的净流入（8–10 日合计流入 8.09 亿）。ETH ETF 净流入 1,904 万。
+- 爆仓：据 crypto.news，24 小时 BTC 期货爆仓约 4.04 亿，以多单为主。据 The Block，本季度多单爆仓约 99.7 亿。监管：Maxine Waters 将重新领导众议院金融服务委员会，她反对过 GENIUS 法案，对短期行情影响很小。交易所、稳定币、黑客：无新消息。
 
 ## 接下来 24 小时
-- 11 日 22:40：芝加哥联储主席 Goolsbee 问答。时间来自 TD 的日历，联储理事会官网不列地区联储主席的活动。
-- 12 日 03:00：理事 Waller 讲话，题目是支付，可能不谈利率；12 日 03:15：理事 Cook 讲话，题目是金融稳定（联储官网）。
-- 停摆：参议院定在美东周五晚上表决众议院的临时拨款（拨款到 3 月 19 日），大约是 12 日早上（UTC+8）。截至 10 日 22:39 UTC，Yahoo 报道国会"有望避免停摆"。拨款在 12 日 13:01（UTC+8）到期。
-- 11 日没有美国一级经济数据。
+- 11 日 22:40：芝加哥联储主席 Goolsbee 问答（TD 日历）。
+- 12 日 03:00：理事 Waller 讲话（题目是支付）；03:15：理事 Cook 讲话（题目是金融稳定）。
+- 停摆：参议院定在美东周五表决众议院的临时拨款，拨款到 3 月 19 日；众议院已经以 344 比 74 通过。拨款在 12 日 13:01 到期。表决结果还没出来。
+- 没找到 11 日美国一级经济数据的可靠日历。
 
 ## 对交易的提示
-- 股市、BTC、金价同时下跌，美元走强，做空和大势一致。但 10 日美股跌了约 3%，是一次性的恐慌下跌，接下来容易出现技术性反弹。BTC 重新站上 48,000、金价收回 3,742 以上，都可能引发空头回补。
-- 22:40 前后和 12 日凌晨，等收线才成交的挂单要小心假突破。
+- BTC 日线 RSI 已经低于 30，金价连跌，空头都很拥挤。据 crypto.news，47,700–49,100 一带有空单爆仓密集区，金价收回 3,690 以上也容易引发空头回补。追空要小心，这几个位置附近的挂单要等收线确认。
+- 22:40 Goolsbee 讲话前后和 12 日凌晨，等收线才成交的挂单要小心假突破。
 
 ## 来源
-- https://www.goldenstatemint.com/blog/on-the-spot-with-gsm-precious-metals-market-report-for-12-10-2026/
-- https://babypips.com/news/daily-financial-forex-market-recap-2026-12-10
-- https://www.thetelegraph.com/business/article/how-major-us-stock-indexes-fared-thursday-22575175.php
-- https://swingfolio.com/daily/us/2026-12-10/afternoon
-- https://www.coindesk.com/
-- https://businessupturn.com/usa/money/cryptocurrency/crypto-markets-rocked-by-broad-sell-off-as-bitcoin-plunges-below-47-000
-- https://wisevoter.com/world/2026/12/10/bitcoin-ethereum-prices-fall-liquidations
-- https://www.kucoin.com/news/flash/us-bitcoin-spot-etfs-see-177-1m-net-inflow-ethereum-etfs-see-6-1m-net-inflow-on-dec-9
+- https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-catches-wall-street-s-perfect-storm/
+- https://www.fxstreet.com/news/gold-weakens-below-3-650-as-usd-sits-near-21-month-top-on-fed-hike-bets-and-iran-risks-202612110441
+- https://finscans.com/news/2026/12/11/gold-slips-below-3650-as-usd-hits-21-month-high-on-fed-hike
+- https://www.business-standard.com/markets/news/asian-stocks-tumble-as-us-inflation-data-ai-concerns-trigger-selloff-126121100282_1.html
+- https://crypto.news/bitcoin-price-prediction-cpi-etf-outflows-42k
+- https://www.theblock.co/newsletters/the-daily/2026-12-11-bitcoin-long-liquidations-near-10-billion-in-q4-dormant-btc-whale-moves-28-million-after-15-years-and-more-454665
+- https://thebayareabrief.com/articles/senate-drops-omnibus-will-vote-house-stopgap-friday-shutdown-deadline-thune-march-19
+- https://wtop.com/today-on-the-hill/2026/12/house-and-senate-race-to-avoid-a-government-shutdown/
 - https://www.federalreserve.gov/newsevents/2026-december.htm
 - https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-04/upcoming.htm
-- https://www.yahoo.com/news/politics/live/government-shutdown-live-updates-congress-struggles-to-reach-a-deal-with-2-days-left-before-funding-lapses-170327490.html
-- https://thehill.com/homenews/senate/6271842-senate-set-vote-shutdown/
