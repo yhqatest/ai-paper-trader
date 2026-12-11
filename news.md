@@ -1,33 +1,37 @@
-<!-- updated 2026-12-11T06:10:57.898Z -->
+<!-- updated 2026-12-11T12:02:02.520Z -->
+Searches are done; I'm writing up the brief now.
+
 ## 黄金
-- 11 日亚洲时段金价连跌第二天，跌破 3,650，创本周新低（FXStreet，11 日约 04:41 UTC）。investinglive 在 04:45 报"跌破 3,660"。上一份简报的收盘价是 3,694，现在又低了约 45。下一个技术位：3,636 已经跌破，往下是 3,586、3,515。FinScans 的这些点位是 AI 生成的，仅供参考。
-- 原因没有变：联储加息后，美元指数停在 21 个月高点附近（105.76）。FinScans 称市场认为 2027 年 1 月再加息的概率超过 75%，这个数字还没在一手来源核实。偏空。
-- 央行购金、地缘冲突：无新消息。霍尔木兹海峡的局势还在持续，但没找到 11 日的新进展。
+- 金价反弹，收复 3,700。11 日亚洲时段先跌到 3,640.99，是 12 月 4 日以来的最低点。iux24 在 10:12 UTC 报 3,722，涨 1.1%。Yahoo 在 11:00 UTC 报现货 3,728.74，比前收 3,665 涨 1.74%。按 iux24 的说法，这周仍然大约跌 2%。上一份简报写的是"跌破 3,650"，这份是反转向上。
+- 反弹的原因：众议院 10 日通过了限制对伊朗战争的决议；以色列议会 10 日批准 Eisenkot 出任总理，内塔尼亚胡下台。消息出来后原油大跌 4–5%，跌到 8 月以来最低（路透和 CNBC，11 日）。油价下跌减轻了通胀担忧，10 年期美债收益率降约 4 个基点，到两周低点；美元从 21 个月高点回落。这些对金价短线偏多。
+- 压制金价的因素没变：联储 9 日加息到 4.00–4.25%，并暗示 2027 年可能继续加息（FXStreet 11 日 11:01 UTC 的标题说"鹰派前景限制涨幅"）。地缘溢价下降是双刃剑，对金价的避险支撑在减弱。
+- 央行购金：无新消息，只有分析师在评论里提到"央行买盘提供底部支撑"。
 
 ## 比特币和加密
-- 亚洲股市跟着美股大跌（11 日）：Kospi 跌约 4.4%，触发了 sidecar（暂停程序化卖单）；日经跌约 3%，台股跌约 5%。
-- 据 crypto.news（11 日 06:02 UTC），BTC 约 46,663，24 小时跌 4.3%，区间 46,418–48,849，日线 RSI 约 29.8，进入超卖。比上一份简报的约 47,000 又低了约 300。ETH 约 1,448（The Block 的行情栏）。
-- ETF 资金流：10 日美国现货 BTC ETF 净流出 4,105 万美元，结束了连续 3 天的净流入（8–10 日合计流入 8.09 亿）。ETH ETF 净流入 1,904 万。
-- 爆仓：据 crypto.news，24 小时 BTC 期货爆仓约 4.04 亿，以多单为主。据 The Block，本季度多单爆仓约 99.7 亿。监管：Maxine Waters 将重新领导众议院金融服务委员会，她反对过 GENIUS 法案，对短期行情影响很小。交易所、稳定币、黑客：无新消息。
+- BTC 没有反弹。据 Cryptotimes（CoinGecko 数据），08:00 UTC 约 46,521，24 小时跌 3.45%，和上一份简报的 46,663 差不多。据 Cryptoticker，隔夜低点是 46,293，下一个支撑是 12 月 8 日的低点 46,158。阻力在 47,800–48,000（KuCoin）。恐惧贪婪指数 5，是极度恐惧。没找到 08:00 UTC 以后的可靠报价。
+- 据 Cryptoticker，以太坊的质押退出队列约 139.7 万 ETH，是 2025 年 12 月以来最多，有潜在的抛压。截至 04:52 UTC，ETH 约 1,451，SOL 约 57.86，SOL 创了日内新低。
+- 据 KuCoin，美国 FDIC 已批准 GENIUS 法案下稳定币发行方的最终规则，对短线影响小。
+- ETF 资金流：11 日的数据还没出。交易所、黑客：无新消息。
 
 ## 接下来 24 小时
-- 11 日 22:40：芝加哥联储主席 Goolsbee 问答（TD 日历）。
-- 12 日 03:00：理事 Waller 讲话（题目是支付）；03:15：理事 Cook 讲话（题目是金融稳定）。
-- 停摆：参议院定在美东周五表决众议院的临时拨款，拨款到 3 月 19 日；众议院已经以 344 比 74 通过。拨款在 12 日 13:01 到期。表决结果还没出来。
-- 没找到 11 日美国一级经济数据的可靠日历。
+- 11 日 22:40：芝加哥联储主席 Goolsbee 讲话。
+- 12 日 03:00：理事 Waller 讲话；03:15：理事 Cook 讲话。
+- 美国政府停摆：参议院定在美东 11 日晚表决众议院的临时拨款（拨款到 3 月 19 日），拨款在 12 日约 13:00 到期。表决预计在 12 日早上（UTC+8），结果还没出。
+- 12 日有代币解锁：RAIN（占流通量 5.08%，约 7,400 万美元）、M（2.03%）、UB（5.88%）。
+- 11 日美国没有一级数据。PPI 在 15 日公布。
 
 ## 对交易的提示
-- BTC 日线 RSI 已经低于 30，金价连跌，空头都很拥挤。据 crypto.news，47,700–49,100 一带有空单爆仓密集区，金价收回 3,690 以上也容易引发空头回补。追空要小心，这几个位置附近的挂单要等收线确认。
-- 22:40 Goolsbee 讲话前后和 12 日凌晨，等收线才成交的挂单要小心假突破。
+- 金价因为油价急跌和美债收益率下降反弹了约 80 美元。如果联储官员的讲话偏鹰，或者美元重新走强，这波反弹可能回吐。22:40 Goolsbee 讲话和 12 日 03:00 Waller 讲话前后，挂在 3,700 附近的单子要等收线确认。
+- BTC 处于极度恐惧，离 46,158 的前低很近。跌破前低容易引发多单爆仓，再出现一段急跌后反抽；在 47,800–48,000 一带，空头回补可能带出假突破。追空不要追在低位。如果参议院表决出现意外，周末也可能有波动。
 
 ## 来源
-- https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-catches-wall-street-s-perfect-storm/
-- https://www.fxstreet.com/news/gold-weakens-below-3-650-as-usd-sits-near-21-month-top-on-fed-hike-bets-and-iran-risks-202612110441
-- https://finscans.com/news/2026/12/11/gold-slips-below-3650-as-usd-hits-21-month-high-on-fed-hike
-- https://www.business-standard.com/markets/news/asian-stocks-tumble-as-us-inflation-data-ai-concerns-trigger-selloff-126121100282_1.html
-- https://crypto.news/bitcoin-price-prediction-cpi-etf-outflows-42k
-- https://www.theblock.co/newsletters/the-daily/2026-12-11-bitcoin-long-liquidations-near-10-billion-in-q4-dormant-btc-whale-moves-28-million-after-15-years-and-more-454665
-- https://thebayareabrief.com/articles/senate-drops-omnibus-will-vote-house-stopgap-friday-shutdown-deadline-thune-march-19
-- https://wtop.com/today-on-the-hill/2026/12/house-and-senate-race-to-avoid-a-government-shutdown/
-- https://www.federalreserve.gov/newsevents/2026-december.htm
-- https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-04/upcoming.htm
+- https://finance.yahoo.com/markets/commodities/articles/gold-price-today-gold-rises-110906513.html
+- https://www.iux24.com/news/gold-rises-1-percent-on-softer-oil-and-treasury-yields-20261211/
+- https://www.fxstreet.com/news/gold-bounces-back-above-3-700-as-us-dollar-retreats-hawkish-fed-outlook-caps-gains-202612111101
+- https://www.cnbc.com/2026/12/11/oil-wti-brent-hormuz-iran-israel.html
+- https://www.cryptotimes.io/2026/12/11/bitcoin-price-today-fed-rate-hike-november-cpi-put-btc-in-46k-range/
+- https://cryptoticker.io/en/crypto-market-december-11-2026/
+- https://www.kucoin.com/news/articles/crypto-daily-market-report-december-11-2026
+- https://thehill.com/homenews/senate/6271842-senate-set-vote-shutdown/
+- https://www.aljazeera.com/news/2026/12/11/will-the-us-government-shut-down-heres-what-to-know
+- https://macrobullseye.com/calendar/2026/12/11/
