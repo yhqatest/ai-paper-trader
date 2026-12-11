@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-11T07:45:44.725Z",
-  "market_data_at": "2026-12-11T05:49:07.330Z",
+  "last_decision_at": "2026-12-11T08:01:04.456Z",
+  "market_data_at": "2026-12-11T08:00:50.474Z",
   "market_source": "Bitget public API",
-  "workflow_run": "48738930362",
-  "checked_at": "2026-12-11T07:45:54.487Z",
+  "workflow_run": "48741007666",
+  "checked_at": "2026-12-11T08:01:14.575Z",
   "ai_ran": true,
-  "wake_reason": "XRPUSDT 现价 0.777 离挂单触发价 0.774 不到 0.5 倍小时波幅"
+  "wake_reason": "新的小时线收盘"
 }

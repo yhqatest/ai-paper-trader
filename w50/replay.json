@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:46:22.873Z",
+ "updated": "2026-12-11T08:02:17.376Z",
  "noLevels": 30,
  "cases": [
   {
@@ -255,11 +255,11 @@
    "entryTime": 1796893200000,
    "qty": 0.0007246376811594203,
    "estimated": false,
-   "alt": 0.5208534202898562,
-   "outcome": "open",
-   "exit": 46826,
-   "exitTime": 1796975182241,
-   "done": false
+   "alt": 0.9020128405797112,
+   "outcome": "take",
+   "exit": 46300,
+   "exitTime": 1796975340000,
+   "done": true
   },
   {
    "id": "rejected|2026-12-09T12:03:25.754Z|BTCUSDT",
@@ -312,6 +312,23 @@
    "outcome": "none",
    "alt": 0,
    "done": true
+  },
+  {
+   "id": "rejected|2026-12-11T08:02:10.964Z|ZECUSDT",
+   "time": "2026-12-11T08:02:10.964Z",
+   "symbol": "ZECUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "below",
+   "level": 705,
+   "stop": 743,
+   "take": 620,
+   "actual": 0,
+   "note": "ZEC止损743在13点反抽高点746.23下方，并不像理由说的在其外侧，正是12-02 ZEC止损796低于前高798.97被扫的同一错误；止盈620在11-25至11-29的日线低点663-690支撑带下方，到663只有约1.1R。此外已持有BTC、SOL、ETH三张空单，满",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
@@ -351,6 +368,18 @@
    "done": false,
    "ratio": 1.69,
    "loud": true
+  },
+  {
+   "id": "fill|2026-12-11T08:01:15.996Z|ETHUSDT",
+   "time": "2026-12-11T08:01:15.996Z",
+   "symbol": "ETHUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1796976000000,
+   "pnl": null,
+   "done": false,
+   "ratio": 1.38,
+   "loud": false
   },
   {
    "id": "order|2026-12-03T16:47:35.731Z|BTCUSDT",
@@ -407,8 +436,8 @@
    "side": "short",
    "source": "rejected",
    "close": 1796893200000,
-   "pnl": 0.5208534202898562,
-   "done": false,
+   "pnl": 0.9020128405797112,
+   "done": true,
    "ratio": 1.41,
    "loud": false
   }
