@@ -1,33 +1,35 @@
-<!-- updated 2026-12-10T18:01:46.701Z -->
+<!-- updated 2026-12-11T00:02:25.565Z -->
 ## 黄金
-- 美国 11 月 CPI 于 10 日 21:30（UTC+8）公布：整体环比 -0.1%、同比 3.7%，核心环比 0.2%、同比 2.9%，与一般预期一致，比 Danske 预计的核心环比 0.3% 偏软。金价先涨了十几美元，随后转跌。公布后美元指数回到 105 以上，10 年期美债收益率回到 4.955% 以上（IndexBox、FXEmpire，10 日）。
-- FXEmpire 报 11 日 01:03（UTC+8）金价约 3,737，日内跌 2.26%，比上一份简报的 3,750 又低一些，但还在支撑位 3,702 上方。该文给出的支撑 3,742（已经跌破），枢轴 3,798。
-- 联储 9 日加息 25 个基点，利率区间升到 4.00%–4.25%，并暗示 2027 年可能再加息两次。高盛资管认为，如果下一份 CPI 也偏热，1 月加息很可能（FXEmpire，10 日）。这对金价是压力。
-- 央行购金、新的地缘冲突：无新消息。
+- 10 日（周四）金价继续下跌。Golden State Mint 报当天约 3,720，周三曾冲上 3,850，涨幅已经全部回吐（10 日发布）。Babypips 的收盘回顾称现货收在约 3,694，日跌 3.4%，美元指数涨 1.1% 到 105.76。这个收盘价只有这一个来源，但它已经低于上一份简报说的支撑 3,702。
+- 原因是联储 9 日加息，并暗示 2027 年还要加息，加上 CPI 公布后美元走强。美股大跌时金价没有起到避险作用，和股市一起跌了。短期偏空。
+- 央行购金、地缘冲突：无新消息。
 
 ## 比特币和加密
-- CPI 后 BTC 跌到约 47,600，从 UTC 零点算跌了近 5%，周三涨到 51,000 附近的那段反弹大部分已经回吐。公布后纳指跌约 0.6%，2 年期美债收益率升 6 个基点到 4.84%（FinanceFeeds，11 日 01:14 UTC+8；CoinDesk，10 日）。比上一份简报的 48,162 又低了约 500。
-- ETF：现货 BTC ETF 最近三个交易日合计净流入 8.09 亿美元（Invezz、crypto.news，10 日）。资金流入，价格却在跌。
-- 爆仓、交易所、稳定币、黑客、监管：无新消息。
+- 10 日美股大跌。据美联社（11 日发布）的收盘数据，标普 500 跌 2.9% 到 7,046，道指跌 3.1%，纳指跌 3%，费城半导体指数跌 4.6%，标普 500 里将近 95% 的股票下跌。原因是 CPI 仍在 3.7%、联储偏鹰，再加上 Nscale 暂停了一个 AI 数据中心的建设。
+- BTC 跟着跌：10 日晚间跌了约 6.9%，到 46,967 附近，跌破 47,000；Babypips 给的日收盘价约 47,292。CoinDesk 行情栏显示 BTC 约 46,934（-5.7%），ETH 约 1,449（-3.2%），SOL 约 58（-5.6%）。比上一份简报的 47,600 又低了约 700。
+- 爆仓：据 CoinGlass，24 小时爆仓约 5.31 亿美元（Wisevoter，10 日），远小于 4 日那次的 36 亿。
+- 监管：FDIC 通过了 GENIUS 法案的稳定币规则（CoinDesk，10 日），对行情影响不大。ETF 资金流：9 日净流入 1.771 亿美元，10 日的数据还没出来。交易所、稳定币、黑客：无新消息。
 
 ## 接下来 24 小时
-- 联储静默期结束，11 日可能有官员讲话。有日历提到 Barkin、Goolsbee 在 22:40 讲话，Waller、Cook 在 12 日 03:00 讲话，但没能从官方来源核实，以联储官网为准。
-- 政府停摆：参议院的大方案 45 比 50 没有通过，改为在 11 日（美东周五）对众议院的临时拨款进行程序性投票，时间还没定，大约在 11 日夜间到 12 日凌晨（UTC+8）。最后表决可能拖到周末。拨款在 12 日 13:01（UTC+8）到期。
-- 11 日没有一级经济数据。PPI 在 15 日公布。
+- 11 日 22:40：芝加哥联储主席 Goolsbee 问答。时间来自 TD 的日历，联储理事会官网不列地区联储主席的活动。
+- 12 日 03:00：理事 Waller 讲话，题目是支付，可能不谈利率；12 日 03:15：理事 Cook 讲话，题目是金融稳定（联储官网）。
+- 停摆：参议院定在美东周五晚上表决众议院的临时拨款（拨款到 3 月 19 日），大约是 12 日早上（UTC+8）。截至 10 日 22:39 UTC，Yahoo 报道国会"有望避免停摆"。拨款在 12 日 13:01（UTC+8）到期。
+- 11 日没有美国一级经济数据。
 
 ## 对交易的提示
-- CPI 后美元、美债收益率走强，金价和 BTC 同步下跌，空头方向和大势一致。但恐惧指数还在极低水平，ETF 仍在净流入，BTC 如果重新站上 48,000、金价回到 3,798 以上，可能有空头回补。等收线才成交的挂单要防假突破。
-- 11 日晚到 12 日凌晨要留意两件事：联储官员讲话（偏鹰）和参议院停摆投票。投票失败可能让美元转弱，给金价支撑。
+- 股市、BTC、金价同时下跌，美元走强，做空和大势一致。但 10 日美股跌了约 3%，是一次性的恐慌下跌，接下来容易出现技术性反弹。BTC 重新站上 48,000、金价收回 3,742 以上，都可能引发空头回补。
+- 22:40 前后和 12 日凌晨，等收线才成交的挂单要小心假突破。
 
 ## 来源
-- https://www.fxempire.com/forecasts/article/november-cpi-falls-0-1-as-core-inflation-cools-gold-drops-and-dollar-rises-1651252
-- https://www.indexbox.io/blog/gold-struggles-near-3800-as-sticky-inflation-keeps-fed-hawkish/
-- https://financefeeds.com/btc-price-falls-toward-47600-as-november-cpi-matches-forecasts/
-- https://www.coindesk.com/markets/2026/12/10/bitcoin-falls-back-to-usd49-000-ahead-of-u-s-cpi-inflation-report
-- https://invezz.com/news/2026/12/10/bitcoin-price-today-etfs-add-809m-in-three-days-as-btc-slides-after-fed/
-- https://crypto.news/bitcoin-price-us-cpi-etf-inflows-price-prediction/
-- https://thebostonreport.com/2026/12/10/government-shutdown-update-senate-house-stopgap
-- https://bloomberg.com/news/articles/2026-12-10/senate-to-vote-on-house-shutdown-stopgap-gop-leader-thune-says
-- https://www.yahoo.com/news/politics/articles/senate-set-vote-house-passed-153544718.html
-- https://fattail.ai/fattail-week-ahead-dec-7-11-2026/
+- https://www.goldenstatemint.com/blog/on-the-spot-with-gsm-precious-metals-market-report-for-12-10-2026/
+- https://babypips.com/news/daily-financial-forex-market-recap-2026-12-10
+- https://www.thetelegraph.com/business/article/how-major-us-stock-indexes-fared-thursday-22575175.php
+- https://swingfolio.com/daily/us/2026-12-10/afternoon
+- https://www.coindesk.com/
+- https://businessupturn.com/usa/money/cryptocurrency/crypto-markets-rocked-by-broad-sell-off-as-bitcoin-plunges-below-47-000
+- https://wisevoter.com/world/2026/12/10/bitcoin-ethereum-prices-fall-liquidations
+- https://www.kucoin.com/news/flash/us-bitcoin-spot-etfs-see-177-1m-net-inflow-ethereum-etfs-see-6-1m-net-inflow-on-dec-9
 - https://www.federalreserve.gov/newsevents/2026-december.htm
+- https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-04/upcoming.htm
+- https://www.yahoo.com/news/politics/live/government-shutdown-live-updates-congress-struggles-to-reach-a-deal-with-2-days-left-before-funding-lapses-170327490.html
+- https://thehill.com/homenews/senate/6271842-senate-set-vote-shutdown/
