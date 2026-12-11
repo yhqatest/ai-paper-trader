@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-11T15:45:48.773Z",
+  "last_decision_at": "2026-12-11T16:02:20.430Z",
   "market_data_at": "2026-12-11T15:03:37.796Z",
   "market_source": "Bitget public API",
-  "workflow_run": "48817133602",
-  "checked_at": "2026-12-11T15:45:57.799Z",
+  "workflow_run": "48820013812",
+  "checked_at": "2026-12-11T16:02:29.368Z",
   "ai_ran": true,
-  "wake_reason": "ETHUSDT 现价 1431.34 离挂单冲高/下探区 1438 不到 0.5 倍小时波幅"
+  "wake_reason": "新的小时线收盘"
 }
