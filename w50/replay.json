@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T09:02:14.147Z",
+ "updated": "2026-12-11T10:02:15.846Z",
  "noLevels": 30,
  "cases": [
   {
@@ -346,6 +346,26 @@
    "outcome": "none",
    "alt": 0,
    "done": false
+  },
+  {
+   "id": "close|2026-12-11T10:01:29.907Z|ETHUSDT",
+   "time": "2026-12-11T10:01:29.907Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "exit",
+   "side": "short",
+   "entry": 1433.51,
+   "at": 1455.37,
+   "stop": 1487,
+   "take": 1330,
+   "qty": 0.006696848993031092,
+   "actual": -0.15800095485905175,
+   "alt": -0.15800095485905175,
+   "note": "ETH收破1440空单失败：17点收1454.39，收回1440上方且高过失败位1445.18，跌破被收回，按复盘规则“成交后收回X另一侧就平”，小亏离场，不等止损1487。",
+   "outcome": "open",
+   "exit": 1455.37,
+   "exitTime": 1796983335197,
+   "done": false
   }
  ],
  "volumeX": 1.5,
@@ -393,8 +413,8 @@
    "side": "short",
    "source": "filled",
    "close": 1796976000000,
-   "pnl": null,
-   "done": false,
+   "pnl": -0.15800095485905175,
+   "done": true,
    "ratio": 1.38,
    "loud": false
   },
