@@ -1,37 +1,35 @@
-<!-- updated 2026-12-11T12:02:02.520Z -->
-Searches are done; I'm writing up the brief now.
-
+<!-- updated 2026-12-11T18:02:29.636Z -->
 ## 黄金
-- 金价反弹，收复 3,700。11 日亚洲时段先跌到 3,640.99，是 12 月 4 日以来的最低点。iux24 在 10:12 UTC 报 3,722，涨 1.1%。Yahoo 在 11:00 UTC 报现货 3,728.74，比前收 3,665 涨 1.74%。按 iux24 的说法，这周仍然大约跌 2%。上一份简报写的是"跌破 3,650"，这份是反转向上。
-- 反弹的原因：众议院 10 日通过了限制对伊朗战争的决议；以色列议会 10 日批准 Eisenkot 出任总理，内塔尼亚胡下台。消息出来后原油大跌 4–5%，跌到 8 月以来最低（路透和 CNBC，11 日）。油价下跌减轻了通胀担忧，10 年期美债收益率降约 4 个基点，到两周低点；美元从 21 个月高点回落。这些对金价短线偏多。
-- 压制金价的因素没变：联储 9 日加息到 4.00–4.25%，并暗示 2027 年可能继续加息（FXStreet 11 日 11:01 UTC 的标题说"鹰派前景限制涨幅"）。地缘溢价下降是双刃剑，对金价的避险支撑在减弱。
-- 央行购金：无新消息，只有分析师在评论里提到"央行买盘提供底部支撑"。
+- 金价守在 3,700 上方，但没有继续上涨。Kitco 报 11 日 13:32 UTC 现货 3,726.70，涨 1.2%。Squawk News 随后报 3,712.45，涨 0.8%。16:08 UTC 前后，Yahoo 页面上的 2 月期货是 3,737.5，跌 0.2%。与上一份简报相比，价格大致没变，这周仍然要收跌。
+- 新的利空：芝加哥联储主席 Goolsbee 11 日讲话（Yahoo 报道时间 16:08 UTC）。他支持 9 日的加息，说"通胀进展最多是停滞了"，还说"通胀恶化，加息路径就会更陡"。按 CME FedWatch，市场认为 1 月 26–27 日会议再动利率的概率约 73.5%。这对金价偏空。
+- 偏多的因素还在：WTI 跌近 6%，到约 77 美元；Brent 约 83 美元（Yahoo 11 日美股盘中报道）。10 年期美债收益率约 4.88%，跌 5 个基点。美元指数从 21 个月高点回落到 105 以下（Kitco）。
+- 央行购金：无新消息。
 
 ## 比特币和加密
-- BTC 没有反弹。据 Cryptotimes（CoinGecko 数据），08:00 UTC 约 46,521，24 小时跌 3.45%，和上一份简报的 46,663 差不多。据 Cryptoticker，隔夜低点是 46,293，下一个支撑是 12 月 8 日的低点 46,158。阻力在 47,800–48,000（KuCoin）。恐惧贪婪指数 5，是极度恐惧。没找到 08:00 UTC 以后的可靠报价。
-- 据 Cryptoticker，以太坊的质押退出队列约 139.7 万 ETH，是 2025 年 12 月以来最多，有潜在的抛压。截至 04:52 UTC，ETH 约 1,451，SOL 约 57.86，SOL 创了日内新低。
-- 据 KuCoin，美国 FDIC 已批准 GENIUS 法案下稳定币发行方的最终规则，对短线影响小。
-- ETF 资金流：11 日的数据还没出。交易所、黑客：无新消息。
+- BTC 横盘偏弱。Yahoo 页面在 16:08 UTC 前后显示约 46,966，24 小时跌 1.1%，仍在 46,158 前低和 47,800–48,000 阻力之间。11 日美股反弹，但没有带动 BTC。
+- 爆仓：据 actucrypto 引用的 CoinGlass 数据（11 日），全网 24 小时爆仓约 4.11 亿美元，其中 BTC 2.1 亿，以多单为主（约 73%）。SOL 跌 5% 以上。
+- ETF：10 日净流出 4,105 万美元，连续 3 天的净流入结束，FBTC 转为流出。11 日的数据还没出。
+- 交易所、黑客、监管：无新消息。
 
 ## 接下来 24 小时
-- 11 日 22:40：芝加哥联储主席 Goolsbee 讲话。
-- 12 日 03:00：理事 Waller 讲话；03:15：理事 Cook 讲话。
-- 美国政府停摆：参议院定在美东 11 日晚表决众议院的临时拨款（拨款到 3 月 19 日），拨款在 12 日约 13:00 到期。表决预计在 12 日早上（UTC+8），结果还没出。
-- 12 日有代币解锁：RAIN（占流通量 5.08%，约 7,400 万美元）、M（2.03%）、UB（5.88%）。
-- 11 日美国没有一级数据。PPI 在 15 日公布。
+- 12 日 03:00：联储理事 Waller 讲话（题目是支付）。03:15：理事 Cook 讲话（题目是金融稳定）。两场都不是讲货币政策，影响可能有限。
+- 美国政府停摆：参议院 11 日以 85-14 通过程序性表决，最终表决预计在 11 日晚（美东）。如果有议员反对或修改法案，可能拖到周六。拨款在 12 日 13:01 到期。到现在还没看到最终结果。
+- 12 日有代币解锁：RAIN、M、UB（见上一份简报）。
+- 12 日是周六，没有重要数据。
 
 ## 对交易的提示
-- 金价因为油价急跌和美债收益率下降反弹了约 80 美元。如果联储官员的讲话偏鹰，或者美元重新走强，这波反弹可能回吐。22:40 Goolsbee 讲话和 12 日 03:00 Waller 讲话前后，挂在 3,700 附近的单子要等收线确认。
-- BTC 处于极度恐惧，离 46,158 的前低很近。跌破前低容易引发多单爆仓，再出现一段急跌后反抽；在 47,800–48,000 一带，空头回补可能带出假突破。追空不要追在低位。如果参议院表决出现意外，周末也可能有波动。
+- 03:00–03:30 是 Waller 和 Cook 讲话。如果他们像 Goolsbee 一样偏鹰，金价 3,700–3,720 一线可能失守。不要在讲话前后追单，等小时收线确认。
+- 周末流动性差。如果停摆表决出现意外，或 BTC 跌破 46,158 引发连环爆仓，容易急跌后快速反抽，空单在低位不要加仓。
 
 ## 来源
-- https://finance.yahoo.com/markets/commodities/articles/gold-price-today-gold-rises-110906513.html
-- https://www.iux24.com/news/gold-rises-1-percent-on-softer-oil-and-treasury-yields-20261211/
-- https://www.fxstreet.com/news/gold-bounces-back-above-3-700-as-us-dollar-retreats-hawkish-fed-outlook-caps-gains-202612111101
-- https://www.cnbc.com/2026/12/11/oil-wti-brent-hormuz-iran-israel.html
-- https://www.cryptotimes.io/2026/12/11/bitcoin-price-today-fed-rate-hike-november-cpi-put-btc-in-46k-range/
-- https://cryptoticker.io/en/crypto-market-december-11-2026/
-- https://www.kucoin.com/news/articles/crypto-daily-market-report-december-11-2026
-- https://thehill.com/homenews/senate/6271842-senate-set-vote-shutdown/
-- https://www.aljazeera.com/news/2026/12/11/will-the-us-government-shut-down-heres-what-to-know
+- http://www.kitco.com/news/article/2026-12-11/gold-and-silver-rebound-crude-oil-us-dollar-and-treasury-yields-retreat
+- https://squawknews.com/news/1050707-gold-rebounds-as-dollar-treasury-yields-retreat-on-track-for-weekly-loss
+- https://www.cnbc.com/2026/12/11/gold-heads-for-weekly-loss-on-firm-dollar-fed-tightening-outlook.html
+- https://finance.yahoo.com/economy/policy/articles/chicago-fed-goolsbee-backs-rate-160805592.html
+- https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html
+- https://actucrypto.info/altcoins/altcoins-marche-crypto-411-millions-liquidations-11-decembre-2026/
+- https://en.coin-turk.com/bitcoin-etfs-see-41-million-outflow-ethereum-and-solana-funds-attract-inflows/
+- https://fortune.com/article/price-of-bitcoin-12-11-2026/
+- https://piqmarkets.com/story/senate-advances-house-stopgap-funding-bill-to-avert-saturday-shutdown
+- https://thehill.com/homenews/senate/6274889-government-shutdown-senate-house-continuing-resolution-procedural-vote/
 - https://macrobullseye.com/calendar/2026/12/11/
