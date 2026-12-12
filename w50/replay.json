@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T00:03:06.923Z",
+ "updated": "2026-12-12T00:16:04.011Z",
  "noLevels": 30,
  "cases": [
   {
@@ -333,7 +333,7 @@
    "alt": -0.36076749957446935,
    "outcome": "open",
    "exit": 716.94,
-   "exitTime": 1797033783867,
+   "exitTime": 1797034561593,
    "done": false
   },
   {
@@ -356,7 +356,7 @@
    "alt": -0.5120570961702147,
    "outcome": "open",
    "exit": 716.94,
-   "exitTime": 1797033785926,
+   "exitTime": 1797034562598,
    "done": false
   },
   {
@@ -376,7 +376,7 @@
    "note": "ETH收破1440空单失败：17点收1454.39，收回1440上方且高过失败位1445.18，跌破被收回，按复盘规则“成交后收回X另一侧就平”，小亏离场，不等止损1487。",
    "outcome": "open",
    "exit": 1449.03,
-   "exitTime": 1797033786233,
+   "exitTime": 1797034562995,
    "done": false
   }
  ],
@@ -401,8 +401,8 @@
    "side": "short",
    "source": "filled",
    "close": 1796893200000,
-   "pnl": null,
-   "done": false,
+   "pnl": 0.5887266219070133,
+   "done": true,
    "ratio": 1.68,
    "loud": true
   },
@@ -413,8 +413,8 @@
    "side": "short",
    "source": "filled",
    "close": 1796918400000,
-   "pnl": null,
-   "done": false,
+   "pnl": -0.022277723899034818,
+   "done": true,
    "ratio": 1.69,
    "loud": true
   },
