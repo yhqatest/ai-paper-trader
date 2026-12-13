@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T13:01:20.065Z",
+ "updated": "2026-12-13T14:01:21.525Z",
  "noLevels": 30,
  "cases": [
   {
@@ -453,10 +453,10 @@
    "entryTime": 1797102000000,
    "qty": 12.510024057738573,
    "estimated": false,
-   "alt": -0.25254035605453495,
+   "alt": -0.37138558460304666,
    "outcome": "open",
-   "exit": 2.5064,
-   "exitTime": 1797166877845,
+   "exit": 2.5159,
+   "exitTime": 1797170478493,
    "done": false
   },
   {
@@ -476,10 +476,10 @@
    "entryTime": 1797102000000,
    "qty": 9.823576583801122,
    "estimated": false,
-   "alt": -0.1983089334402598,
+   "alt": -0.29163291098636673,
    "outcome": "open",
-   "exit": 2.5064,
-   "exitTime": 1797166878438,
+   "exit": 2.5159,
+   "exitTime": 1797170478839,
    "done": false
   },
   {
@@ -537,10 +537,10 @@
    "entryTime": 1797159600000,
    "qty": 0.05867278122471001,
    "estimated": false,
-   "alt": -0.13060514162394346,
+   "alt": -0.6035077582951163,
    "outcome": "open",
-   "exit": 1472.12,
-   "exitTime": 1797166879337,
+   "exit": 1480.18,
+   "exitTime": 1797170481051,
    "done": false
   },
   {
@@ -714,7 +714,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797102000000,
-   "pnl": -0.25254035605453495,
+   "pnl": -0.37138558460304666,
    "done": false,
    "ratio": 2.38,
    "loud": true
@@ -726,7 +726,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797102000000,
-   "pnl": -0.1983089334402598,
+   "pnl": -0.29163291098636673,
    "done": false,
    "ratio": 2.38,
    "loud": true
@@ -738,7 +738,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797159600000,
-   "pnl": -0.13060514162394346,
+   "pnl": -0.6035077582951163,
    "done": false,
    "ratio": 2,
    "loud": true
