@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T10:02:08.662Z",
+ "updated": "2026-12-13T11:02:02.105Z",
  "noLevels": 30,
  "cases": [
   {
@@ -453,10 +453,10 @@
    "entryTime": 1797102000000,
    "qty": 12.510024057738573,
    "estimated": false,
-   "alt": -0.377640596631918,
+   "alt": -0.25379135846030587,
    "outcome": "open",
-   "exit": 2.5164,
-   "exitTime": 1797156127440,
+   "exit": 2.5065,
+   "exitTime": 1797159719094,
    "done": false
   },
   {
@@ -476,10 +476,10 @@
    "entryTime": 1797102000000,
    "qty": 9.823576583801122,
    "estimated": false,
-   "alt": -0.29654469927826893,
+   "alt": -0.19929129109863764,
    "outcome": "open",
-   "exit": 2.5164,
-   "exitTime": 1797156127834,
+   "exit": 2.5065,
+   "exitTime": 1797159719493,
    "done": false
   },
   {
@@ -533,8 +533,14 @@
    "take": 1458,
    "actual": 0,
    "note": "1483.6只是13点以后4小时小平台的下沿，12小时区间是1451.8-1497.5，触发价在区间中上部，不是复盘要求的12-24小时外沿；回测+0.01R低于对照+0.19R。止损1498只比13点高点1497.5多0.5，远不到0.5倍波幅（约4），在影线噪音里，周一周线收",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 1471.66,
+   "entryTime": 1797159600000,
+   "qty": 0.05867278122471001,
+   "estimated": false,
+   "alt": -0.10361566226058806,
+   "outcome": "open",
+   "exit": 1471.66,
+   "exitTime": 1797159721584,
    "done": false
   },
   {
@@ -708,7 +714,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797102000000,
-   "pnl": -0.377640596631918,
+   "pnl": -0.25379135846030587,
    "done": false,
    "ratio": 2.38,
    "loud": true
@@ -720,9 +726,21 @@
    "side": "short",
    "source": "rejected",
    "close": 1797102000000,
-   "pnl": -0.29654469927826893,
+   "pnl": -0.19929129109863764,
    "done": false,
    "ratio": 2.38,
+   "loud": true
+  },
+  {
+   "id": "rejected|2026-12-13T09:02:07.408Z|ETHUSDT",
+   "time": "2026-12-13T09:02:07.408Z",
+   "symbol": "ETHUSDT",
+   "side": "short",
+   "source": "rejected",
+   "close": 1797159600000,
+   "pnl": -0.10361566226058806,
+   "done": false,
+   "ratio": 2,
    "loud": true
   }
  ]
