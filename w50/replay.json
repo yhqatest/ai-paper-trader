@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T08:01:26.356Z",
+ "updated": "2026-12-13T09:02:13.247Z",
  "noLevels": 30,
  "cases": [
   {
@@ -453,10 +453,10 @@
    "entryTime": 1797102000000,
    "qty": 12.510024057738573,
    "estimated": false,
-   "alt": -0.6503591210906166,
+   "alt": -0.34511453408179577,
    "outcome": "open",
-   "exit": 2.5382,
-   "exitTime": 1797148885496,
+   "exit": 2.5138,
+   "exitTime": 1797152531676,
    "done": false
   },
   {
@@ -476,10 +476,10 @@
    "entryTime": 1797102000000,
    "qty": 9.823576583801122,
    "estimated": false,
-   "alt": -0.5106986688051316,
+   "alt": -0.2710034001603845,
    "outcome": "open",
-   "exit": 2.5382,
-   "exitTime": 1797148885849,
+   "exit": 2.5138,
+   "exitTime": 1797152532256,
    "done": false
   },
   {
@@ -519,6 +519,23 @@
    "alt": 0,
    "done": false,
    "cancelled": "2026-12-13T05:01:17.748Z"
+  },
+  {
+   "id": "rejected|2026-12-13T09:02:07.408Z|ETHUSDT",
+   "time": "2026-12-13T09:02:07.408Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "below",
+   "level": 1482.8,
+   "stop": 1498,
+   "take": 1458,
+   "actual": 0,
+   "note": "1483.6只是13点以后4小时小平台的下沿，12小时区间是1451.8-1497.5，触发价在区间中上部，不是复盘要求的12-24小时外沿；回测+0.01R低于对照+0.19R。止损1498只比13点高点1497.5多0.5，远不到0.5倍波幅（约4），在影线噪音里，周一周线收",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
@@ -674,7 +691,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797102000000,
-   "pnl": -0.6503591210906166,
+   "pnl": -0.34511453408179577,
    "done": false,
    "ratio": 2.38,
    "loud": true
@@ -686,7 +703,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797102000000,
-   "pnl": -0.5106986688051316,
+   "pnl": -0.2710034001603845,
    "done": false,
    "ratio": 2.38,
    "loud": true
