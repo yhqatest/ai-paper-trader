@@ -1,27 +1,31 @@
-<!-- updated 2026-12-12T18:02:02.811Z -->
+<!-- updated 2026-12-13T00:02:10.448Z -->
 ## 黄金
-- 周末休市，金价本身无新消息。最新报价还是 11 日 CNBC 报的现货金约 3,728。美联储 9 日加息，美元偏强，整体对金价偏空。央行购金：无新消息。
-- 中东：据 Gulf News 实时报道（最后更新 12 日 UAE 时间 06:49），伊朗革命卫队称又有 2 艘油轮在霍尔木兹海峡触雷起火，这一说法没有独立核实。CENTCOM 说海峡通行量仍比冲突前少约 80%。胡塞武装警告利雅得金融区和吉达港的人员撤离。美国驻沙特使团在 12 日 UAE 时间 00:52 提醒美国公民保持警惕。这些消息偏多黄金，但新内容不多。
-- 油价：11 日 Brent 跌破 85 美元，是 8 月以来最低。市场仍在押艾森科特（Eisenkot）上台后局势降温，避险需求减弱，偏空黄金。
+- 周末休市，金价本身无新消息。11 日的两条报价对不上：FXStreet 说亚洲时段金价跌破 3,650，CNBC 说约 3,728，所以开盘前看不出准确价位。目前主线不变：美联储 9 日加息，美元接近 21 个月高点，对金价偏空。央行购金：无新消息。
+- 霍尔木兹：英国海事贸易行动办公室（UKMTO）报告，一艘油轮在阿曼 Khasab 东北约 15 海里处被不明飞行物击中，时间是 11 日 23:35（UTC+8），船员安全。Gulf News 12 日早上才登出来。偏多黄金，但影响有限。
+- 也门：12 日沙特继续空袭萨那。胡塞方面称萨达监狱遇袭死亡人数升到 55 人，又袭击了亚丁海岸警卫队总部，4 人死亡（12 日 22:40，UTC+8）。另据 AP 11 日报道，亚丁湾一艘油轮遭小艇枪击，没有受损。冲突还在升级，偏多黄金。
+- 美伊：Gulf News 引述伊朗军方的表态，称和美国达成协议的可能性不大。以色列方面，据当地媒体，新总理艾森科特认为现在没有必要立刻打击伊朗。两头相抵，避险需求方向不明。
 
 ## 比特币和加密
-- 价格：据 Cryptoticker，12 日 16:45 UTC（UTC+8 13 日 00:45），BTC 约 48,100，24 小时涨约 3%。当天高点 48,259，文章说没有查到明确的新闻原因。ETH 1,468（+2%），SOL 57.9（+2.2%）。
-- 同一篇文章的衍生品数据：OKX 上 BTC 未平仓量 24 小时增加 7.8%，资金费率接近零，多空账户比从 2.41 降到 2.20。恐惧贪婪指数为 7，仍是极度恐惧。也就是说，空头加仓在顶着这波涨势，上破时可能触发轧空。
-- 周线：本周开盘价 46,390。现在价格在开盘价之上，如果周线收在这上面，连跌 10 周的纪录就不会出现。
-- ETF：周末无数据，上一份简报里的 11 日净流出 1.97 亿是最新数字。黑客、交易所、监管：无新消息。
+- 价格：几家 12 日的快照在 47,450 到 47,750 之间（The Crypto Basic、Yahoo）。上一份简报里 16:45 UTC 的 48,100 之后，没查到更新的报价。ETH 约 1,457。
+- 本周开盘价 46,390。周线在周一 08:00（UTC+8）收线，收在这上面，就不会出现连跌 10 周。
+- 链上：12 日（UTC）有 13 个 2011 到 2013 年就没动过的老钱包，在 51 分钟里集中转出约 2,600 万美元，要防它们是在准备抛售。另外，币安一笔 2 万枚 BTC 的转账，何一解释为冷钱包整理，不是新的用户充值。比特币挖矿难度下调 7.18%。
+- ETF：周末无数据。据 The Library 的标题，11 日是连续第二天净流出。黑客、监管：无新消息。
 
 ## 接下来 24 小时
-- 周末，没有重要数据。13 日没有查到大额代币解锁。
-- 时间窗之外：传统金市约在 UTC+8 周一 07:00 开盘，BTC 周线在周一 08:00 收线。
+- 没有重要数据。
+- 时间窗边缘：传统金市约在周一 07:00（UTC+8）开盘，BTC 周线在周一 08:00 收线。
+- 时间窗之外：周二 15 日公布美国 PPI，预计 21:30（UTC+8）。
 
 ## 对交易的提示
-- BTC 周六反弹到 48,000 上方，但这波涨势是新开仓推起来的，周末流动性又差，冲高后可能回落。现在不要追空。如果冲高到 48,250 到 50,000 一带后，小时线收盘重新跌回 48,000 下面，再考虑做空。下方支撑在 47,350 到 47,800。
-- XAUTUSDT 周末也能交易，但流动性薄。海峡和胡塞相关的消息随时可能让价格瞬间拉升，不要在周末重仓。
+- 周一 07:00 金市开盘时，周末积下的地缘消息（霍尔木兹那艘油轮、沙特和胡塞互相打击）可能让开盘跳空。不要在开盘前后 1 小时下 XAUTUSDT 订单。
+- BTC 周末流动性差，老钱包的动静也可能引来抛售。周线收盘前后（周一 08:00 前后）容易插针，不要只凭一根小时线就开空。
 
 ## 来源
-- https://cryptoticker.io/en/bitcoin-rebound-crypto-news-48000-dollars/
+- https://gulfnews.com/world/mena/middle-east-war-houthis-threaten-jeddah-port-and-riyadh-towers-gaza-strikes-kill-10-1.500780930
+- https://www.whec.com/ap-top-news/tanker-shot-at-in-gulf-of-aden-eisenkot-congratulated-as-new-israeli-leader-and-other-mideast-news/
+- https://www.fxstreet.com/news/gold-weakens-below-3-650-as-usd-sits-near-21-month-top-on-fed-hike-bets-and-iran-risks-202612110441
+- https://thecryptobasic.com/2026/12/12/tcb-daily-edition-what-happened-in-crypto-on-december-12-2026/
+- https://en.coinotag.com/dormant-bitcoin-wallets-move-26-million-synchronized
+- https://thecompanychronicle.com/story/crypto-prices-today-december-12-2026
 - https://cryptoticker.io/en/bitcoin-nine-losing-weeks-weekly-close-47500/
-- https://gulfnews.com/world/mena/middle-east-conflict-saudi-air-defences-down-houthi-drones-targeting-riyadh-rubio-pledges-unwavering-us-support-as-eisenkots-new-israeli-government-takes-shape-1.500779570
-- https://www.hngn.com/articles/274112/20261212/iran-threatens-2-year-hormuz-ban-ships-visiting-israel.htm
-- https://www.cnbc.com/2026/12/11/gold-heads-for-weekly-loss-on-firm-dollar-fed-tightening-outlook.html
-- https://tokenomist.ai/research/weekly-unlock-digest-dec-7-13-2026-bitcoin-breaks-below-45k-2
+- https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026
