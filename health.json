@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-13T07:45:43.420Z",
+  "last_decision_at": "2026-12-13T08:01:01.899Z",
   "market_data_at": "2026-12-12T19:01:53.348Z",
   "market_source": "Bitget public API",
-  "workflow_run": "49083435238",
-  "checked_at": "2026-12-13T07:45:49.499Z",
+  "workflow_run": "49084733397",
+  "checked_at": "2026-12-13T08:01:08.107Z",
   "ai_ran": true,
-  "wake_reason": "NEARUSDT 现价 2.5357 离挂单冲高/下探区 2.545 不到 0.5 倍小时波幅"
+  "wake_reason": "新的小时线收盘"
 }
