@@ -1,31 +1,29 @@
-<!-- updated 2026-12-13T00:02:10.448Z -->
+<!-- updated 2026-12-13T06:01:51.397Z -->
 ## 黄金
-- 周末休市，金价本身无新消息。11 日的两条报价对不上：FXStreet 说亚洲时段金价跌破 3,650，CNBC 说约 3,728，所以开盘前看不出准确价位。目前主线不变：美联储 9 日加息，美元接近 21 个月高点，对金价偏空。央行购金：无新消息。
-- 霍尔木兹：英国海事贸易行动办公室（UKMTO）报告，一艘油轮在阿曼 Khasab 东北约 15 海里处被不明飞行物击中，时间是 11 日 23:35（UTC+8），船员安全。Gulf News 12 日早上才登出来。偏多黄金，但影响有限。
-- 也门：12 日沙特继续空袭萨那。胡塞方面称萨达监狱遇袭死亡人数升到 55 人，又袭击了亚丁海岸警卫队总部，4 人死亡（12 日 22:40，UTC+8）。另据 AP 11 日报道，亚丁湾一艘油轮遭小艇枪击，没有受损。冲突还在升级，偏多黄金。
-- 美伊：Gulf News 引述伊朗军方的表态，称和美国达成协议的可能性不大。以色列方面，据当地媒体，新总理艾森科特认为现在没有必要立刻打击伊朗。两头相抵，避险需求方向不明。
+- 周末休市，金价本身无新消息。最后能查到的报价是 11 日 19:00 UTC 的约 3,725（USAGOLD）。主线没有变：美联储 9 日加息，对金价偏空。央行购金：无新消息。
+- 沙特和胡塞的冲突打到了产油设施：13 日约 09:10（UTC+8）胡塞称打了 5 次，目标包括吉达港、东西输油管道的一座泵站和一处供应利雅得的天然气设施，并称有命中、起火。这些说法都还没得到证实，沙特没有回应。联军 12:47（UTC+8）说，拦下了一架飞向利雅得的无人机。东西管道是原油绕开霍尔木兹的主要通道，所以避险上偏多黄金；但油价涨会推高通胀预期、强化加息，两头相抵。
+- 伊朗：IRGC 13 日上午称，在布什尔上空击落一架美军 MQ-9。FT 报道（Iran International 13 日 10:22，UTC+8 转述）：美国在考虑把防空扩展到富查伊拉，霍尔木兹的油流只剩战前约 37%。富查伊拉那几艘油轮是 4–6 日被袭的旧事。美国驻以色列大使 Huckabee 13 日表示，以色列不太会单独打伊朗。整体偏多黄金。
 
 ## 比特币和加密
-- 价格：几家 12 日的快照在 47,450 到 47,750 之间（The Crypto Basic、Yahoo）。上一份简报里 16:45 UTC 的 48,100 之后，没查到更新的报价。ETH 约 1,457。
-- 本周开盘价 46,390。周线在周一 08:00（UTC+8）收线，收在这上面，就不会出现连跌 10 周。
-- 链上：12 日（UTC）有 13 个 2011 到 2013 年就没动过的老钱包，在 51 分钟里集中转出约 2,600 万美元，要防它们是在准备抛售。另外，币安一笔 2 万枚 BTC 的转账，何一解释为冷钱包整理，不是新的用户充值。比特币挖矿难度下调 7.18%。
-- ETF：周末无数据。据 The Library 的标题，11 日是连续第二天净流出。黑客、监管：无新消息。
+- 价格：13 日 13:55（UTC+8）BTC 约 48,455，24 小时涨 2%，比本周开盘价 46,390 高出约 4.5%。13 日 13:06（UTC+8）那一小时从 47,962 拉到 48,387，三大所空单爆仓 1,345 万美元。
+- 爆仓：过去 24 小时全网约 8,085 万美元，其中 84% 是空单，这波涨是逼空推起来的。恐惧贪婪指数只有 6（极度恐惧）。
+- ETF：11 日净流出 1.972 亿美元，周末没有数据。黑客、监管、稳定币：无新消息。
 
 ## 接下来 24 小时
 - 没有重要数据。
-- 时间窗边缘：传统金市约在周一 07:00（UTC+8）开盘，BTC 周线在周一 08:00 收线。
-- 时间窗之外：周二 15 日公布美国 PPI，预计 21:30（UTC+8）。
+- 时间窗内：周一 07:00（UTC+8）传统金市开盘，08:00 BTC 周线收线。
+- 时间窗外：周一 21:00（UTC+8）白宫就美联储理事 Cook 开调查听证。周二 21:30（UTC+8）公布美国 PPI。
 
 ## 对交易的提示
-- 周一 07:00 金市开盘时，周末积下的地缘消息（霍尔木兹那艘油轮、沙特和胡塞互相打击）可能让开盘跳空。不要在开盘前后 1 小时下 XAUTUSDT 订单。
-- BTC 周末流动性差，老钱包的动静也可能引来抛售。周线收盘前后（周一 08:00 前后）容易插针，不要只凭一根小时线就开空。
+- 周一 07:00 金市开盘时，周末胡塞打沙特管道和港口的消息可能让金价和油价跳空。06:00 到 08:00 不要下 XAUTUSDT 订单，开盘后先看一两根小时线。
+- BTC 这波上涨靠的是空单爆仓，而且是在周末流动性差的时候，08:00 周线收盘前后容易冲高回落或插针。不要追着高位开空，在 48,500 到 49,000 一带也别太早押回落，一定要设好止损。
 
 ## 来源
-- https://gulfnews.com/world/mena/middle-east-war-houthis-threaten-jeddah-port-and-riyadh-towers-gaza-strikes-kill-10-1.500780930
-- https://www.whec.com/ap-top-news/tanker-shot-at-in-gulf-of-aden-eisenkot-congratulated-as-new-israeli-leader-and-other-mideast-news/
-- https://www.fxstreet.com/news/gold-weakens-below-3-650-as-usd-sits-near-21-month-top-on-fed-hike-bets-and-iran-risks-202612110441
-- https://thecryptobasic.com/2026/12/12/tcb-daily-edition-what-happened-in-crypto-on-december-12-2026/
-- https://en.coinotag.com/dormant-bitcoin-wallets-move-26-million-synchronized
-- https://thecompanychronicle.com/story/crypto-prices-today-december-12-2026
-- https://cryptoticker.io/en/bitcoin-nine-losing-weeks-weekly-close-47500/
-- https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026
+- https://www.iranintl.com/en/liveblog/202612126297
+- https://gulfnews.com/world/gulf/middle-east-conflict-irgc-warns-us-after-downing-another-drone-houthis-claim-saudi-attacks-1.500781835
+- https://investinglive.com/commodities/iran-hits-the-gulf-s-oil-workaround-as-tankers-are-struck-at-fujairah-transfer-hub/
+- https://www.usagold.com/daily-precious-metals-market-report-december-11-2026/
+- https://www.coinglass.com/currencies/BTC
+- https://www.tokenpost.com/news/investing/74058
+- https://www.schaeffersresearch.com/content/news/2026/12/10/the-week-ahead-inflation-data-final-triple-witching-of-2026
+- https://helious.io/calendar/2026-w51
