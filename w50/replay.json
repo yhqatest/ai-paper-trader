@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:41:49.116Z",
+ "updated": "2026-12-14T02:02:19.568Z",
  "noLevels": 30,
  "cases": [
   {
@@ -453,10 +453,10 @@
    "entryTime": 1797102000000,
    "qty": 12.510024057738573,
    "estimated": false,
-   "alt": -0.21375928147554132,
+   "alt": -0.13995013953488353,
    "outcome": "open",
-   "exit": 2.5033,
-   "exitTime": 1797212506957,
+   "exit": 2.4974,
+   "exitTime": 1797213736239,
    "done": false
   },
   {
@@ -476,10 +476,10 @@
    "entryTime": 1797102000000,
    "qty": 9.823576583801122,
    "estimated": false,
-   "alt": -0.16785584603047315,
+   "alt": -0.10989674418604635,
    "outcome": "open",
-   "exit": 2.5033,
-   "exitTime": 1797212507528,
+   "exit": 2.4974,
+   "exitTime": 1797213736968,
    "done": false
   },
   {
@@ -537,11 +537,11 @@
    "entryTime": 1797159600000,
    "qty": 0.05867278122471001,
    "estimated": false,
-   "alt": -0.2984092959266216,
-   "outcome": "open",
-   "exit": 1474.98,
-   "exitTime": 1797212508339,
-   "done": false
+   "alt": 0.6978545292689554,
+   "outcome": "take",
+   "exit": 1458,
+   "exitTime": 1797213600000,
+   "done": true
   },
   {
    "id": "rejected|2026-12-13T10:02:01.744Z|BTCUSDT",
@@ -556,9 +556,40 @@
    "take": 45770,
    "actual": 0,
    "note": "形态本身成立（高点48740→48686→48651→48329降低，47380在12小时下沿47411下方），但止盈45770穿过12-12 00-05点46405-46462被测3次的支撑，按复盘'止盈取更近的支撑＋0.3倍波幅'应在约46490，配48450止损只有约0.8",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 47136.2,
+   "entryTime": 1797213600000,
+   "qty": 0.0008864499788940482,
+   "estimated": false,
+   "alt": -0.05014066019417475,
+   "outcome": "open",
+   "exit": 47136.2,
+   "exitTime": 1797213738169,
    "done": false
+  },
+  {
+   "id": "order|2026-12-13T11:01:52.308Z|BTCUSDT",
+   "time": "2026-12-13T11:01:52.308Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "triggered",
+   "side": "short",
+   "when": "below",
+   "level": 47380,
+   "stop": 47860,
+   "take": 46490,
+   "actual": 0,
+   "note": "止盈距离 702.400 不到止损距离 667.600 的 1.2 倍，赚亏比不够",
+   "entry": 47129.6,
+   "entryTime": 1797213669591,
+   "qty": 0.0018467707893626002,
+   "estimated": false,
+   "alt": -0.10444508231321231,
+   "outcome": "open",
+   "exit": 47129.6,
+   "exitTime": 1797213738593,
+   "done": false,
+   "cancelled": "2026-12-14T02:01:09.591Z"
   }
  ],
  "volumeX": 1.5,
@@ -714,7 +745,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797102000000,
-   "pnl": -0.21375928147554132,
+   "pnl": -0.13995013953488353,
    "done": false,
    "ratio": 2.38,
    "loud": true
@@ -726,7 +757,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797102000000,
-   "pnl": -0.16785584603047315,
+   "pnl": -0.10989674418604635,
    "done": false,
    "ratio": 2.38,
    "loud": true
@@ -738,9 +769,33 @@
    "side": "short",
    "source": "rejected",
    "close": 1797159600000,
-   "pnl": -0.2984092959266216,
-   "done": false,
+   "pnl": 0.6978545292689554,
+   "done": true,
    "ratio": 2,
+   "loud": true
+  },
+  {
+   "id": "rejected|2026-12-13T10:02:01.744Z|BTCUSDT",
+   "time": "2026-12-13T10:02:01.744Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "rejected",
+   "close": 1797213600000,
+   "pnl": -0.05014066019417475,
+   "done": false,
+   "ratio": 1.92,
+   "loud": true
+  },
+  {
+   "id": "order|2026-12-13T11:01:52.308Z|BTCUSDT",
+   "time": "2026-12-13T11:01:52.308Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1797213600000,
+   "pnl": -0.10444508231321231,
+   "done": false,
+   "ratio": 1.92,
    "loud": true
   }
  ]
