@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T22:01:30.279Z",
+ "updated": "2026-12-14T23:02:51.614Z",
  "noLevels": 30,
  "cases": [
   {
@@ -560,11 +560,11 @@
    "entryTime": 1797213600000,
    "qty": 0.0008864499788940482,
    "estimated": false,
-   "alt": 0.6285254436471073,
-   "outcome": "open",
-   "exit": 46370.6,
-   "exitTime": 1797285689619,
-   "done": false
+   "alt": 1.1609273009708714,
+   "outcome": "take",
+   "exit": 45770,
+   "exitTime": 1797287640000,
+   "done": true
   },
   {
    "id": "order|2026-12-13T11:01:52.308Z|BTCUSDT",
@@ -630,6 +630,31 @@
    "alt": 0,
    "done": false,
    "cancelled": "2026-12-14T09:01:36.273Z"
+  },
+  {
+   "id": "order|2026-12-14T21:02:19.217Z|ETHUSDT",
+   "time": "2026-12-14T21:02:19.217Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "triggered",
+   "side": "short",
+   "when": "below",
+   "level": 1400,
+   "stop": 1457,
+   "take": 1300,
+   "actual": 0,
+   "note": "止盈距离 68.9200 不到止损距离 88.0800 的 1.2 倍，赚亏比不够",
+   "entry": 1372.36,
+   "entryTime": 1797289310132,
+   "qty": 0.016785714285714286,
+   "estimated": false,
+   "alt": -0.027643251428571422,
+   "outcome": "open",
+   "exit": 1372.36,
+   "exitTime": 1797289371199,
+   "done": false,
+   "cancelled": "2026-12-14T23:01:50.132Z"
   }
  ],
  "volumeX": 1.5,
@@ -821,8 +846,8 @@
    "side": "short",
    "source": "rejected",
    "close": 1797213600000,
-   "pnl": 0.6285254436471073,
-   "done": false,
+   "pnl": 1.1609273009708714,
+   "done": true,
    "ratio": 1.92,
    "loud": true
   },
@@ -836,6 +861,18 @@
    "pnl": -1.4975196918531057,
    "done": true,
    "ratio": 1.92,
+   "loud": true
+  },
+  {
+   "id": "order|2026-12-14T21:02:19.217Z|ETHUSDT",
+   "time": "2026-12-14T21:02:19.217Z",
+   "symbol": "ETHUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1797289200000,
+   "pnl": -0.027643251428571422,
+   "done": false,
+   "ratio": 3.47,
    "loud": true
   }
  ]
