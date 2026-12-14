@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-14T16:45:44.704Z",
+  "last_decision_at": "2026-12-14T17:01:09.647Z",
   "market_data_at": "2026-12-14T16:45:32.962Z",
   "market_source": "Bitget public API",
-  "workflow_run": "49338854716",
-  "checked_at": "2026-12-14T16:45:51.855Z",
+  "workflow_run": "49342120232",
+  "checked_at": "2026-12-14T17:01:16.889Z",
   "ai_ran": true,
-  "wake_reason": "仓位被结算：NEARUSDT short take-profit hit at 2.42 (12-15 00:43), pnl 26.94 USDT"
+  "wake_reason": "新的小时线收盘"
 }
