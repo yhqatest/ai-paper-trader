@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T02:02:19.568Z",
+ "updated": "2026-12-14T02:42:08.092Z",
  "noLevels": 30,
  "cases": [
   {
@@ -456,7 +456,7 @@
    "alt": -0.13995013953488353,
    "outcome": "open",
    "exit": 2.4974,
-   "exitTime": 1797213736239,
+   "exitTime": 1797216125905,
    "done": false
   },
   {
@@ -479,7 +479,7 @@
    "alt": -0.10989674418604635,
    "outcome": "open",
    "exit": 2.4974,
-   "exitTime": 1797213736968,
+   "exitTime": 1797216126464,
    "done": false
   },
   {
@@ -563,7 +563,7 @@
    "alt": -0.05014066019417475,
    "outcome": "open",
    "exit": 47136.2,
-   "exitTime": 1797213738169,
+   "exitTime": 1797216126805,
    "done": false
   },
   {
@@ -587,9 +587,29 @@
    "alt": -0.10444508231321231,
    "outcome": "open",
    "exit": 47129.6,
-   "exitTime": 1797213738593,
+   "exitTime": 1797216127172,
    "done": false,
    "cancelled": "2026-12-14T02:01:09.591Z"
+  },
+  {
+   "id": "order|2026-12-14T01:41:34.761Z|XAUTUSDT",
+   "time": "2026-12-14T01:41:34.761Z",
+   "symbol": "XAUTUSDT",
+   "gold": true,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "long",
+   "when": "reject",
+   "zone": 3708,
+   "level": 3711,
+   "stop": 3695,
+   "take": 3735,
+   "actual": 0,
+   "note": "黄金09点收3694.26跌破周末3705.8-3710支撑，10点盘中再探3686.93，已穿过原止损3695，回踩没有守住；若改止损到影线下3683，止盈要到3753才够1.5R，要越过今早3728阻力，而简报说霍尔木兹避险溢价在消退，撤单不追。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-14T02:41:57.239Z"
   }
  ],
  "volumeX": 1.5,
