@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T16:01:15.964Z",
+ "updated": "2026-12-14T16:45:51.704Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1411,8 +1411,8 @@
    "side": "short",
    "source": "filled",
    "close": 1797152400000,
-   "pnl": null,
-   "done": false,
+   "pnl": 26.937770634806895,
+   "done": true,
    "ratio": 0.91,
    "loud": false
   },
