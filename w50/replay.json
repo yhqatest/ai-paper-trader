@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T02:42:08.092Z",
+ "updated": "2026-12-14T03:02:35.435Z",
  "noLevels": 30,
  "cases": [
   {
@@ -453,10 +453,10 @@
    "entryTime": 1797102000000,
    "qty": 12.510024057738573,
    "estimated": false,
-   "alt": -0.13995013953488353,
+   "alt": -0.5790519839615118,
    "outcome": "open",
-   "exit": 2.4974,
-   "exitTime": 1797216125905,
+   "exit": 2.5325,
+   "exitTime": 1797217353656,
    "done": false
   },
   {
@@ -476,10 +476,10 @@
    "entryTime": 1797102000000,
    "qty": 9.823576583801122,
    "estimated": false,
-   "alt": -0.10989674418604635,
+   "alt": -0.45470428227746923,
    "outcome": "open",
-   "exit": 2.4974,
-   "exitTime": 1797216126464,
+   "exit": 2.5325,
+   "exitTime": 1797217354019,
    "done": false
   },
   {
@@ -560,10 +560,10 @@
    "entryTime": 1797213600000,
    "qty": 0.0008864499788940482,
    "estimated": false,
-   "alt": -0.05014066019417475,
+   "alt": -0.5178316690586797,
    "outcome": "open",
-   "exit": 47136.2,
-   "exitTime": 1797216126805,
+   "exit": 47663.8,
+   "exitTime": 1797217354426,
    "done": false
   },
   {
@@ -584,11 +584,11 @@
    "entryTime": 1797213669591,
    "qty": 0.0018467707893626002,
    "estimated": false,
-   "alt": -0.10444508231321231,
-   "outcome": "open",
-   "exit": 47129.6,
-   "exitTime": 1797216127172,
-   "done": false,
+   "alt": -1.4975196918531057,
+   "outcome": "stop",
+   "exit": 47883.93,
+   "exitTime": 1797216000000,
+   "done": true,
    "cancelled": "2026-12-14T02:01:09.591Z"
   },
   {
@@ -765,7 +765,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797102000000,
-   "pnl": -0.13995013953488353,
+   "pnl": -0.5790519839615118,
    "done": false,
    "ratio": 2.38,
    "loud": true
@@ -777,7 +777,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797102000000,
-   "pnl": -0.10989674418604635,
+   "pnl": -0.45470428227746923,
    "done": false,
    "ratio": 2.38,
    "loud": true
@@ -801,7 +801,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797213600000,
-   "pnl": -0.05014066019417475,
+   "pnl": -0.5178316690586797,
    "done": false,
    "ratio": 1.92,
    "loud": true
@@ -813,8 +813,8 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797213600000,
-   "pnl": -0.10444508231321231,
-   "done": false,
+   "pnl": -1.4975196918531057,
+   "done": true,
    "ratio": 1.92,
    "loud": true
   }
