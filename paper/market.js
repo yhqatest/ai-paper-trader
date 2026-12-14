@@ -10,7 +10,7 @@
 // Candle times are UTC+8 opening times; the last candle of each list is still forming and is marked so.
 const fs = require('fs');
 const {spawnSync} = require('child_process');
-const {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, GOLD, MIN_VOLUME, MIN_FUT_VOLUME, MAX_LEVERAGE, GOLD_MAX_LEVERAGE, START_CASH, RISK_PER_TRADE, DAILY_RISK, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT,
+const {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, GOLD, MIN_VOLUME, MIN_FUT_VOLUME, MAX_LEVERAGE, GOLD_MAX_LEVERAGE, START_CASH, RISK_PER_TRADE, DAILY_RISK, MIN_REWARD_RISK, DAILY_LOSS_STOP, SIDE_RISK, BOUNCE_NO_SHORT, BREAKDOWN_SHORT,
   MAX_ORDERS, orderWhen, utc8, loadState, saveState, readLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, riskBudget, riskToday, dayStart, openRisk, settle, value} = require('./lib');
 
 const pct = (v, d = 2) => `${(+v * 100).toFixed(d)}%`;
@@ -52,7 +52,10 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
   console.log(`== BTC daily trend: ${btc.trend.toUpperCase()} (close ${btc.close}, 20-day average ${btc.sma20.toFixed(0)}, 5 days ago ${btc.sma20Before.toFixed(0)})${btc.trend === 'down' ? '\n   → buys and longs are blocked (gold excepted). Short weak coins or wait.' : ''}`);
   const stall = `12-hour high ${btc.high12} made ${btc.high12Age} closed hours ago${btc.stalled ? ', rebound stalled' : ''}`;
   console.log(`   BTC is ${(btc.bounce * 100).toFixed(1)}% above its 3-day low ${btc.low3}; ${stall}${btc.bounce >= BOUNCE_NO_SHORT ? (btc.stalled ? `\n   → ≥${BOUNCE_NO_SHORT * 100}% off the low but the rebound has stalled: shorts are allowed`
-    : `\n   → new shorts are blocked (gold excepted) until the rebound stalls (high ≥3 closed hours old, last close ≥1% under it) or BTC is within ${BOUNCE_NO_SHORT * 100}% of its 3-day low; short orders can still be armed now (checked again when they fill)`) : ''}\n`);
+    : `\n   → new shorts are blocked (gold excepted) until the rebound stalls (high ≥3 closed hours old, last close ≥1% under it) or BTC is within ${BOUNCE_NO_SHORT * 100}% of its 3-day low; short orders can still be armed now (checked again when they fill)`) : ''}`);
+  console.log(`   BTC's last close ${btc.last} is ${(btc.off7 * 100).toFixed(1)}% above its 7-day low ${btc.low7}${btc.off7 > BREAKDOWN_SHORT
+    ? `\n   → breakdown shorts (order below … short) are blocked, armed or filling, until BTC is within ${BREAKDOWN_SHORT * 100}% of its 7-day low: in a range after a crash they all got pulled back (0 of 10). Short the range top with order reject instead.`
+    : `: breakdown shorts allowed`}\n`);
   console.log(`== Mode: ${MODE} (${MODES[MODE].label}) — risk ${RISK_PER_TRADE * 100}%/entry (gold half), same-side ${SIDE_RISK * 100}%, daily loss limit ${DAILY_LOSS_STOP * 100}%, leverage ≤${MAX_LEVERAGE}x (gold ≤${Math.min(GOLD_MAX_LEVERAGE, MAX_LEVERAGE)}x)${DAILY_TARGET ? `, target +${DAILY_TARGET} USDT/day` : ''}${ORDERS_ONLY ? ', entries by order only' : ''}\n`);
   console.log(`== Portfolio (${new Date().toISOString()})\ntotal ${v.total.toFixed(2)} USDT (start ${state.start || START_CASH}, ${((v.total / (state.start || START_CASH) - 1) * 100).toFixed(2)}%), cash ${v.cash.toFixed(2)}`);
   v.positions.forEach(p => console.log(`  spot ${p.symbol} qty ${p.qty} value ${p.value.toFixed(2)} cost ${p.cost.toFixed(2)} pnl ${p.pnlPct.toFixed(2)}%`));

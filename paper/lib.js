@@ -66,10 +66,15 @@ const DAILY_RISK = M.dailyRisk;      // today's filled entries together may lose
 const DAILY_LOSS_STOP = M.dailyLoss; // no new entries once the portfolio is this far below where it started the day (UTC+8)
 const SIDE_RISK = M.side;     // all crypto positions on one side together lose ≤ this share if every stop is hit (BTC and alts move together)
 const BOUNCE_NO_SHORT = 0.05; // no new crypto shorts while BTC is ≥5% above its 3-day low: shorts into the rebound after a crash kept failing
+// A breakdown short (`order below … short`, crypto) only while BTC is within 5% of its 7-day low (168 closed hours), armed
+// and at the fill, stalled rebound or not. The 5 winning fills (12-02~04, +325.6) came with BTC 0.3–3.6% off its 7-day low,
+// still making new lows; all 10 losers in both wallets (12-05~11, −95.5 in the 1,000 one) came with BTC 6.8–17% off it,
+// bouncing in a range where every breakdown was pulled back. Range-top reject shorts are left alone.
+const BREAKDOWN_SHORT = 0.05;
 const LESSONS = path.join(DIR, 'lessons.md'); // the daily review's lessons, read by every run
 // The rules this run trades under, stamped on every log line and in experiment.json (paper/health.js) so results from
 // different rule sets aren't mixed up. Bump it with every material change to the rules, prompts, model or fills.
-const RULE_VERSION = '2026-12-11.1';
+const RULE_VERSION = '2026-12-14.1';
 const GOLD = 'XAUTUSDT';      // Tether Gold, 1 token = 1 troy oz; the owner wants gold watched every run
 
 function loadState() {
@@ -184,10 +189,11 @@ async function btcTrend() {
   // Stalled rebound: the high of the last 12 closed hours is ≥3 hours old and the last close is ≥1% under it.
   // Then shorts are allowed again even ≥5% off the low: the lower-highs short from the top of the range is the one
   // the bot kept writing down and missing (12-01, about +19).
-  const h = (await bitget('/api/v2/spot/market/candles?symbol=BTCUSDT&granularity=1h&limit=13')).sort((a, b) => a[0] - b[0]).slice(0, -1);
+  // The last 168 closed hours give the 7-day low (BREAKDOWN_SHORT); the last 12 of them the rebound's high.
+  const week = (await bitget('/api/v2/spot/market/candles?symbol=BTCUSDT&granularity=1h&limit=169')).sort((a, b) => a[0] - b[0]).slice(0, -1), h = week.slice(-12);
   const highs = h.map(x => +x[2]), high12 = Math.max(...highs), age = highs.length - 1 - highs.lastIndexOf(high12), last = +h.at(-1)[4];
-  const stalled = age >= STALL_HOURS && last <= high12 * (1 - STALL_DROP);
-  return {trend, close, sma20: now, sma20Before: before, low3, bounce: close / low3 - 1, high12, high12Age: age, stalled};
+  const stalled = age >= STALL_HOURS && last <= high12 * (1 - STALL_DROP), low7 = Math.min(...week.map(x => +x[3]));
+  return {trend, close, sma20: now, sma20Before: before, low3, bounce: close / low3 - 1, high12, high12Age: age, stalled, low7, last, off7: last / low7 - 1};
 }
 
 // The bot's record from its exits (spot sells, futures closes, liquidations): win rate, average win and loss,
@@ -371,7 +377,7 @@ function value(state, tk, ftk = {}) {
 }
 
 module.exports = {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, RULE_VERSION, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
-  RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT,
+  RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT, BREAKDOWN_SHORT,
   MAX_ORDERS, ORDER_HOURS, orderTrigger, orderWhen, utc8, slip, stopFill,
   loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, lossStreak, riskBudget, riskToday, dayStart, btcAt,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value};
