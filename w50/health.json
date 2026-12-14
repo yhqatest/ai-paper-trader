@@ -3,8 +3,8 @@
   "last_decision_at": "2026-12-14T03:02:27.695Z",
   "market_data_at": "2026-12-14T03:02:27.617Z",
   "market_source": "Bitget public API",
-  "workflow_run": "49204028812",
-  "checked_at": "2026-12-14T03:15:40.084Z",
+  "workflow_run": "49204746889",
+  "checked_at": "2026-12-14T03:21:32.578Z",
   "ai_ran": false,
   "wake_reason": "不用叫醒 AI：这个小时已经看过，之后没有成交、止损止盈、新闻或接近挂单的情况"
 }
