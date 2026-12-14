@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T15:45:53.580Z",
+ "updated": "2026-12-14T16:01:15.964Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1414,6 +1414,18 @@
    "pnl": null,
    "done": false,
    "ratio": 0.91,
+   "loud": false
+  },
+  {
+   "id": "fill|2026-12-14T16:00:48.577Z|XAUTUSDT",
+   "time": "2026-12-14T16:00:48.577Z",
+   "symbol": "XAUTUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1797264000000,
+   "pnl": null,
+   "done": false,
+   "ratio": 1.37,
    "loud": false
   },
   {
