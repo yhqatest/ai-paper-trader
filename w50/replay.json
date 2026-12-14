@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T08:02:09.716Z",
+ "updated": "2026-12-14T09:01:52.653Z",
  "noLevels": 30,
  "cases": [
   {
@@ -453,10 +453,10 @@
    "entryTime": 1797102000000,
    "qty": 12.510024057738573,
    "estimated": false,
-   "alt": -0.3863976134723368,
+   "alt": -0.06238799037690737,
    "outcome": "open",
-   "exit": 2.5171,
-   "exitTime": 1797235326797,
+   "exit": 2.4912,
+   "exitTime": 1797238910427,
    "done": false
   },
   {
@@ -476,10 +476,10 @@
    "entryTime": 1797102000000,
    "qty": 9.823576583801122,
    "estimated": false,
-   "alt": -0.30342120288693114,
+   "alt": -0.048990569366481745,
    "outcome": "open",
-   "exit": 2.5171,
-   "exitTime": 1797235328761,
+   "exit": 2.4912,
+   "exitTime": 1797238910976,
    "done": false
   },
   {
@@ -560,10 +560,10 @@
    "entryTime": 1797213600000,
    "qty": 0.0008864499788940482,
    "estimated": false,
-   "alt": -0.21413390628957368,
+   "alt": 0.04639374250738193,
    "outcome": "open",
-   "exit": 47321.2,
-   "exitTime": 1797235329216,
+   "exit": 47027.3,
+   "exitTime": 1797238911677,
    "done": false
   },
   {
@@ -610,6 +610,26 @@
    "alt": 0,
    "done": false,
    "cancelled": "2026-12-14T02:41:57.239Z"
+  },
+  {
+   "id": "order|2026-12-14T03:02:27.695Z|BTCUSDT",
+   "time": "2026-12-14T03:02:27.695Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "reject",
+   "zone": 48150,
+   "level": 48000,
+   "stop": 48570,
+   "take": 47140,
+   "actual": 0,
+   "note": "BTC 16点放量（467，约3倍）收47046.8，跌破10点低点47135这个区间下沿，区间上移失效；挂单冲48150的触发区离现价约3.3倍小时波幅，按复盘“触发价离现价>3倍波幅就撤”，撤单。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-14T09:01:36.273Z"
   }
  ],
  "volumeX": 1.5,
@@ -765,7 +785,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797102000000,
-   "pnl": -0.3863976134723368,
+   "pnl": -0.06238799037690737,
    "done": false,
    "ratio": 2.38,
    "loud": true
@@ -777,7 +797,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797102000000,
-   "pnl": -0.30342120288693114,
+   "pnl": -0.048990569366481745,
    "done": false,
    "ratio": 2.38,
    "loud": true
@@ -801,7 +821,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797213600000,
-   "pnl": -0.21413390628957368,
+   "pnl": 0.04639374250738193,
    "done": false,
    "ratio": 1.92,
    "loud": true
