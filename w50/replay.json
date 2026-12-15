@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:46:39.791Z",
+ "updated": "2026-12-15T13:01:33.102Z",
  "noLevels": 30,
  "cases": [
   {
@@ -649,10 +649,10 @@
    "entryTime": 1797289310132,
    "qty": 0.016785714285714286,
    "estimated": false,
-   "alt": -0.26029325142857357,
+   "alt": -0.5110718228571459,
    "outcome": "open",
-   "exit": 1386.22,
-   "exitTime": 1797338799371,
+   "exit": 1401.16,
+   "exitTime": 1797339692694,
    "done": false,
    "cancelled": "2026-12-14T23:01:50.132Z"
   },
@@ -674,6 +674,25 @@
    "alt": 0,
    "done": false,
    "cancelled": "2026-12-15T11:02:15.770Z"
+  },
+  {
+   "id": "order|2026-12-15T09:02:32.454Z|SOLUSDT",
+   "time": "2026-12-15T09:02:32.454Z",
+   "symbol": "SOLUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "below",
+   "level": 54.5,
+   "stop": 55.95,
+   "take": 51.9,
+   "actual": 0,
+   "note": "SOL 20点放量冲到56.69、收56.34，收在上一轮定的撤单线56.3上方，08点55.98、19点56.00之后的高点被抬高，高点逐级降低的形态②已破；收破54.5触发价离现价约2.8倍波幅，按计划撤单。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-15T13:01:24.484Z"
   }
  ],
  "volumeX": 1.5,
@@ -889,7 +908,7 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797289200000,
-   "pnl": -0.26029325142857357,
+   "pnl": -0.5110718228571459,
    "done": false,
    "ratio": 3.47,
    "loud": true
