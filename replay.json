@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T06:02:31.674Z",
+ "updated": "2026-12-15T06:46:54.680Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1282,6 +1282,26 @@
    "done": true
   },
   {
+   "id": "order|2026-12-15T00:03:01.772Z|ETHUSDT",
+   "time": "2026-12-15T00:03:01.772Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "reject",
+   "zone": 1415,
+   "level": 1400,
+   "stop": 1432,
+   "take": 1340,
+   "actual": 0,
+   "note": "1415被拒单离现价3.4倍小时波幅且价格还在远离，ETH 14:00已跌破7天最低1366，换成更近的旧支撑被拒单",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-15T06:45:55.432Z"
+  },
+  {
    "id": "close|2026-12-15T01:00:58.429Z|XAUTUSDT",
    "time": "2026-12-15T01:00:58.429Z",
    "symbol": "XAUTUSDT",
@@ -1298,7 +1318,25 @@
    "note": "按规则平仓：做空理由是收破3670支撑和20日均线、美元走强，但08:00放量（86，12小时最大）从3644.55拉到3665.09收盘，收在失效位3662.32上方、重新贴近20日均线3676；简报提示3625附近有支撑、不要追低，按收盘收回规则平掉，约-4，比止损3690少",
    "outcome": "open",
    "exit": 3678.8,
-   "exitTime": 1797314551541,
+   "exitTime": 1797317214379,
+   "done": false
+  },
+  {
+   "id": "rejected|2026-12-15T06:46:46.911Z|ETHUSDT",
+   "time": "2026-12-15T06:46:46.911Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "reject",
+   "zone": 1378,
+   "level": 1366,
+   "stop": 1395,
+   "take": 1310,
+   "actual": 0,
+   "note": "止损1395只比07:00–10:00反复测试的高点1394.24高0.8点，正好贴在明显影线外，冲回1390区间顶一插就打掉，违反止损放最近高点外≥1倍波幅的教训；且已有BTC被拒单和SOL收破单同一个赌注、当日目标已达，ETH这张不加。若要做，止损放到1410上方再提。",
+   "outcome": "none",
+   "alt": 0,
    "done": false
   }
  ],
@@ -1455,8 +1493,8 @@
    "side": "short",
    "source": "filled",
    "close": 1797303600000,
-   "pnl": null,
-   "done": false,
+   "pnl": 80.73845356047411,
+   "done": true,
    "ratio": 0.94,
    "loud": false
   },
