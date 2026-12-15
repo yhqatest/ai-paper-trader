@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:01:40.494Z",
+ "updated": "2026-12-15T11:02:24.148Z",
  "noLevels": 30,
  "cases": [
   {
@@ -649,12 +649,31 @@
    "entryTime": 1797289310132,
    "qty": 0.016785714285714286,
    "estimated": false,
-   "alt": -0.04778610857142933,
+   "alt": -0.2545861085714321,
    "outcome": "open",
-   "exit": 1373.56,
-   "exitTime": 1797328900359,
+   "exit": 1385.88,
+   "exitTime": 1797332543769,
    "done": false,
    "cancelled": "2026-12-14T23:01:50.132Z"
+  },
+  {
+   "id": "order|2026-12-15T09:01:55.852Z|BTCUSDT",
+   "time": "2026-12-15T09:01:55.852Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "below",
+   "level": 43550,
+   "stop": 45060,
+   "take": 41250,
+   "actual": 0,
+   "note": "BTC从14点低43680连续4根收高到18点45316.6，已收回12点破位区45051上方，破位被收回；收破43550触发价离现价约3.6倍波幅（超3倍按规则撤），且现价已高过止损45060，原结构失效。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-15T11:02:15.770Z"
   }
  ],
  "volumeX": 1.5,
@@ -870,7 +889,7 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797289200000,
-   "pnl": -0.04778610857142933,
+   "pnl": -0.2545861085714321,
    "done": false,
    "ratio": 3.47,
    "loud": true
