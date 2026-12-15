@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-15T18:02:59.929Z",
-  "market_data_at": "2026-12-15T18:03:08.044Z",
+  "last_decision_at": "2026-12-15T18:16:32.347Z",
+  "market_data_at": "2026-12-15T18:16:40.665Z",
   "market_source": "Bitget public API",
-  "workflow_run": "49609483824",
-  "checked_at": "2026-12-15T18:03:08.268Z",
+  "workflow_run": "49612551586",
+  "checked_at": "2026-12-15T18:16:40.866Z",
   "ai_ran": true,
-  "wake_reason": "新的小时线收盘"
+  "wake_reason": "仓位被结算：ETHUSDT short stop-loss hit at 1422, filled 1422.711 with slippage (12-16 02:07), pnl -1.00 USDT"
 }

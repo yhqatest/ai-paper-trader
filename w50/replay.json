@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T18:03:08.167Z",
+ "updated": "2026-12-15T18:16:40.760Z",
  "noLevels": 30,
  "cases": [
   {
@@ -652,7 +652,7 @@
    "alt": -0.33801110857142874,
    "outcome": "open",
    "exit": 1390.85,
-   "exitTime": 1797357787344,
+   "exitTime": 1797358599462,
    "done": false,
    "cancelled": "2026-12-14T23:01:50.132Z"
   },
@@ -693,6 +693,43 @@
    "alt": 0,
    "done": false,
    "cancelled": "2026-12-15T13:01:24.484Z"
+  },
+  {
+   "id": "order|2026-12-15T15:03:14.719Z|BTCUSDT",
+   "time": "2026-12-15T15:03:14.719Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "below",
+   "level": 43600,
+   "stop": 45450,
+   "take": 40500,
+   "actual": 0,
+   "note": "BTC 02点反弹到45867，收破43600触发价离现价约3.4倍小时波幅，按复盘“离现价>3倍波幅就撤”撤掉；改挂区间上沿冲高回落空单。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-15T18:15:48.970Z"
+  },
+  {
+   "id": "rejected|2026-12-15T18:16:32.347Z|BTCUSDT",
+   "time": "2026-12-15T18:16:32.347Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "reject",
+   "zone": 46150,
+   "level": 45700,
+   "stop": 46800,
+   "take": 43500,
+   "actual": 0,
+   "note": "止损46800正好贴在12-15 00-04点高点46800-46880（24小时高点46880）下方，冲过46150的反弹很容易去扫这一带阻力后再回落，止损在噪音里；且ETH刚放量突破20点高1412、把同一“反弹失败续跌”思路的空单在1422止损，BTC本根也已涨到45867",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
@@ -764,8 +801,8 @@
    "side": "short",
    "source": "filled",
    "close": 1797346800000,
-   "pnl": null,
-   "done": false,
+   "pnl": -0.9971164091722917,
+   "done": true,
    "ratio": 1.94,
    "loud": true
   },
