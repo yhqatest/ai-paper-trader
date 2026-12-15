@@ -1,34 +1,33 @@
-<!-- updated 2026-12-15T12:01:42.225Z -->
-正在核对最新价格，接着写简报。
-
+<!-- updated 2026-12-15T18:02:17.300Z -->
 ## 黄金
-- 盘中在 3,700 一带拉锯：USA TODAY/Yahoo 报道，15 日 19:00（UTC+8）现货金 3,699.99，涨 0.98%。Kitco 18:50 报 3,703。Mitrade 15 日的文章说，金价前一晚跌破 3,700，低点约 3,654，之后反弹。它给的支撑是 3,625–3,640，失守看 3,565–3,582；阻力是 3,740–3,760。
-- 美元和利率（偏空黄金）：FXEmpire 15 日的报道说，美元指数约 105.9，是 20 个月以上的高位，周一涨了约 0.4%。美债 10 年期收益率在 4.87–4.88%，小幅回落。市场认为 1 月加息 25 个基点的概率约 85%，Goolsbee 和 Barkin 讲话偏鹰。
-- 伊朗（新消息，偏多黄金）：Euronews 15 日 17:26（UTC+8）报道，伊朗最高国家安全委员会秘书 Rezaei 说已经开始"突破美国封锁"。他警告会打击靠得太近的美国军舰，以及攻击伊朗的飞机起飞的基地。特朗普在 G20 上说，"有时为了结束战争就得进入战争，比如伊朗"。
-- 央行购金：无新消息。
+- 美国 11 月 PPI（15 日 21:30 UTC+8 公布）：整体环比 -0.1%，符合预期；同比 5.7%，低于预期的 6.0%。核心环比 +0.4%，是预期的两倍；核心同比 4.9%。FXEmpire 在 21:48 报道：数据出来后美债 10 年期收益率升到 4.875%，2 年期 4.74%，美元指数在 106.03 附近，变化不大。这个数据偏鹰，压制黄金。
+- 金价守住 3,700 一带：现货金从 3,707 回落到 3,701。Kitco 在 22:39（UTC+8）报 3,694.10，日内涨 0.78%。TalkMarkets 稍晚报约 3,687。Kitco 引用的分析师说"仍处在加息周期"，1 月加息概率上期约 85%，这期没有新的数字。FXEmpire 给的枢轴是 3,688，S1 3,629，R1 3,724。
+- 央行：USAGOLD 15 日报道的标题说澳洲联储（RBA）出售 36 吨黄金，金价不受影响，反弹到 3,688。这条只看到标题，细节无法核实。
+- 伊朗：上期之后无新消息。Bowman 作证和 Williams 讲话的内容还没查到报道。
 
 ## 比特币和加密
-- 先跌后反弹：CoinGlass 显示，15 日 19:56（UTC+8）BTC 在 45,327，24 小时 -3.38%。24 小时区间是 43,657 到 47,280，所以上期之后又跌破 44,000，然后收复 45,000。24 小时爆仓 4.08 亿美元，84% 是多单。资金费率 0.0014%，接近零。持仓量 -0.6%。CoinGape 15 日下午的报道里，ETH 在 1,366（-7.9%），SOL 在 55.06（-4.7%）。贪婪恐惧指数是 5，极度恐惧。
-- 下方关注点：CoinGape 提到的 12 月低点 40,788。上方 BTC 要站回 46,000，ETH 下方看 1,241。
-- ETF：14 日 ETH 现货 ETF 也净流出 4,650 万美元，已经连续 11 周流出。BTC ETF 的数据上期已经写过，15 日的数据还没出来。
-- 监管：OCC 14 日按 GENIUS 法案开放稳定币牌照申请，2027 年 1 月 18 日起发行稳定币要持牌。这个对价格的影响中性。黄金和交易所方面：无新消息。
+- CoinGlass 16 日 01:59（UTC+8）：BTC 45,004，24 小时 -3.27%，区间 43,657–46,868，从上期的 47,280 一带回落。24 小时爆仓 4.51 亿美元，多单占 77%。资金费率 0.0069%，持仓量 -1.86%。
+- ETF：Farside 数据显示，14 日 BTC 现货 ETF 净流出 2.89 亿美元，连续第三天流出，三天合计约 5.27 亿。其中 IBIT 流出 1.54 亿，FBTC 流出 1.15 亿。15 日的数据还没出来。
+- PPI 公布后加密市场没有出现新的单边行情，BTC 在 45,000 附近震荡。交易所、稳定币、黑客方面：无新消息。
 
 ## 接下来 24 小时
-- 15 日 20:00（UTC+8）：Bowman 视频讲话，现在已经开始。
-- 15 日 21:30（UTC+8）：美国 11 月 PPI，预测整体 -0.2%，核心 +0.2%。
-- 15 日 23:00（UTC+8）：Bowman 在参议院银行委员会作证。
-- 16 日上午（UTC+8）：特朗普和习近平晚餐。16 日 15:00 英国 CPI。16 日 21:30 美国零售销售在窗口之外。
+- 16 日上午（UTC+8）：特朗普和习近平晚餐，具体时间不详。
+- 16 日 15:00（UTC+8）：英国 11 月 CPI。
+- 16 日 21:30（UTC+8）：美国 11 月零售销售，市场预期整体接近零增长，可能影响 BTC 和黄金。
+- 16 日 22:45（UTC+8）：美国 12 月 S&P 标普全球制造业和服务业 PMI 初值。
+- 本周还有欧央行、英国央行、日本央行的议息，市场预期三家都会加息，日期不在这 24 小时内，但要提防。
 
 ## 对交易的提示
-- 21:00–23:30（UTC+8）不要追单，等 PPI 公布后的第一根小时线收出来再说。PPI 偏热，美元会走强，美债 10 年期可能逼近 5%，黄金可能回到 3,625–3,640，BTC 可能再去测 43,600。PPI 偏软，空单可能被急速挤压，黄金可能冲向 3,740–3,760。
-- BTC 已经从 43,657 反弹了约 1,700，恐惧指数是 5，爆仓的大多是多单，现在追空的性价比差，空单止损看 46,000–47,300。伊朗局势随时可能让金价跳涨。
+- 核心 PPI 偏热，1 月加息的预期会被加强。黄金在 3,690–3,700 守得不稳，跌破 3,688 先看 3,629，站上去则看 3,724。21:00–23:30（UTC+8）是零售销售和 PMI 的窗口，不要追单，等第一根小时线收出来再说。
+- BTC 反弹到 45,000 以后，资金费率转正、持仓量下降，追空的性价比一般。空单的止损仍然看 46,900–47,300。
 
 ## 来源
+- https://www.fxempire.com/forecasts/article/gold-and-silver-ease-as-hotter-core-ppi-pushes-treasury-yields-higher-1652502
+- http://www.kitco.com/news/article/2026-12-15/gold-price-trying-hold-support-around-3700-ppi-highlights-stubborn
+- https://talkmarkets.com/article/gold-holds-modest-gains-as-us-ppi-data-do-little-to-alter-fed-outlook
+- https://www.usagold.com/daily-precious-metals-market-report-december-15-2026/
 - https://www.coinglass.com/currencies/BTC
-- https://coingape.com/crypto-price-today-btc-crashes-back-under-45k-eth-below-1400-as-liquidations-hit-728m/
-- https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-15-110831365.html
-- https://www.mitrade.com/insights/commodity-analysis/gold/gold-slides-below-3700-ahead-ppi
-- https://www.fxempire.com/forecasts/article/gold-news-dollar-hits-20-month-high-as-gold-prices-fall-ahead-of-ppi-1652284
-- https://premarketdaily.com/2026/12/15/oracle-cloud-surge-lifts-futures-as-ppi-test-looms-at-830/
-- https://www.euronews.com/2026/12/15/iran-threatens-us-warships-as-it-says-blockade-breaking-has-begun
-- https://crypto.news/occ-opens-genius-act-stablecoin-licensing/
+- https://bitcoinmagazine.com/news/bitcoin-price-drops-to-43629-overnight
+- https://cryptobriefing.com/bitcoin-above-45000-450m-long-liquidations
+- https://letterstoayounginvestor.substack.com/p/weekly-economic-calendar-december-24a
+- https://gazewire.com/economy/capital-markets/global-rate-decisions-and-ai-earnings-test-market-sentiment-this-week
