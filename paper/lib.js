@@ -94,6 +94,16 @@ function readLog() {
 // latest Bitget data this process read, when it read any (holds and gold views don't fetch).
 const EXECUTIONS = ['buy', 'sell', 'long', 'short', 'close', 'liquidated'];
 let marketAt = null;
+// That time is also kept in market.json when the process ends, for health.json (paper/health.js): the 15-minute
+// settling reads Bitget without logging anything, so the log alone left the dashboard's market time hours behind.
+const MARKET = path.join(DIR, 'market.json');
+process.on('exit', () => {
+  if (!marketAt) return;
+  try {
+    const old = JSON.parse(fs.existsSync(MARKET) ? fs.readFileSync(MARKET, 'utf8') : '{}').market_data_at;
+    if (!old || old < marketAt) fs.writeFileSync(MARKET, JSON.stringify({market_data_at: marketAt}) + '\n');
+  } catch {}
+});
 function appendLog(entry) {
   fs.mkdirSync(DIR, {recursive: true});
   const line = {time: new Date().toISOString(), run: process.env.RUN_ID || 'local', ...entry, rule_version: RULE_VERSION,

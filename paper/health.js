@@ -13,7 +13,8 @@ const write = (name, obj) => fs.writeFileSync(path.join(DIR, name), JSON.stringi
 const read = name => { try { return JSON.parse(fs.readFileSync(path.join(DIR, name), 'utf8')); } catch { return null; } };
 
 const reason = process.argv[2], log = readLog(), last = log.at(-1);
-const marketAt = log.filter(e => e.market_data_at).at(-1)?.market_data_at || null;
+// The later of the last logged market time and market.json (every process that read Bitget, settling included; lib.js).
+const marketAt = [log.filter(e => e.market_data_at).at(-1)?.market_data_at, read('market.json')?.market_data_at].filter(Boolean).sort().at(-1) || null;
 write('health.json', {status: reason ? 'error' : 'healthy', last_decision_at: last?.time || null, market_data_at: marketAt, market_source: SOURCE,
   workflow_run: process.env.RUN_ID || 'local', checked_at: new Date().toISOString(), ai_ran: process.env.AI_RAN === '1', wake_reason: process.env.WAKE_REASON || null, ...reason && {reason}});
 
