@@ -3,8 +3,8 @@
   "last_decision_at": "2026-12-15T18:16:32.347Z",
   "market_data_at": "2026-12-15T18:16:40.665Z",
   "market_source": "Bitget public API",
-  "workflow_run": "49612551586",
-  "checked_at": "2026-12-15T18:16:40.866Z",
-  "ai_ran": true,
-  "wake_reason": "仓位被结算：ETHUSDT short stop-loss hit at 1422, filled 1422.711 with slippage (12-16 02:07), pnl -1.00 USDT"
+  "workflow_run": "49615683433",
+  "checked_at": "2026-12-15T18:30:39.695Z",
+  "ai_ran": false,
+  "wake_reason": "不用叫醒 AI：这个小时已经看过，之后没有成交、止损止盈、新闻或接近挂单的情况"
 }
