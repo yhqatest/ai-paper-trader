@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T21:32:07.597Z",
+ "updated": "2026-12-15T22:01:09.229Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1296,8 +1296,14 @@
    "take": 1340,
    "actual": 0,
    "note": "1415被拒单离现价3.4倍小时波幅且价格还在远离，ETH 14:00已跌破7天最低1366，换成更近的旧支撑被拒单",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 1398.68,
+   "entryTime": 1797372000000,
+   "qty": 0.7857142857142857,
+   "estimated": false,
+   "alt": -1.3187554285714285,
+   "outcome": "open",
+   "exit": 1398.68,
+   "exitTime": 1797372068300,
    "done": false,
    "cancelled": "2026-12-15T06:45:55.432Z"
   },
@@ -1358,10 +1364,10 @@
    "entryTime": 1797346860003,
    "qty": 0.03858875413450937,
    "estimated": false,
-   "alt": -14.243691069459757,
+   "alt": -6.618553252480762,
    "outcome": "open",
-   "exit": 45410.9,
-   "exitTime": 1797370327419,
+   "exit": 45213.3,
+   "exitTime": 1797372068942,
    "done": false,
    "cancelled": "2026-12-15T15:01:00.003Z"
   }
@@ -1849,13 +1855,25 @@
    "loud": false
   },
   {
+   "id": "order|2026-12-15T00:03:01.772Z|ETHUSDT",
+   "time": "2026-12-15T00:03:01.772Z",
+   "symbol": "ETHUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1797372000000,
+   "pnl": -1.3187554285714285,
+   "done": false,
+   "ratio": 0.2,
+   "loud": false
+  },
+  {
    "id": "order|2026-12-15T12:45:48.910Z|BTCUSDT",
    "time": "2026-12-15T12:45:48.910Z",
    "symbol": "BTCUSDT",
    "side": "short",
    "source": "cancelled",
    "close": 1797346800000,
-   "pnl": -14.243691069459757,
+   "pnl": -6.618553252480762,
    "done": false,
    "ratio": 1.98,
    "loud": true
