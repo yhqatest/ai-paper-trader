@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-15T06:46:46.911Z",
+  "last_decision_at": "2026-12-15T07:01:04.512Z",
   "market_data_at": "2026-12-15T06:46:46.760Z",
   "market_source": "Bitget public API",
-  "workflow_run": "49481917443",
-  "checked_at": "2026-12-15T06:46:54.833Z",
+  "workflow_run": "49484103688",
+  "checked_at": "2026-12-15T07:01:13.690Z",
   "ai_ran": true,
-  "wake_reason": "仓位被结算：BTCUSDT short take-profit hit at 43800 (12-15 14:41), pnl 80.74 USDT"
+  "wake_reason": "新的小时线收盘"
 }
