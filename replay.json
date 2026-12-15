@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T14:01:09.998Z",
+ "updated": "2026-12-15T15:02:12.119Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1338,6 +1338,32 @@
    "outcome": "none",
    "alt": 0,
    "done": false
+  },
+  {
+   "id": "order|2026-12-15T12:45:48.910Z|BTCUSDT",
+   "time": "2026-12-15T12:45:48.910Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "triggered",
+   "side": "short",
+   "when": "reject",
+   "zone": 45700,
+   "level": 45350,
+   "stop": 46750,
+   "take": 43200,
+   "actual": 0,
+   "note": "止盈距离 1896.90 不到止损距离 1653.10 的 1.2 倍，赚亏比不够",
+   "entry": 45095.9,
+   "entryTime": 1797346860003,
+   "qty": 0.03858875413450937,
+   "estimated": false,
+   "alt": -2.0882335170893054,
+   "outcome": "open",
+   "exit": 45095.9,
+   "exitTime": 1797346931916,
+   "done": false,
+   "cancelled": "2026-12-15T15:01:00.003Z"
   }
  ],
  "volumeX": 1.5,
@@ -1821,6 +1847,18 @@
    "done": true,
    "ratio": 1.01,
    "loud": false
+  },
+  {
+   "id": "order|2026-12-15T12:45:48.910Z|BTCUSDT",
+   "time": "2026-12-15T12:45:48.910Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1797346800000,
+   "pnl": -2.0882335170893054,
+   "done": false,
+   "ratio": 1.98,
+   "loud": true
   }
  ]
 }
