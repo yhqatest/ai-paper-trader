@@ -1,31 +1,32 @@
-<!-- updated 2026-12-15T00:02:08.392Z -->
+<!-- updated 2026-12-15T06:02:09.351Z -->
 ## 黄金
-- 继续下跌：14 日现货金收在 3,665.67，当天跌 1.72%（FinScans）。15 日亚洲早盘又退到约 3,658–3,660，比上期的低点 3,669 还低。FXEmpire 14 日 20:46 UTC 发文，给出的支撑是 3,625 到 3,578 一带，关键是 3,571 这个前低。
-- 美元和利率：14 日美元指数涨 0.39%，到 105.92，是 20 个月以上的高位。美股下跌时资金买了国债，10 年期收益率回落到 4.86%，2 年期在 4.74% 附近。CME FedWatch 显示，市场认为 1 月再加息的概率是 82.7%。美元偏强对金价偏空，收益率回落的支撑有限。
-- 中东和央行购金：无新消息。（有一篇报道说澳洲央行卖了黄金，但我找不到第二个来源，没有采用。）
+- 亚洲时段反弹：investingLive 15 日亚洲时段的报道说，现货金涨约 0.9%，到 3,700 附近。FX Leaders 15 日的文章说金价曾到 3,705，14 日低点是 3,653.89。原因是美债 10 年期收益率小幅回落到约 4.85%。他们给的支撑是 3,642，失守的话下看 3,553；阻力是 3,715、3,728 和 3,746。
+- 中东升级（新消息，偏多黄金）：特朗普说可能对伊朗发动全面军事行动。UKMTO 报告，14 日有两艘油轮在霍尔木兹海峡一带被抛射物击中。胡塞武装对沙特吉达港发出撤离警告。沙特达曼机场 15 日凌晨停飞，没有说明原因。布伦特原油约 85 美元。
+- 澳洲央行确认卖金：上期没采用的消息，现在 investingLive 有报道。澳洲央行 9 月底到 12 月初卖了约 36 吨，接近一半的持仓，均价约 4,140。央行说这只是调整储备结构，不代表看空价格。影响偏空，但金价没有因此下跌。
+- 美元：仍在 20 个月以上的高位。市场仍然认为 1 月大概率加息，这对黄金偏空。
 
 ## 比特币和加密
-- 再破位：CoinGlass 显示，15 日 08:00（UTC+8）BTC 约 45,707，24 小时 -4.0%，低点 45,030，比上期的 46,609 又低了约 900。24 小时爆仓 2.82 亿美元，其中多单占 93%。资金费率 0.0017%，低于基准。ETH 约 1,379（-6.4%），SOL 约 55.2（-4.2%）（cryptoticker 14 日 22:51 UTC 的数据）。恐惧贪婪指数只有 6。
-- 原因：没有黑客或交易所出事这类加密行业自己的消息。主要是跟着美股跌：14 日标普 -1.15%，收 6,984.58，比高点低了 10%，重新进入回调区；纳指 -1.18%；VIX 涨到约 24.9。市场还在消化 12 月 9 日的加息，以及明年继续加息的预期。
-- Oracle 盘后公布财报，营收和利润都超预期，股价盘后涨约 4%。但资本开支远高于预期，自由现金流是 -244 亿美元。亚洲时段风险情绪可能小幅修复。
-- ETF 资金流：14 日的数据还没出来。上周现货 BTC ETF 合计净流入 5.71 亿美元，但周四、周五分别流出 4,110 万和 1.97 亿美元。监管、稳定币：无新消息。
+- 继续下跌：CoinGlass 显示，15 日 13:59（UTC+8）BTC 在 44,415，24 小时 -6.35%，低点 44,339，比上期的 45,030 又低了约 700。24 小时爆仓 3.5 亿美元，其中 95% 是多单。资金费率 0.0072%，持仓量 -3%。ETH 在 1,374.8（-6.95%），低点 1,365。
+- 原因：亚洲股市大跌。韩国 KOSPI 跌约 4.2%，收在 5,000 下方，SK 海力士 -5.6%，台股 -2.2%。这是 AI 融资方面的担忧。另外市场还在担心量子计算会威胁加密签名，以及加息。12 月 2 日以来 BTC 已经跌了超过 20%。
+- ETF：14 日现货 BTC ETF 净流出约 2.89 亿美元，已经连续 3 天流出，其中 IBIT 流出 1.54 亿（Trader T 和 CoinGlass 的数据）。
+- 交易所、黑客、监管：无新消息。
 
 ## 接下来 24 小时
 - 15 日 20:00（UTC+8）：Bowman 视频讲话。
-- 15 日 21:30（UTC+8）：美国 11 月 PPI，没有查到市场预期值。
+- 15 日 21:30（UTC+8）：美国 11 月 PPI。几家机构的预测是整体 -0.2%，核心 +0.2%，前值都是 +0.3%。
 - 15 日 23:00（UTC+8）：Bowman 在参议院银行委员会作证。
-- 窗口之外：特朗普和习近平的晚餐在 16 日上午（UTC+8）；16 日 21:30 零售销售；17 日欧央行利率决议。
+- 窗口之外：16 日上午（UTC+8）特朗普和习近平晚餐；16 日 21:30 零售销售；本周欧央行、英国央行、日本央行都预计加息。
 
 ## 对交易的提示
-- 20:00–23:30（UTC+8）是 PPI 加上 Bowman 讲话和作证的时段，不要临时追单，挂着的单要检查止损。PPI 偏高的话，美元会更强，黄金和 BTC 都会再受压。PPI 偏软的话，空头可能被大幅挤压。
-- BTC 一夜跌了约 4%，被清的几乎都是多单，资金费率接近零。在 45,000 附近追空的风险很大，Oracle 的利好也可能带来反弹，最好等反弹到 46,500–47,000 再考虑开空。黄金已经接近 3,625 这个支撑区，空单不要追低。
+- 20:00–23:30（UTC+8）不要追单，挂着的单要检查止损。PPI 偏软的话，1 月加息的预期会降温，空单可能被急速挤压，黄金可能冲向 3,746。PPI 偏热的话，美元会更强，BTC 和黄金都会承压。
+- BTC 已经一路跌到 44,400，被清的几乎都是多单，不宜在低位追空。中东局势随时可能有新消息，金价可能突然拉升，黄金空单要谨慎，止损放在 3,715 和 3,746 上方。
 
 ## 来源
 - https://www.coinglass.com/currencies/BTC
-- https://cryptoticker.io/en/crypto-news-vix-25-wall-street-sell-off-bitcoin/
-- https://swingfolio.com/daily/us/2026-12-14/afternoon
-- https://thecompanychronicle.com/story/stocks-close-sp500-back-in-correction-banks-slide-oracle-december-14-2026
-- https://finscans.com/news/2026/12/15/gold-slips-to-3660-as-hawkish-fed-signals-further-rate
-- https://www.fxempire.com/forecasts/article/gold-news-dollar-hits-20-month-high-as-gold-prices-fall-ahead-of-ppi-1652284
-- https://theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042
+- https://www.coinglass.com/currencies/ETH
+- https://investinglive.com/news/investinglive-asia-pacific-market-news-kospi-sinks-4-below-5-000
+- https://fxleaders.com/news/2026/12/15/gold-price-forecast-xau-usd-defends-3642-trendline-ahead-of-us-ppi
+- https://en.bloomingbit.io/feed/news/126605
+- https://www.zerohedge.com/markets/key-events-busy-week-ppi-retail-sales-pmis-oracle-and-central-banks-galore
+- https://www.newsquawk.com/headlines/primer-november-us-ppi-due-tuesday-15th-december-at-1330gmt0830est
 - https://www.federalreserve.gov/newsevents/calendar.htm
