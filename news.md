@@ -1,32 +1,34 @@
-<!-- updated 2026-12-15T06:02:09.351Z -->
+<!-- updated 2026-12-15T12:01:42.225Z -->
+正在核对最新价格，接着写简报。
+
 ## 黄金
-- 亚洲时段反弹：investingLive 15 日亚洲时段的报道说，现货金涨约 0.9%，到 3,700 附近。FX Leaders 15 日的文章说金价曾到 3,705，14 日低点是 3,653.89。原因是美债 10 年期收益率小幅回落到约 4.85%。他们给的支撑是 3,642，失守的话下看 3,553；阻力是 3,715、3,728 和 3,746。
-- 中东升级（新消息，偏多黄金）：特朗普说可能对伊朗发动全面军事行动。UKMTO 报告，14 日有两艘油轮在霍尔木兹海峡一带被抛射物击中。胡塞武装对沙特吉达港发出撤离警告。沙特达曼机场 15 日凌晨停飞，没有说明原因。布伦特原油约 85 美元。
-- 澳洲央行确认卖金：上期没采用的消息，现在 investingLive 有报道。澳洲央行 9 月底到 12 月初卖了约 36 吨，接近一半的持仓，均价约 4,140。央行说这只是调整储备结构，不代表看空价格。影响偏空，但金价没有因此下跌。
-- 美元：仍在 20 个月以上的高位。市场仍然认为 1 月大概率加息，这对黄金偏空。
+- 盘中在 3,700 一带拉锯：USA TODAY/Yahoo 报道，15 日 19:00（UTC+8）现货金 3,699.99，涨 0.98%。Kitco 18:50 报 3,703。Mitrade 15 日的文章说，金价前一晚跌破 3,700，低点约 3,654，之后反弹。它给的支撑是 3,625–3,640，失守看 3,565–3,582；阻力是 3,740–3,760。
+- 美元和利率（偏空黄金）：FXEmpire 15 日的报道说，美元指数约 105.9，是 20 个月以上的高位，周一涨了约 0.4%。美债 10 年期收益率在 4.87–4.88%，小幅回落。市场认为 1 月加息 25 个基点的概率约 85%，Goolsbee 和 Barkin 讲话偏鹰。
+- 伊朗（新消息，偏多黄金）：Euronews 15 日 17:26（UTC+8）报道，伊朗最高国家安全委员会秘书 Rezaei 说已经开始"突破美国封锁"。他警告会打击靠得太近的美国军舰，以及攻击伊朗的飞机起飞的基地。特朗普在 G20 上说，"有时为了结束战争就得进入战争，比如伊朗"。
+- 央行购金：无新消息。
 
 ## 比特币和加密
-- 继续下跌：CoinGlass 显示，15 日 13:59（UTC+8）BTC 在 44,415，24 小时 -6.35%，低点 44,339，比上期的 45,030 又低了约 700。24 小时爆仓 3.5 亿美元，其中 95% 是多单。资金费率 0.0072%，持仓量 -3%。ETH 在 1,374.8（-6.95%），低点 1,365。
-- 原因：亚洲股市大跌。韩国 KOSPI 跌约 4.2%，收在 5,000 下方，SK 海力士 -5.6%，台股 -2.2%。这是 AI 融资方面的担忧。另外市场还在担心量子计算会威胁加密签名，以及加息。12 月 2 日以来 BTC 已经跌了超过 20%。
-- ETF：14 日现货 BTC ETF 净流出约 2.89 亿美元，已经连续 3 天流出，其中 IBIT 流出 1.54 亿（Trader T 和 CoinGlass 的数据）。
-- 交易所、黑客、监管：无新消息。
+- 先跌后反弹：CoinGlass 显示，15 日 19:56（UTC+8）BTC 在 45,327，24 小时 -3.38%。24 小时区间是 43,657 到 47,280，所以上期之后又跌破 44,000，然后收复 45,000。24 小时爆仓 4.08 亿美元，84% 是多单。资金费率 0.0014%，接近零。持仓量 -0.6%。CoinGape 15 日下午的报道里，ETH 在 1,366（-7.9%），SOL 在 55.06（-4.7%）。贪婪恐惧指数是 5，极度恐惧。
+- 下方关注点：CoinGape 提到的 12 月低点 40,788。上方 BTC 要站回 46,000，ETH 下方看 1,241。
+- ETF：14 日 ETH 现货 ETF 也净流出 4,650 万美元，已经连续 11 周流出。BTC ETF 的数据上期已经写过，15 日的数据还没出来。
+- 监管：OCC 14 日按 GENIUS 法案开放稳定币牌照申请，2027 年 1 月 18 日起发行稳定币要持牌。这个对价格的影响中性。黄金和交易所方面：无新消息。
 
 ## 接下来 24 小时
-- 15 日 20:00（UTC+8）：Bowman 视频讲话。
-- 15 日 21:30（UTC+8）：美国 11 月 PPI。几家机构的预测是整体 -0.2%，核心 +0.2%，前值都是 +0.3%。
+- 15 日 20:00（UTC+8）：Bowman 视频讲话，现在已经开始。
+- 15 日 21:30（UTC+8）：美国 11 月 PPI，预测整体 -0.2%，核心 +0.2%。
 - 15 日 23:00（UTC+8）：Bowman 在参议院银行委员会作证。
-- 窗口之外：16 日上午（UTC+8）特朗普和习近平晚餐；16 日 21:30 零售销售；本周欧央行、英国央行、日本央行都预计加息。
+- 16 日上午（UTC+8）：特朗普和习近平晚餐。16 日 15:00 英国 CPI。16 日 21:30 美国零售销售在窗口之外。
 
 ## 对交易的提示
-- 20:00–23:30（UTC+8）不要追单，挂着的单要检查止损。PPI 偏软的话，1 月加息的预期会降温，空单可能被急速挤压，黄金可能冲向 3,746。PPI 偏热的话，美元会更强，BTC 和黄金都会承压。
-- BTC 已经一路跌到 44,400，被清的几乎都是多单，不宜在低位追空。中东局势随时可能有新消息，金价可能突然拉升，黄金空单要谨慎，止损放在 3,715 和 3,746 上方。
+- 21:00–23:30（UTC+8）不要追单，等 PPI 公布后的第一根小时线收出来再说。PPI 偏热，美元会走强，美债 10 年期可能逼近 5%，黄金可能回到 3,625–3,640，BTC 可能再去测 43,600。PPI 偏软，空单可能被急速挤压，黄金可能冲向 3,740–3,760。
+- BTC 已经从 43,657 反弹了约 1,700，恐惧指数是 5，爆仓的大多是多单，现在追空的性价比差，空单止损看 46,000–47,300。伊朗局势随时可能让金价跳涨。
 
 ## 来源
 - https://www.coinglass.com/currencies/BTC
-- https://www.coinglass.com/currencies/ETH
-- https://investinglive.com/news/investinglive-asia-pacific-market-news-kospi-sinks-4-below-5-000
-- https://fxleaders.com/news/2026/12/15/gold-price-forecast-xau-usd-defends-3642-trendline-ahead-of-us-ppi
-- https://en.bloomingbit.io/feed/news/126605
-- https://www.zerohedge.com/markets/key-events-busy-week-ppi-retail-sales-pmis-oracle-and-central-banks-galore
-- https://www.newsquawk.com/headlines/primer-november-us-ppi-due-tuesday-15th-december-at-1330gmt0830est
-- https://www.federalreserve.gov/newsevents/calendar.htm
+- https://coingape.com/crypto-price-today-btc-crashes-back-under-45k-eth-below-1400-as-liquidations-hit-728m/
+- https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-15-110831365.html
+- https://www.mitrade.com/insights/commodity-analysis/gold/gold-slides-below-3700-ahead-ppi
+- https://www.fxempire.com/forecasts/article/gold-news-dollar-hits-20-month-high-as-gold-prices-fall-ahead-of-ppi-1652284
+- https://premarketdaily.com/2026/12/15/oracle-cloud-surge-lifts-futures-as-ppi-test-looms-at-830/
+- https://www.euronews.com/2026/12/15/iran-threatens-us-warships-as-it-says-blockade-breaking-has-begun
+- https://crypto.news/occ-opens-genius-act-stablecoin-licensing/
