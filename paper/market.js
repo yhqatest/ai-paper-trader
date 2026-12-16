@@ -81,7 +81,7 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
   const liquid = Object.values(tk).filter(t => +t.usdtVolume >= MIN_VOLUME);
   ch = await recentChanges([...new Set([...liquid.map(t => t.symbol), ...Object.keys(state.positions), GOLD, 'BTCUSDT', 'ETHUSDT'])]);
   const h4 = t => ch[t.symbol]?.h4 ?? 0;
-  // One news brief for both wallets, four times a day (paper/news.js), instead of each wallet searching gold news hourly.
+  // One news brief, four times a day (paper/news.js), instead of each wallet searching gold news hourly.
   const news = spawnSync(process.execPath, [require.resolve('./news.js')], {encoding: 'utf8'});
   console.log(`\n== News brief (gold, BTC and crypto, events ahead; shared, refreshed every 6 hours)\n${(news.stdout || news.stderr).trim()}`);
   // The focus coins in one block each, so a run needs one call instead of a market.js SYMBOL per coin (about 9 tool

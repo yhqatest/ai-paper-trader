@@ -1,4 +1,4 @@
-// The shared news brief: one AI searches the news (paper/news.md) and both wallets read the result in market.js, instead
+// The shared news brief: one AI searches the news (paper/news.md) and the wallet reads the result in market.js, instead
 // of each wallet searching gold news on its own every hour (two identical searches) and nobody searching BTC's macro news
 // unless a move happened to look news-driven. Kept at $NEWS_FILE (news.md at the root of the paper branch).
 //   node paper/news.js due     → exit 0 if a new brief is due: none yet, or the last is from an earlier 6-hour slot
