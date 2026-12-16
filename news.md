@@ -1,33 +1,31 @@
-<!-- updated 2026-12-15T18:02:17.300Z -->
+<!-- updated 2026-12-16T00:01:55.766Z -->
 ## 黄金
-- 美国 11 月 PPI（15 日 21:30 UTC+8 公布）：整体环比 -0.1%，符合预期；同比 5.7%，低于预期的 6.0%。核心环比 +0.4%，是预期的两倍；核心同比 4.9%。FXEmpire 在 21:48 报道：数据出来后美债 10 年期收益率升到 4.875%，2 年期 4.74%，美元指数在 106.03 附近，变化不大。这个数据偏鹰，压制黄金。
-- 金价守住 3,700 一带：现货金从 3,707 回落到 3,701。Kitco 在 22:39（UTC+8）报 3,694.10，日内涨 0.78%。TalkMarkets 稍晚报约 3,687。Kitco 引用的分析师说"仍处在加息周期"，1 月加息概率上期约 85%，这期没有新的数字。FXEmpire 给的枢轴是 3,688，S1 3,629，R1 3,724。
-- 央行：USAGOLD 15 日报道的标题说澳洲联储（RBA）出售 36 吨黄金，金价不受影响，反弹到 3,688。这条只看到标题，细节无法核实。
-- 伊朗：上期之后无新消息。Bowman 作证和 Williams 讲话的内容还没查到报道。
+- FXStreet 一篇 15 日更新的报道（链接显示约 16 日 07:28 UTC+8 发布）：亚洲早盘美元走弱，金价反弹回 3,700 附近，页面上的报价是 3,695.5。分析师 Wyckoff 认为这次反弹主要是空头回补和逢低买盘，美联储的鹰派立场会压住上方空间。技术位：支撑 3,675，再往下 3,505；阻力 3,840。方向中性偏弱。
+- 上期没写到的：圣路易斯联储主席 Musalem 14 日说，利率要一直加到春季，核心通胀约 3.5%。这对黄金偏空。
+- 收益率和央行购金：自上期以来无新消息。伊朗：无新消息。
 
 ## 比特币和加密
-- CoinGlass 16 日 01:59（UTC+8）：BTC 45,004，24 小时 -3.27%，区间 43,657–46,868，从上期的 47,280 一带回落。24 小时爆仓 4.51 亿美元，多单占 77%。资金费率 0.0069%，持仓量 -1.86%。
-- ETF：Farside 数据显示，14 日 BTC 现货 ETF 净流出 2.89 亿美元，连续第三天流出，三天合计约 5.27 亿。其中 IBIT 流出 1.54 亿，FBTC 流出 1.15 亿。15 日的数据还没出来。
-- PPI 公布后加密市场没有出现新的单边行情，BTC 在 45,000 附近震荡。交易所、稳定币、黑客方面：无新消息。
+- CoinGlass 数据，截至 16 日 07:59（UTC+8）：BTC 44,270，24 小时 -3.13%，区间 43,657–46,169，比上期的 45,004 又低了一些。24 小时爆仓 2.94 亿美元，多单占 61%。资金费率 0.0072%，持仓量 -1.31%（页面上另一处写 +1.88%，两个数字互相矛盾）。
+- Motley Fool 报道，截至美东 15 日傍晚：ETH 约 1,403，日内 +1.4%，比 BTC 强。市场下跌的原因仍然是 PPI 偏热带来的加息担忧和强美元。Daily Coins 报的恐惧贪婪指数是 5，属于极度恐惧。
+- ETF：15 日的数据还没有可靠来源，无新消息。交易所、稳定币、黑客：无新消息。
+- 特朗普和习近平的多哈（Doral）晚宴：截至发稿，没看到中美任何一方的会后通报。贸易休战是否延期仍未确认（1 月 10 日到期）。有标题说贝森特宣布延期两个月，但无法核实。
 
 ## 接下来 24 小时
-- 16 日上午（UTC+8）：特朗普和习近平晚餐，具体时间不详。
 - 16 日 15:00（UTC+8）：英国 11 月 CPI。
-- 16 日 21:30（UTC+8）：美国 11 月零售销售，市场预期整体接近零增长，可能影响 BTC 和黄金。
-- 16 日 22:45（UTC+8）：美国 12 月 S&P 标普全球制造业和服务业 PMI 初值。
-- 本周还有欧央行、英国央行、日本央行的议息，市场预期三家都会加息，日期不在这 24 小时内，但要提防。
+- 16 日 21:30（UTC+8）：美国 11 月零售销售。经济日历上是 16 日，FXStreet 写的是"周四"，以实际公布为准。上期（10 月）是 +0.2%。
+- 16 日 22:45（UTC+8）：美国 12 月标普全球 PMI 初值。
+- 中美晚宴的结果随时可能公布。
 
 ## 对交易的提示
-- 核心 PPI 偏热，1 月加息的预期会被加强。黄金在 3,690–3,700 守得不稳，跌破 3,688 先看 3,629，站上去则看 3,724。21:00–23:30（UTC+8）是零售销售和 PMI 的窗口，不要追单，等第一根小时线收出来再说。
-- BTC 反弹到 45,000 以后，资金费率转正、持仓量下降，追空的性价比一般。空单的止损仍然看 46,900–47,300。
+- 中美晚宴的结果可能在亚洲时段突然出来：如果确认休战延期，风险资产可能被拉升，追空 BTC 时要小心。BTC 跌到 43,650 一带的前低附近，又是极度恐惧，可能出现空头回补式的反弹。
+- 21:00–23:30（UTC+8）是零售销售和 PMI 的窗口。黄金在 3,675–3,700 之间守得不稳，等第一根小时线收出来再下单。
 
 ## 来源
-- https://www.fxempire.com/forecasts/article/gold-and-silver-ease-as-hotter-core-ppi-pushes-treasury-yields-higher-1652502
-- http://www.kitco.com/news/article/2026-12-15/gold-price-trying-hold-support-around-3700-ppi-highlights-stubborn
-- https://talkmarkets.com/article/gold-holds-modest-gains-as-us-ppi-data-do-little-to-alter-fed-outlook
-- https://www.usagold.com/daily-precious-metals-market-report-december-15-2026/
+- https://www.tmgm.com/en/analysis/market-news/article/gold-rebounds-above-3-700-despite-fed-hike-bets-202612152328
 - https://www.coinglass.com/currencies/BTC
-- https://bitcoinmagazine.com/news/bitcoin-price-drops-to-43629-overnight
-- https://cryptobriefing.com/bitcoin-above-45000-450m-long-liquidations
-- https://letterstoayounginvestor.substack.com/p/weekly-economic-calendar-december-24a
-- https://gazewire.com/economy/capital-markets/global-rate-decisions-and-ai-earnings-test-market-sentiment-this-week
+- https://www.fool.com/coverage/stock-market-today/2026/12/15/crypto-prices-today-dec-15-bitcoin-slides-toward-usd45-000-as-sticky-inflation-fuels-rate-hike-fears-and-a-stronger-dollar/
+- https://thedailycoins.io/2026/12/crypto-market-today-2026-12-15/
+- https://crypto.news/why-bitcoin-price-down-today-below-45000/
+- https://particle.news/story/trump-hosts-g20-at-doral-as-xi-meets-him-and-truce-extension-remains-unclear
+- https://www.latintimes.com/trump-us-china-tariff-truce-extension-g20-602533
+- https://forexfundamentals.com/economic-calendar/us-retail-sales/2026-12-16
