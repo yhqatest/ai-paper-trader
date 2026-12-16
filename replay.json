@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T14:45:54.482Z",
+ "updated": "2026-12-16T15:01:59.345Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1300,11 +1300,11 @@
    "entryTime": 1797372000000,
    "qty": 0.7857142857142857,
    "estimated": false,
-   "alt": 21.600530285714342,
-   "outcome": "open",
-   "exit": 1369.51,
-   "exitTime": 1797432352206,
-   "done": false,
+   "alt": 44.786958857142906,
+   "outcome": "take",
+   "exit": 1340,
+   "exitTime": 1797431220000,
+   "done": true,
    "cancelled": "2026-12-15T06:45:55.432Z"
   },
   {
@@ -1364,10 +1364,10 @@
    "entryTime": 1797346860003,
    "qty": 0.03858875413450937,
    "estimated": false,
-   "alt": 48.73315567805953,
+   "alt": 62.389715766262455,
    "outcome": "open",
-   "exit": 43778.9,
-   "exitTime": 1797432352799,
+   "exit": 43425,
+   "exitTime": 1797433316406,
    "done": false,
    "cancelled": "2026-12-15T15:01:00.003Z"
   },
@@ -1384,8 +1384,14 @@
    "take": 1300,
    "actual": 0,
    "note": "理由与K线不符：ETH 7天最低是12-15 16:00的1351.34，不是1366；12-15 14:00已收1357.11跌破1360，下一根就收回1365、随后反弹到1412，1360在1351–1423区间内，属于0胜6负的区间内收破单，回测-0.07R也低于基准+0.",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 1337.61,
+   "entryTime": 1797433200000,
+   "qty": 0.7352941176470589,
+   "estimated": false,
+   "alt": -1.1802441176470588,
+   "outcome": "open",
+   "exit": 1337.61,
+   "exitTime": 1797433316877,
    "done": false
   },
   {
@@ -1405,11 +1411,36 @@
    "entryTime": 1797418800000,
    "qty": 0.16474464579901152,
    "estimated": false,
-   "alt": 0.6581093904448315,
+   "alt": -0.03876046128499022,
    "outcome": "open",
-   "exit": 3629.37,
-   "exitTime": 1797432353648,
+   "exit": 3633.6,
+   "exitTime": 1797433317448,
    "done": false
+  },
+  {
+   "id": "order|2026-12-16T10:01:48.905Z|ETHUSDT",
+   "time": "2026-12-16T10:01:48.905Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "triggered",
+   "side": "short",
+   "when": "below",
+   "level": 1345,
+   "stop": 1372,
+   "take": 1300,
+   "actual": 0,
+   "note": "止盈距离 31.5700 不到止损距离 40.4300 的 1.2 倍，赚亏比不够",
+   "entry": 1337.61,
+   "entryTime": 1797433250135,
+   "qty": 1.1152416356877324,
+   "estimated": false,
+   "alt": -1.790110037174721,
+   "outcome": "open",
+   "exit": 1337.61,
+   "exitTime": 1797433318065,
+   "done": false,
+   "cancelled": "2026-12-16T15:00:50.135Z"
   }
  ],
  "volumeX": 1.5,
@@ -1913,8 +1944,8 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797372000000,
-   "pnl": 21.600530285714342,
-   "done": false,
+   "pnl": 44.786958857142906,
+   "done": true,
    "ratio": 0.2,
    "loud": false
   },
@@ -1925,9 +1956,21 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797346800000,
-   "pnl": 48.73315567805953,
+   "pnl": 62.389715766262455,
    "done": false,
    "ratio": 1.98,
+   "loud": true
+  },
+  {
+   "id": "rejected|2026-12-16T01:01:36.070Z|ETHUSDT",
+   "time": "2026-12-16T01:01:36.070Z",
+   "symbol": "ETHUSDT",
+   "side": "short",
+   "source": "rejected",
+   "close": 1797433200000,
+   "pnl": -1.1802441176470588,
+   "done": false,
+   "ratio": 3.71,
    "loud": true
   },
   {
@@ -1937,10 +1980,22 @@
    "side": "short",
    "source": "rejected",
    "close": 1797418800000,
-   "pnl": 0.6581093904448315,
+   "pnl": -0.03876046128499022,
    "done": false,
    "ratio": 0.98,
    "loud": false
+  },
+  {
+   "id": "order|2026-12-16T10:01:48.905Z|ETHUSDT",
+   "time": "2026-12-16T10:01:48.905Z",
+   "symbol": "ETHUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1797433200000,
+   "pnl": -1.790110037174721,
+   "done": false,
+   "ratio": 3.71,
+   "loud": true
   }
  ]
 }
