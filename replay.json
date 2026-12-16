@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T00:02:24.002Z",
+ "updated": "2026-12-16T01:01:42.973Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1300,10 +1300,10 @@
    "entryTime": 1797372000000,
    "qty": 0.7857142857142857,
    "estimated": false,
-   "alt": 13.044101714285693,
+   "alt": 6.695530285714321,
    "outcome": "open",
-   "exit": 1380.4,
-   "exitTime": 1797379343080,
+   "exit": 1388.48,
+   "exitTime": 1797382901737,
    "done": false,
    "cancelled": "2026-12-15T06:45:55.432Z"
   },
@@ -1364,12 +1364,29 @@
    "entryTime": 1797346860003,
    "qty": 0.03858875413450937,
    "estimated": false,
-   "alt": 29.319153472987928,
+   "alt": 22.897984785005512,
    "outcome": "open",
-   "exit": 44282,
-   "exitTime": 1797379343621,
+   "exit": 44448.4,
+   "exitTime": 1797382902355,
    "done": false,
    "cancelled": "2026-12-15T15:01:00.003Z"
+  },
+  {
+   "id": "rejected|2026-12-16T01:01:36.070Z|ETHUSDT",
+   "time": "2026-12-16T01:01:36.070Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "below",
+   "level": 1360,
+   "stop": 1392,
+   "take": 1300,
+   "actual": 0,
+   "note": "理由与K线不符：ETH 7天最低是12-15 16:00的1351.34，不是1366；12-15 14:00已收1357.11跌破1360，下一根就收回1365、随后反弹到1412，1360在1351–1423区间内，属于0胜6负的区间内收破单，回测-0.07R也低于基准+0.",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
@@ -1873,7 +1890,7 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797372000000,
-   "pnl": 13.044101714285693,
+   "pnl": 6.695530285714321,
    "done": false,
    "ratio": 0.2,
    "loud": false
@@ -1885,7 +1902,7 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797346800000,
-   "pnl": 29.319153472987928,
+   "pnl": 22.897984785005512,
    "done": false,
    "ratio": 1.98,
    "loud": true
