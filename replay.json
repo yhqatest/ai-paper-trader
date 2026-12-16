@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T15:01:59.345Z",
+ "updated": "2026-12-16T15:46:41.334Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1367,9 +1367,28 @@
    "alt": 62.389715766262455,
    "outcome": "open",
    "exit": 43425,
-   "exitTime": 1797433316406,
+   "exitTime": 1797435998054,
    "done": false,
    "cancelled": "2026-12-15T15:01:00.003Z"
+  },
+  {
+   "id": "order|2026-12-15T22:32:11.268Z|SOLUSDT",
+   "time": "2026-12-15T22:32:11.268Z",
+   "symbol": "SOLUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "below",
+   "level": 54.4,
+   "stop": 55.55,
+   "take": 51.75,
+   "actual": 0,
+   "note": "BTC空单止盈后重排强弱：SOL 24小时-2.6%，明显比BTC（-4.7%）和ETH（-4.5%）强，按教训不空比BTC强的币；且23:00是急跌后的收破，追空滑点大。撤单，把名额留给BTC反抽被拒单。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-16T15:45:56.387Z"
   },
   {
    "id": "rejected|2026-12-16T01:01:36.070Z|ETHUSDT",
@@ -1391,7 +1410,7 @@
    "alt": -1.1802441176470588,
    "outcome": "open",
    "exit": 1337.61,
-   "exitTime": 1797433316877,
+   "exitTime": 1797435998750,
    "done": false
   },
   {
@@ -1414,7 +1433,7 @@
    "alt": -0.03876046128499022,
    "outcome": "open",
    "exit": 3633.6,
-   "exitTime": 1797433317448,
+   "exitTime": 1797435999734,
    "done": false
   },
   {
@@ -1438,7 +1457,7 @@
    "alt": -1.790110037174721,
    "outcome": "open",
    "exit": 1337.61,
-   "exitTime": 1797433318065,
+   "exitTime": 1797436000422,
    "done": false,
    "cancelled": "2026-12-16T15:00:50.135Z"
   }
@@ -1608,8 +1627,8 @@
    "side": "short",
    "source": "filled",
    "close": 1797375600000,
-   "pnl": null,
-   "done": false,
+   "pnl": 57.22866621300267,
+   "done": true,
    "ratio": 0.36,
    "loud": false
   },
