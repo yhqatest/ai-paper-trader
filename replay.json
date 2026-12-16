@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T15:46:41.334Z",
+ "updated": "2026-12-16T16:01:32.459Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1364,11 +1364,11 @@
    "entryTime": 1797346860003,
    "qty": 0.03858875413450937,
    "estimated": false,
-   "alt": 62.389715766262455,
-   "outcome": "open",
-   "exit": 43425,
-   "exitTime": 1797435998054,
-   "done": false,
+   "alt": 71.07218544652707,
+   "outcome": "take",
+   "exit": 43200,
+   "exitTime": 1797433320000,
+   "done": true,
    "cancelled": "2026-12-15T15:01:00.003Z"
   },
   {
@@ -1385,8 +1385,14 @@
    "take": 51.75,
    "actual": 0,
    "note": "BTC空单止盈后重排强弱：SOL 24小时-2.6%，明显比BTC（-4.7%）和ETH（-4.5%）强，按教训不空比BTC强的币；且23:00是急跌后的收破，追空滑点大。撤单，把名额留给BTC反抽被拒单。",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 53.638,
+   "entryTime": 1797436800000,
+   "qty": 17.46323529411765,
+   "estimated": false,
+   "alt": -1.1240316176470586,
+   "outcome": "open",
+   "exit": 53.638,
+   "exitTime": 1797436889164,
    "done": false,
    "cancelled": "2026-12-16T15:45:56.387Z"
   },
@@ -1407,10 +1413,10 @@
    "entryTime": 1797433200000,
    "qty": 0.7352941176470589,
    "estimated": false,
-   "alt": -1.1802441176470588,
+   "alt": 15.849167647058719,
    "outcome": "open",
-   "exit": 1337.61,
-   "exitTime": 1797435998750,
+   "exit": 1314.45,
+   "exitTime": 1797436889752,
    "done": false
   },
   {
@@ -1430,11 +1436,36 @@
    "entryTime": 1797418800000,
    "qty": 0.16474464579901152,
    "estimated": false,
-   "alt": -0.03876046128499022,
+   "alt": 4.590564085667219,
    "outcome": "open",
-   "exit": 3633.6,
-   "exitTime": 1797435999734,
+   "exit": 3605.5,
+   "exitTime": 1797436890346,
    "done": false
+  },
+  {
+   "id": "order|2026-12-16T08:01:35.779Z|XAUTUSDT",
+   "time": "2026-12-16T08:01:35.779Z",
+   "symbol": "XAUTUSDT",
+   "gold": true,
+   "kind": "cancelled",
+   "why": "triggered",
+   "side": "short",
+   "when": "below",
+   "level": 3625,
+   "stop": 3660,
+   "take": 3570,
+   "actual": 0,
+   "note": "止盈距离 35.8500 不到止损距离 54.1500 的 1.2 倍，赚亏比不够",
+   "entry": 3605.5,
+   "entryTime": 1797436844916,
+   "qty": 0.2482758620689655,
+   "estimated": false,
+   "alt": -1.074190344827586,
+   "outcome": "open",
+   "exit": 3605.5,
+   "exitTime": 1797436890697,
+   "done": false,
+   "cancelled": "2026-12-16T16:00:44.916Z"
   },
   {
    "id": "order|2026-12-16T10:01:48.905Z|ETHUSDT",
@@ -1454,10 +1485,10 @@
    "entryTime": 1797433250135,
    "qty": 1.1152416356877324,
    "estimated": false,
-   "alt": -1.790110037174721,
+   "alt": 24.038886245352998,
    "outcome": "open",
-   "exit": 1337.61,
-   "exitTime": 1797436000422,
+   "exit": 1314.45,
+   "exitTime": 1797436891330,
    "done": false,
    "cancelled": "2026-12-16T15:00:50.135Z"
   }
@@ -1975,9 +2006,21 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797346800000,
-   "pnl": 62.389715766262455,
-   "done": false,
+   "pnl": 71.07218544652707,
+   "done": true,
    "ratio": 1.98,
+   "loud": true
+  },
+  {
+   "id": "order|2026-12-15T22:32:11.268Z|SOLUSDT",
+   "time": "2026-12-15T22:32:11.268Z",
+   "symbol": "SOLUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1797436800000,
+   "pnl": -1.1240316176470586,
+   "done": false,
+   "ratio": 2.5,
    "loud": true
   },
   {
@@ -1987,7 +2030,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797433200000,
-   "pnl": -1.1802441176470588,
+   "pnl": 15.849167647058719,
    "done": false,
    "ratio": 3.71,
    "loud": true
@@ -1999,9 +2042,21 @@
    "side": "short",
    "source": "rejected",
    "close": 1797418800000,
-   "pnl": -0.03876046128499022,
+   "pnl": 4.590564085667219,
    "done": false,
    "ratio": 0.98,
+   "loud": false
+  },
+  {
+   "id": "order|2026-12-16T08:01:35.779Z|XAUTUSDT",
+   "time": "2026-12-16T08:01:35.779Z",
+   "symbol": "XAUTUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1797436800000,
+   "pnl": -1.074190344827586,
+   "done": false,
+   "ratio": 1.19,
    "loud": false
   },
   {
@@ -2011,7 +2066,7 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797433200000,
-   "pnl": -1.790110037174721,
+   "pnl": 24.038886245352998,
    "done": false,
    "ratio": 3.71,
    "loud": true
