@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-16T13:01:00.097Z",
-  "market_data_at": "2026-12-16T13:30:37.154Z",
+  "last_decision_at": "2026-12-16T13:45:51.704Z",
+  "market_data_at": "2026-12-16T13:46:00.925Z",
   "market_source": "Bitget public API",
-  "workflow_run": "49808237863",
-  "checked_at": "2026-12-16T13:30:37.334Z",
-  "ai_ran": false,
-  "wake_reason": "不用叫醒 AI：这个小时已经看过，之后没有成交、止损止盈、新闻或接近挂单的情况"
+  "workflow_run": "49811143534",
+  "checked_at": "2026-12-16T13:46:01.102Z",
+  "ai_ran": true,
+  "wake_reason": "XAUTUSDT 现价 3624.05 离挂单触发价 3625 不到 0.5 倍小时波幅"
 }
