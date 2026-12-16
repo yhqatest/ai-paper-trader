@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T10:01:56.684Z",
+ "updated": "2026-12-16T11:01:19.363Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1300,10 +1300,10 @@
    "entryTime": 1797372000000,
    "qty": 0.7857142857142857,
    "estimated": false,
-   "alt": 22.50410171428584,
+   "alt": 23.439101714285705,
    "outcome": "open",
-   "exit": 1368.36,
-   "exitTime": 1797415315102,
+   "exit": 1367.17,
+   "exitTime": 1797418878046,
    "done": false,
    "cancelled": "2026-12-15T06:45:55.432Z"
   },
@@ -1364,10 +1364,10 @@
    "entryTime": 1797346860003,
    "qty": 0.03858875413450937,
    "estimated": false,
-   "alt": 47.96138059536935,
+   "alt": 51.125658434399114,
    "outcome": "open",
-   "exit": 43798.9,
-   "exitTime": 1797415315712,
+   "exit": 43716.9,
+   "exitTime": 1797418878443,
    "done": false,
    "cancelled": "2026-12-15T15:01:00.003Z"
   },
@@ -1401,8 +1401,14 @@
    "take": 3595,
    "actual": 0,
    "note": "XAUT真实7天最低是12-11的3628.58，3642在3628–3712区间内，属于教训里0胜6负的区间内收破单；12-15 00:00–07:00已多次收在3647–3650附近，08:00放量收回3665，同一想法刚亏过-4.22。止损3673贴着现价3669和3660",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 3637.73,
+   "entryTime": 1797418800000,
+   "qty": 0.16474464579901152,
+   "estimated": false,
+   "alt": -0.7191558484349257,
+   "outcome": "open",
+   "exit": 3637.73,
+   "exitTime": 1797418878817,
    "done": false
   }
  ],
@@ -1907,7 +1913,7 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797372000000,
-   "pnl": 22.50410171428584,
+   "pnl": 23.439101714285705,
    "done": false,
    "ratio": 0.2,
    "loud": false
@@ -1919,10 +1925,22 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797346800000,
-   "pnl": 47.96138059536935,
+   "pnl": 51.125658434399114,
    "done": false,
    "ratio": 1.98,
    "loud": true
+  },
+  {
+   "id": "rejected|2026-12-16T07:01:38.481Z|XAUTUSDT",
+   "time": "2026-12-16T07:01:38.481Z",
+   "symbol": "XAUTUSDT",
+   "side": "short",
+   "source": "rejected",
+   "close": 1797418800000,
+   "pnl": -0.7191558484349257,
+   "done": false,
+   "ratio": 0.98,
+   "loud": false
   }
  ]
 }
