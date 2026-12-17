@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T01:02:02.759Z",
+ "updated": "2026-12-17T01:45:59.536Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1392,7 +1392,7 @@
    "alt": -14.867597794117632,
    "outcome": "open",
    "exit": 54.425,
-   "exitTime": 1797469320256,
+   "exitTime": 1797471957729,
    "done": false,
    "cancelled": "2026-12-16T15:45:56.387Z"
   },
@@ -1416,7 +1416,7 @@
    "alt": -24.99642058823537,
    "outcome": "open",
    "exit": 1370,
-   "exitTime": 1797469320739,
+   "exitTime": 1797471958258,
    "done": false
   },
   {
@@ -1439,7 +1439,7 @@
    "alt": -1.411083360790744,
    "outcome": "open",
    "exit": 3641.93,
-   "exitTime": 1797469321272,
+   "exitTime": 1797471958771,
    "done": false
   },
   {
@@ -1491,6 +1491,26 @@
    "exitTime": 1797467700000,
    "done": true,
    "cancelled": "2026-12-16T15:00:50.135Z"
+  },
+  {
+   "id": "order|2026-12-16T22:39:03.965Z|ETHUSDT",
+   "time": "2026-12-16T22:39:03.965Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "reject",
+   "zone": 1355,
+   "level": 1345,
+   "stop": 1400,
+   "take": 1260,
+   "actual": 0,
+   "note": "ETH 09:00冲到1398.7，已越过19:00–21:00高点1380–1382，离止损1400只差1，若再回落收破1345成交，止损会贴在新高下方、结构失效；且ETH 4小时+3.3%比BTC（+2.9%）还强，按教训比BTC强的币不空，撤单。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-17T01:45:39.370Z"
   }
  ],
  "volumeX": 1.5,
