@@ -1,33 +1,33 @@
-<!-- updated 2026-12-17T00:01:44.638Z -->
+<!-- updated 2026-12-17T06:01:56.930Z -->
 ## 黄金
-- Kitco 在 16 日美股收盘后（约 17 日 06:00，UTC+8）报道：现货金约 3,659 美元，当日跌 1.2%。盘中最低约 3,616，后来收回一部分，比上期写的 3,631 略高。美元指数站上 106，接近今年最高。偏空。
-- 同一篇报道说，美债收益率继续上升：10 年期约 4.90%（上期 4.87%），2 年期在 4.70% 以上（上期 4.65%）。市场仍认为美联储 1 月再加息 25 个基点的概率约 80%。美联储副主席鲍曼说，1 月怎么做要看之后的数据。偏空。
-- 地缘政治：同一篇报道说，有消息称霍尔木兹海峡发生油轮事件，原油涨了 3% 以上。这是伊朗方面的说法，还没有得到独立证实，我也没有搜到其他来源。这件事对黄金有避险支撑，但油价上涨又会加强加息预期，两边作用相反，影响有限。
-- 央行购金：无新消息。
+- 亚洲盘（17 日 09:43 起，UTC+8）：Investing.com 报道，现货金在 16 日跌 1.8% 到 12 月 2 日以来最低后，反弹 0.4% 到约 3,672。FXStreet 在 17 日上午说，金价又向 3,700 靠近，盘中约 3,681，21 日均线 3,671 是第一道支撑。它的看法仍是"反弹就卖"。美元在 21 个月高位附近，美债 10 年期约 4.94%，2 年期约 4.74%，都比上期高。市场认为美联储 1 月再加息的概率约 80%。整体偏空，反弹力度有限。
+- 央行：澳洲联储 15 日（UTC+8）透露，从 9 月底起卖出约 36 吨黄金，接近持仓的一半，均价约 4,140 美元。以后不排除再买或再卖，但它说这次卖出不代表它看空金价。这是上期漏掉的旧消息，主要影响市场情绪，偏空。
+- 地缘政治（霍尔木兹海峡油轮事件）：无新消息，仍未得到证实。
 
 ## 比特币和加密
-- CoinGlass 截至 17 日 07:54（UTC+8）：BTC 约 43,935，24 小时跌 0.8%，区间 42,489–45,227。从低点反弹了约 1,400 美元，又回到 43,000 上方。24 小时爆仓 2.28 亿美元，其中多单占 69%。持仓量 355 亿美元，24 小时增加 4.3%。资金费率 0.0065%。反弹的同时持仓在增加，说明有新空单入场，也可能有人在抄底。方向中性偏空。
-- 现货 ETF：最新确认的是 15 日的数据，已经写在上期。16 日的数据还没有看到。恐惧贪婪指数在 16 日降到 4，属于极度恐惧。
-- 黑客：16 日，Initia 链的 MoveVM 漏洞被利用，被盗约 350 万 USDC，网络暂停。这是它 10 月以来第三次被攻击。规模小，对大盘影响不大。
-- 交易所、稳定币、监管：无新消息。
+- CoinGlass 截至 17 日 13:57（UTC+8）：BTC 约 45,076，24 小时涨 0.7%，区间 42,489–45,369。比上期又涨了约 1,100 美元，已经进入上期提示的 44,500–45,200 空点区间。24 小时爆仓 2.91 亿美元，多单占 54%。上期多单占 69%，说明这段反弹里空单爆仓变多了。持仓量 360 亿美元，24 小时增加 4.8%。资金费率 0.0078%，略升。
+- 现货 ETF：16 日的数据各家说法不一致。Bloomingbit 说净流出 2.816 亿美元，是连续第 5 个交易日流出。另一家来源只统计到 GBTC 流出 2,290 万美元，IBIT 那一栏还空着。以最终数据为准，方向偏空。
+- 链上：CryptoQuant 数据显示，12 月 9–15 日交易所净流出 46,601 枚 BTC，是一年来最多，说明短期卖压在减轻。QCP 认为，现在的反弹要有现货买盘接着才可信。
+- 交易所、稳定币、监管、黑客：无新消息。
 
 ## 接下来 24 小时
 - 17 日 20:00：英国央行利率决议，预期从 4.00% 加到 4.25%。
 - 17 日 21:15：欧洲央行利率决议，预期从 2.65% 加到 2.90%。21:45 拉加德召开记者会。
-- 17 日 21:30：美国初请失业金，前值 19.3 万。同一时间还有费城联储制造业指数、11 月新屋开工（预期 126 万）和营建许可（预期 132 万）。
-- 日本央行 17–18 日开会，预期加到 1.50%，是 31 年来最高。决议在 18 日中午前后公布，略超出 24 小时窗口。
+- 17 日 21:30：美国初请失业金（前值 19.3 万）、费城联储制造业指数、11 月新屋开工和营建许可。
+- 18 日中午前后：日本央行决议，市场几乎全部押注加到 1.50%。日元在 162 附近，市场担心日本出手干预汇率。
 
 ## 对交易的提示
-- 17 日 19:30–22:30 英国央行、欧洲央行和美国数据集中公布，美元和黄金可能来回大幅波动。这段时间不要新开仓，等 22:00 以后的小时线收出来再说。
-- BTC 刚从 42,500 反弹，持仓在增加，情绪处于极度恐惧，短线可能继续挤空。可以等反弹到 44,500–45,200 一带再找空点，不要在低位追空。
+- 17 日 19:30–22:30 不要新开仓，等 22:00 以后的小时线收出来再说。18 日 11:00–13:00 日本央行决议前后，日元和美元可能突然大幅波动，黄金和 BTC 都会受影响。
+- BTC 已经反弹到 45,000 一带的空点区间，但持仓还在增加，空单也在爆仓。最好等小时线在 45,400 下方收出明显的回落信号再做空，不要在挤空的时候直接对着做。
 
 ## 来源
 - https://www.coinglass.com/currencies/BTC
-- https://www.kitco.com/news/article/2026-12-16/gold-and-silver-prices-decline-us-dollar-tests-yearly-highs-wall-street
-- https://www.goldprice.com/gold-price-today
-- https://www.tokenpost.com/news/investing/76362
-- https://bbntimes.com/financial/bitcoin-price-today-btc-slides-toward-42-500-as-etf-outflows-near-780-million-and-liquidations-top-480-million
-- https://cryptoticker.io/en/initia-hack-movevm-flaw-3-5-million-usdc/
-- https://stockhub.kr/en/insights/macro-weekly-20261214
-- https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm
-- https://www.nationthailand.com/news/world/40074498
+- https://investing.com/news/commodities-news/gold-edges-higher-but-stronger-dollar-and-fed-hike-bets-limit-upside-5091443
+- https://www.fxstreet.com/analysis/gold-price-forecast-xau-usd-remains-a-sell-on-bounce-trade-202612170314
+- https://www.rba.gov.au/speeches/2026/sp-ag-2026-12-15.html
+- https://www.aljazeera.com/news/2026/12/16/why-has-australia-sold-half-of-its-gold-reserves
+- https://en.bloomingbit.io/feed/news/126785
+- https://www.livebitcoinnews.com/us-spot-bitcoin-etfs-22-9m-outflow-gbtc-dec-16/
+- https://au.finance.yahoo.com/news/chain-bitcoin-rebounds-towards-us-022600650.html
+- https://www.fxstreet.com/news/japanese-yen-strengthens-as-intervention-fears-persist-ahead-of-boj-rate-decision-202612170249
+- https://longbridge.com/en/news/308988626

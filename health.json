@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-17T05:45:46.601Z",
-  "market_data_at": "2026-12-17T05:45:55.588Z",
+  "last_decision_at": "2026-12-17T06:02:14.380Z",
+  "market_data_at": "2026-12-17T06:02:24.689Z",
   "market_source": "Bitget public API",
-  "workflow_run": "49986204643",
-  "checked_at": "2026-12-17T05:45:55.797Z",
+  "workflow_run": "49988245040",
+  "checked_at": "2026-12-17T06:02:24.958Z",
   "ai_ran": true,
-  "wake_reason": "BTCUSDT 现价 45007 离挂单冲高/下探区 45000 不到 0.5 倍小时波幅"
+  "wake_reason": "新的小时线收盘"
 }
