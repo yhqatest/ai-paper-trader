@@ -1,35 +1,35 @@
-<!-- updated 2026-12-17T12:01:58.007Z -->
+<!-- updated 2026-12-17T18:01:40.942Z -->
+Got the BoE, ECB, US claims, gold, Hormuz and BTC data; writing the brief now.
+
 ## 黄金
-- 17 日 17:03（UTC+8）前后：现货金从 16 日的低点反弹 0.6%，到约 3,680。2 月期货约 3,699。美元从 21 个月高位稍微回落，是这次反弹的主要原因。但美联储 1 月再加息的概率仍约 83%。美联储副主席鲍曼 16 日说"压低通胀仍是首要任务"。3,700 是阻力，整体还是偏空。
-- 霍尔木兹海峡：上期说未证实的油轮事件，现在已经证实，而且在升级。英国《金融时报》和路透 17 日报道：13 到 16 日，至少 9 艘船遭袭，16 日又有两艘油轮被无人机击中，袭击已经扩大到伊拉克海域和亚丁湾。16 日布伦特油价涨 3.6% 到 86.18。避险需求和油价带来的通胀预期对金价偏多，但通胀预期也会推高加息预期，所以两边会互相抵消一部分。
+- Kitco 17 日约 21:30（UTC+8）：美国初请失业金降到 18.1 万，低于预期的 19.5 万，前值上修到 19.5 万。数据发布时现货金约 3,682，基本没动。初请偏少会推高加息预期，对金价偏空。不过至少 17 个州的失业金系统受到网络攻击，这个数字可能偏低。费城联储指数降到 2.3。
+- 17 日 20:00 英国央行意外按兵不动，利率留在 4.00%，投票 5 比 4，市场原先给加息的概率超过 80%，英镑下跌。21:15 欧洲央行如期加息到 2.75%，是今年第三次。拉加德说以后不承诺任何路径，欧元回到 1.07 上方。美元走软对金价有支撑。Kitco 报价页显示，到 18 日凌晨约 01:42（UTC+8），现货金约 3,700.6，日内涨约 1.2%，正在测试上期说的 3,700 阻力。
+- 霍尔木兹继续升级。17 日的报道说：伊朗革命卫队称海峡里有 4 艘油轮起火，并宣布对海峡进入"新阶段管理"，这一说法还没有独立证实。16 日阿联酋富查伊拉附近也有 3 艘油轮被无人机击中。布伦特油价升到约 88。高盛把 12 月布伦特油价预测从 90 上调到 105。避险需求对金价偏多。
 
 ## 比特币和加密
-- CoinGlass 截至 17 日 19:56（UTC+8）：BTC 约 45,731，24 小时涨 4.0%，最高 45,850，已经突破上期说的 44,500–45,200 空点区间。24 小时爆仓 2.61 亿美元，空单占 56%（上期多单占 54%）。持仓 366.5 亿美元，24 小时增加约 6%。资金费率 0.0064%，仍低于基准。今天上午 9:30–9:50（UTC+8）前后，1 小时内有约 4,700 万美元空单被爆，是 7 天来最多。ETH 和 SOL 也有空单爆仓。
-- 现货 ETF：16 日的数据已经确定，净流出 2.816 亿美元，是连续第 5 个交易日流出。FBTC 流出 1.379 亿，IBIT 流出 1.208 亿，没有一只基金净流入。5 天合计流出约 10.6 亿美元，方向偏空。也就是说，这次上涨主要是空单回补，不是现货在买。
+- CoinGlass 截至 18 日 01:56（UTC+8）：BTC 约 46,229，24 小时涨 8.1%，区间 42,489–46,388。24 小时爆仓 2.24 亿美元，其中空单 1.92 亿，约占 86%。持仓 367.9 亿美元，24 小时增加 6%。资金费率 0.0043%，比上期更低。据 Bitcoin Magazine，17 日 22:35（UTC+8）美股开盘时 BTC 先回落到约 45,095，22:54 冲上 46,223，站上了 46,000。
+- 现货 ETF：17 日的数据还没出，16 日是连续第 5 天净流出，合计约 10.6 亿美元。所以这次上涨仍然主要是空单回补。
 - 交易所、稳定币、监管、黑客：无新消息。
 
 ## 接下来 24 小时
-- 17 日 20:00：英国央行利率决议，预期从 4.00% 加到 4.25%，可能只差一票。截稿时结果还没出。
-- 17 日 21:15：欧洲央行利率决议。21:45 拉加德召开记者会。
-- 17 日 21:30：美国初请失业金、费城联储制造业指数、新屋开工。
 - 18 日 07:30：日本 11 月核心 CPI。
-- 18 日约 11:00 前后（各家时间不一，日本央行官方写"待定"）：日本央行决议，预期从 1.25% 加到 1.50%。14:30 植田和男召开记者会。
+- 18 日约 11:00（日本央行官方时间写"待定"，有一个来源写 03:00 UTC，也就是 11:00 UTC+8）：日本央行决议。路透调查的 70 位经济学家全部预期从 1.25% 加到 1.50%。14:30 植田和男召开记者会。
 - 18 日 23:00：美国密歇根大学消费者信心终值。
 
 ## 对交易的提示
-- BTC 在挤空中突破了 45,200，而且持仓还在增加，现在不要逆势追空。等小时线收回 45,200 下方再考虑做空。如果继续上涨，46,000 附近的空单还可能被继续爆仓。
-- 17 日 19:30–22:30 和 18 日 10:30–15:00 不要新开仓。日本央行加息加上日元干预的风险，可能同时让黄金和 BTC 大幅波动。霍尔木兹的消息随时可能让金价和油价突然跳涨。
+- BTC 已经站上 46,000，持仓还在增加，空单仍在被爆。不要追空。等小时线收回 45,200 下方再考虑做空。资金费率很低，说明市场还是偏空，可能继续挤空。
+- 18 日 10:30–15:00 不要新开仓，日本央行决议和记者会期间日元、黄金、BTC 都可能大幅波动。黄金在 3,700 阻力位附近，霍尔木兹的消息可能让金价突然跳涨，做空黄金要小心。
 
 ## 来源
 - https://www.coinglass.com/currencies/BTC
-- https://baltimorechronicle.com/finances/gold-price-today-december-17-2026-bullion-rebounds-as-us-dollar-retreats-from-21-month-high/
-- https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-17-110904457.html
-- https://en.sedaily.com/world/2026/12/17/iran-steps-up-hormuz-attacks-hitting-at-least-9-ships-in
-- https://www.iranintl.com/en/202612174575
-- https://www.tokenpost.com/news/investing/77280
-- https://financefeeds.com/crypto-etfs-record-291-million-in-outflows-as-bitcoin-funds-lose-over-1-billion-in-five-sessions/
-- https://www.kucoin.com/news/flash/bitcoin-short-liquidations-surge-to-7-day-high-amid-price-rebound
-- https://liqwall.com/news/2026-12-17
-- https://investinglive.com/central-banks/bank-of-england-preview-a-rise-to-4-25-is-favoured-but-it-could-come-down-to-one-vote/
-- https://tiomarkets.com/article/boj-interest-rate-decision-december-2026-preview
-- https://www.fxbrokertrust.com/insights/economic-calendar-us-nov-ppi-boe-ecb-and-boj-rate-decisions
+- https://bitcoinmagazine.com/news/ecb-raises-rates-and-bank-of-england
+- https://www.kucoin.com/news/flash/bank-of-england-holds-rates-at-4-in-5-4-vote-defying-market-expectations
+- https://www.euronews.com/2026/12/17/lagarde-defends-ecb-rate-hike-but-warns-of-cloud-of-uncertainty
+- http://www.kitco.com/news/article/2026-12-17/gold-price-nears-3700oz-after-us-weekly-jobless-claims-fall-181k
+- https://www.kitco.com/price/precious-metals
+- https://mlq.ai/news/us-jobless-claims-fall-to-181000-again-as-philly-fed-index-slips-to-23/
+- https://www.cnbc.com/2026/12/17/oil-price-today-wti-brent-hormuz.html
+- https://sundayguardianlive.com/world/brent-crude-oil-price-today-17-december-2026-brent-crude-nears-88-after-fresh-tanker-attacks-in-the-strait-of-hormuz-will-prices-cross-100-per-barrel-check-goldman-sachs-latest-forecast-337370/
+- https://www.cryptotimes.io/2026/12/17/bitcoin-and-ether-etfs-shed-294m-as-fidelity-leads-fund-outflows/
+- https://admiralmarkets.com/analytics/traders-blog/boj-rate-decision-december-2026-preview
+- https://forexfundamentals.com/economic-calendar/boj/2026-12-18
