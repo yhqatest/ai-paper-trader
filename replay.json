@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T23:48:07.452Z",
+ "updated": "2026-12-18T00:02:02.869Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1682,6 +1682,18 @@
    "done": true,
    "ratio": 0.36,
    "loud": false
+  },
+  {
+   "id": "fill|2026-12-18T00:01:39.867Z|BTCUSDT",
+   "time": "2026-12-18T00:01:39.867Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1797552000000,
+   "pnl": null,
+   "done": false,
+   "ratio": 2.47,
+   "loud": true
   },
   {
    "id": "order|2026-12-02T08:02:02.965Z|BTCUSDT",
