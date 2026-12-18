@@ -1,30 +1,35 @@
-<!-- updated 2026-12-18T06:01:50.729Z -->
+<!-- updated 2026-12-18T12:01:43.172Z -->
 ## 黄金
-- Kitco 报价，18 日 13:59（UTC+8）：现货金约 3,671，日内跌约 0.6%，区间 3,669–3,713。上期说的 3,700 没有站稳，金价已经跌回日内低点附近。FinScans 18 日的相关标题说，市场押注美联储继续加息，美元因此走强，金价在 3,700 附近上不去。偏空。
-- 日本央行 18 日中午前后加息 25 个基点到 1.50%，是 31 年来的最高，投票 7 比 2，和预期一样（Nikkei、Japan Times 18 日报道）。日元反应不大，美元兑日元在 161.0–161.3 附近，美元没有因此转弱，对金价基本是中性。
-- 霍尔木兹继续升级（FinScans 18 日）：24 小时内至少 8 艘油轮被伊朗袭击，伊朗革命卫队宣布对海峡进入"新阶段管理"。布伦特在 18 日 09:45（UTC+8）约 89.5，本周涨幅超过 5%。避险需求托着金价，但通胀预期也在升，会强化加息预期，两头的作用还在。
+- Kitco 报价，18 日 19:58（UTC+8）：现货金约 3,649，日内跌 1.21%，区间 3,643–3,713。上期写稿时是 3,671，之后继续往下走，现在贴近日内低点。下面一个支撑是周三的两周低点 3,621（Mining.com）。偏空。
+- CNBC，18 日 10:47（UTC+8）：黄金要连跌第二周。CME FedWatch 显示，市场认为 1 月加息的概率是 84%。克利夫兰联储主席 Hammack 17 日说还会继续加息，Danske 的报道说她指的是 2027 年还要加几次。美国初请失业金人数接近 57 年来的最低，市场预计 12 月非农会反弹。偏空。
+- 霍尔木兹：伊朗军方 17 日说又有 3 艘油轮触雷起火，美联社没有核实到。The National 18 日报道，油价周五回落，但本周仍涨超 5%。这一条托着金价，但上期以来没有新的升级。
+- 日本央行：植田记者会没有给出 2027 年加息节奏的线索。记者会后日元回吐涨幅，18 日 17:04（UTC+8）美元兑日元约 161.4（FXStreet）。美元没有转弱，对金价中性偏空。
 
 ## 比特币和加密
-- CoinGlass，18 日 13:57（UTC+8）：BTC 约 44,745，24 小时跌 0.7%，和上期 07:55 的 44,780 差不多，仍在 45,200 下方。24 小时爆仓 2.02 亿美元，多空各占一半左右（上期空单占 69%）。持仓 353 亿美元，24 小时减少约 1.9%，资金费率 0.0045%。挤空基本结束，资金在离场。
-- 现货 ETF：17 日的数据还没有查到。已知的是连续 5 天净流出，从 10 日起累计约 10.6 亿美元（16 日流出 2.82 亿）。
-- 交易所、稳定币、黑客、监管：无新消息。
+- CoinGlass，18 日 19:55（UTC+8）：BTC 约 44,508，24 小时跌 2.6%，比上期的 44,745 低。24 小时爆仓 1.89 亿美元，多单占 56%。持仓 353.5 亿美元，24 小时减少 3.5%（同一页面另一处写的是 0.9%，两个数不一致）。资金费率 0.0038%。持仓在减少、多单在被清，偏空。
+- 现货 ETF：17 日净流出 8,940 万美元，已经连续 6 天流出，累计约 11.5 亿美元。流出最多的是 GBTC，约 6,200 万。以太坊 ETF 同一天净流入 4,920 万（Farside 和 SoSoValue 的数据，18 日报道）。
+- 交易所、稳定币、黑客、监管：上期以来无新消息。
 
 ## 接下来 24 小时
-- 18 日 14:30（UTC+8，沿用上期时间）：植田和男记者会。如果他暗示 2 月再加息，日元会走强、美元会走弱；如果他不给方向，日元可能继续跌向 164。
-- 18 日 23:00：美国密歇根大学 12 月消费者信心终值（初值 55.7）和通胀预期，同时公布 11 月领先指标。
-- 19 日 05:00 美股收盘：季度期货和期权同时到期，标普 500 同时调整权重，收盘前后波动可能放大。之后是周末，流动性下降。
+- 18 日 23:00：美国密歇根大学 12 月消费者信心终值（初值 55.7）和 1 年期通胀预期。如果通胀预期上升，会强化 1 月加息的押注，金价和 BTC 都会受压。
+- 18 日（UTC+8 时间没有查到）：美联储副主席鲍曼在小石城参加讨论会。
+- 19 日 05:00 美股收盘：季度期货和期权同时到期，标普和纳指同时调整权重。之后是周末，流动性下降。
+- 下周（23 日前后）公布 PCE，不在这 24 小时内。
 
 ## 对交易的提示
-- 14:30–15:30 植田记者会期间，BTC 和黄金都不要新开仓。23:00 前后也要小心。BTC 的小时线收在 45,200 下方、持仓还在减少，做空的思路不变，但周五美股收盘前后的波动可能扫到止损。
-- 黄金跌回 3,670 附近，但霍尔木兹随时可能出新的升级消息，金价可能跳涨，做空要设紧止损，不要追空。
+- 22:30–23:30 是密歇根数据前后，BTC 和黄金都先不要开新仓。周五美股收盘前后（19 日 04:00–05:30）波动可能放大，止损不要放得太近，以免被扫掉。
+- BTC 和黄金现在都在顺着做空的方向走，但黄金已经跌到日内低点、离 3,621 不远，霍尔木兹随时可能有新消息让金价跳涨，不要在低位追空。BTC 跌破 44,000 之前，也不要追着加空。
 
 ## 来源
 - https://www.kitco.com/price/precious-metals
 - https://www.coinglass.com/currencies/BTC
-- https://asia.nikkei.com/economy/bank-of-japan/boj-raises-rates-to-1.5-most-hikes-in-a-single-year-since-1989
-- https://www.japantimes.co.jp/business/2026/12/18/economy/boj-raises-rates/
-- https://www.fxstreet.com/news/japanese-yen-faces-pressure-against-us-dollar-as-boj-raises-rates-by-25-bps-to-15-202612180300
-- https://finscans.com/news/2026/12/18/oil-prices-rally-over-5-this-week-as-iran-escalates-tanker
-- https://piqmarkets.com/story/brent-and-wti-on-track-for-5-weekly-gains-after-hormuz-tanker-attacks
-- https://financefeeds.com/crypto-etfs-record-291-million-in-outflows-as-bitcoin-funds-lose-over-1-billion-in-five-sessions/
-- https://stockhub.kr/en/insights/macro-weekly-20261214
+- https://www.cnbc.com/2026/12/18/gold-price-today-federal-reserve-metals.html
+- https://www.mining.com/web/gold-price-dips-to-two-week-low-as-dollar-yields-rise-fed-hike-concerns-loom/
+- https://thenationalnews.com/business/energy/2026/12/18/oil-prices-on-pace-for-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks
+- https://gulfnews.com/world/mena/us-iran-tensions-strait-of-hormuz-tensions-rise-as-tanker-attacks-fuel-regional-concerns-1.500788071
+- https://ebc.com/forex/japanese-yen-boj-rate-hike-reaction
+- https://financefeeds.com/crypto-etfs-record-34-million-in-outflows-as-bitcoin-funds-extend-losing-streak-to-six-days/
+- https://thecryptobasic.com/2026/12/18/bitcoin-etfs-lose-1-15-billion-in-six-trading-days-as-ethereum-etfs-attract-49-million/
+- https://tmgm.com/eng/analysis/market-news/article/euro-rebounds-against-us-dollar-as-risk-sentiment-improves-danske-bank-202612180823
+- https://www.federalreserve.gov/newsevents/calendar.htm
+- https://www.stocktitan.net/articles/quadruple-witching-december-2026
