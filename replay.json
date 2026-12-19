@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T17:01:02.665Z",
+ "updated": "2026-12-19T18:02:23.863Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1595,6 +1595,44 @@
    "outcome": "none",
    "alt": 0,
    "done": true
+  },
+  {
+   "id": "order|2026-12-19T07:03:14.164Z|BTCUSDT",
+   "time": "2026-12-19T07:03:14.164Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "reject",
+   "zone": 48000,
+   "level": 47600,
+   "stop": 49300,
+   "take": 45000,
+   "actual": 0,
+   "note": "01:00放量（314）跌到46580收46841，跌破47033–47476横盘下沿，48000冲高区已离现价3.2倍小时波幅，按规则撤单，改挂横盘下沿回抽被拒空单。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-19T18:01:37.875Z"
+  },
+  {
+   "id": "rejected|2026-12-19T18:02:16.789Z|BTCUSDT",
+   "time": "2026-12-19T18:02:16.789Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "reject",
+   "zone": 47250,
+   "level": 47000,
+   "stop": 47900,
+   "take": 45500,
+   "actual": 0,
+   "note": "复盘教训明确：BTC离3天低点>5%（现约+6.6%~10%）且低点逐级抬高（43831→45465）时，被拒单只挂区间上沿/日线阻力48000–48740，不挂中间旧支撑；47250是47033–47476横盘中部，01:00跌破只收46841（离下沿不到0.5倍波幅、量314",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
