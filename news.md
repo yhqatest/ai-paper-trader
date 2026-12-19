@@ -1,29 +1,27 @@
-<!-- updated 2026-12-18T18:01:54.916Z -->
+<!-- updated 2026-12-19T00:01:33.309Z -->
 ## 黄金
-- Kitco 报价，19 日 01:58（UTC+8）：现货金约 3,655，日内跌 1.06%，区间 3,627–3,713。上期写稿时是 3,649。美盘一度跌到 3,627，离周三的两周低点 3,621 只差 6 美元，之后小幅反弹。偏空，但在支撑位附近。
-- 密歇根大学 12 月消费者信心终值，18 日 23:00（UTC+8）公布：56.4，初值 55.7，是 10 个月来最高，比预期好。1 年期通胀预期 3.5%，和初值一样，11 月是 3.7%。长期通胀预期从 3.3% 降到 3.2%。通胀预期没有上升，所以没有给 1 月加息的押注再加码；信心数据好，又稍微偏鹰。对金价的净影响中性。
-- FinScans，18 日：美元从 21 个月高点回落，原因是 AI 股票带头上涨。市场认为 1 月加息 25 个基点的概率仍在 80% 以上。黄金要连跌第二周。总体偏空。
-- 霍尔木兹：上期以来无新消息。
+- Kitco，19 日 06:00（UTC+8），周五收盘：现货金 3,656.9，日内跌 0.99%，区间 3,627–3,713。上期写稿时是 3,655，基本没动。全周跌约 2.5%，连跌第二周。周末休市，下一次开盘是 22 日周一早上。偏空。
+- CNBC，18 日（UTC+8）：美元正走向三年多来最长的连涨。Hammack 说预计还会加息，Goolsbee 说他最关心的是高通胀。CME FedWatch 显示 1 月加息的概率在 85%–87% 之间，一天前约 80%。英国央行意外按兵不动，欧央行加息。偏空。
+- 央行购金：没有查到新数据。霍尔木兹：上期以来无新消息。
 
 ## 比特币和加密
-- CoinGlass，19 日 01:55（UTC+8）：BTC 约 45,697，24 小时跌 1.16%，比上期的 44,508 高了约 1,200。24 小时爆仓 2.26 亿美元，其中多单 1.25 亿、空单 1.01 亿。持仓 357.4 亿美元，24 小时减少 2.87%（同一页面另一处写的是 1.73%）。资金费率 0.0039%。e27 18 日的报道说，这次反弹是跟着芯片和 AI 股票上涨的，属于反抽，下跌趋势没有改变。
-- 现货 ETF：18 日的流向我没有查到可靠的数据，需要等 Farside 更新。到 17 日为止，已经连续 6 天净流出。
+- CoinGlass，19 日 07:56（UTC+8）：BTC 约 45,760，24 小时涨 2.08%，区间 43,780–46,205，比上期的 45,697 基本持平。24 小时爆仓 1.96 亿美元，其中空单 1.13 亿，多于多单的 0.83 亿。持仓 354.5 亿美元，同一页面一处写涨 0.58%，另一处写跌 1.47%，互相矛盾。资金费率 0.0069%，偏低。
+- 雅虎财经，18 日 22:59（UTC+8）：BTC 一度跌回 45,000 以下，把周四涨幅回吐了一半左右。Fundstrat 认为周四的反弹主要是弱势代币的空头回补；历史上类似的反弹之后，BTC 30 天的中位数是跌 3.1%。Strategy（MSTR）融资吃紧，股价跌约 4%。偏空。
+- 现货 ETF：Farside 初步数据显示，11 月 30 日到 17 日累计净流出 11 亿美元。18 日单日的流向仍然没有查到可靠数据。
 - 交易所、稳定币、黑客、监管：上期以来无新消息。
 
 ## 接下来 24 小时
-- 19 日 05:00 美股收盘：季度期货和期权同时到期，标普和纳指同时调整权重。
-- 19 日是周六，没有重要数据。周末流动性低。
-- 下周 23 日公布 PCE，不在这 24 小时内。
+- 19 日周六、20 日周日没有重要数据。黄金和美股都休市。
+- 本周（14–20 日）代币解锁约 7,400 万美元，分散在 18 个项目里，没有单个大额解锁。
 
 ## 对交易的提示
-- 04:00–05:30 是美股收盘和到期前后，BTC 跟美股走得很紧，可能来回扫止损。这段时间先不要开新仓，止损不要放得太近。周末流动性低，插针的风险更大。
-- BTC 从 44,500 反抽到 45,700，是跟着股票涨的，持仓还在减少，可以等反弹到阻力位再做空，不要追空。黄金贴着 3,621–3,627 的支撑，跌破之前不要在低位追空；霍尔木兹一有新消息，金价随时可能跳涨。
+- 周末加密流动性低，又没有美股带方向，BTC 在 46,200 附近的阻力位容易插针。可以等反弹到阻力位、整点收线确认后再做空，止损不要放得太近。
+- 黄金周末不交易。22 日周一开盘可能跳空，要提防周末出现霍尔木兹或美联储方面的消息。支撑在 3,621–3,627，跌破之前不要追空。
 
 ## 来源
 - https://www.kitco.com/price/precious-metals
 - https://www.coinglass.com/currencies/BTC
-- https://www.bloomberg.com/news/articles/2026-12-18/us-consumer-sentiment-climbs-to-10-month-high-exceeds-forecasts
-- https://www.advisorperspectives.com/dshort/updates/2026/12/18/consumer-sentiment-university-michigan-december-2026-final-report
-- https://finscans.com/news/2026/12/18/gold-stalls-near-3700-as-fed-rate-hike-bets-bolster-us
-- https://e27.co/ai-stocks-lifted-bitcoin-can-they-keep-it-up-20261218
-- https://www.stocktitan.net/articles/quadruple-witching-december-2026
+- https://www.cnbc.com/2026/12/18/gold-price-today-federal-reserve-metals.html
+- https://finance.yahoo.com/markets/crypto/article/crypto-stocks-slide-as-bitcoin-falls-back-below-45000-145958420.html
+- https://en.sedaily.com/world/2026/12/18/fed-officials-say-ai-driven-inflation-outweighs-tariff
+- https://www.kucoin.com/news/flash/major-token-unlocks-scheduled-for-18-altcoins-this-week
