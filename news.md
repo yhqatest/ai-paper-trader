@@ -1,27 +1,29 @@
-<!-- updated 2026-12-19T00:01:33.309Z -->
+<!-- updated 2026-12-19T06:01:56.536Z -->
 ## 黄金
-- Kitco，19 日 06:00（UTC+8），周五收盘：现货金 3,656.9，日内跌 0.99%，区间 3,627–3,713。上期写稿时是 3,655，基本没动。全周跌约 2.5%，连跌第二周。周末休市，下一次开盘是 22 日周一早上。偏空。
-- CNBC，18 日（UTC+8）：美元正走向三年多来最长的连涨。Hammack 说预计还会加息，Goolsbee 说他最关心的是高通胀。CME FedWatch 显示 1 月加息的概率在 85%–87% 之间，一天前约 80%。英国央行意外按兵不动，欧央行加息。偏空。
-- 央行购金：没有查到新数据。霍尔木兹：上期以来无新消息。
+- 周末休市，金价自上期以来没有变化。Kitco 显示 19 日 06:00（UTC+8）周五收盘 3,656.9，全周跌约 2.5%。下一次开盘是 22 日周一早上。
+- 霍尔木兹局势升级。Democracy Now 18 日的报道说，伊朗 17 日（周四）一天袭击了 8 艘船，其中 6 艘是油轮，是 2 月开战以来单日最多。伊朗外长阿拉格齐说，美国不答应"体面的协议"就会继续打。CNBC 报道，17 日油价涨约 4%，布伦特收在 89.66 美元。19 日 08:03 的报道（ap7am，没写时区）引用伊朗海军周五的声明：又有 2 艘油轮在海峡以东触雷起火、停航。这些消息来自伊朗官方，暂时没有独立证实。上期写的是"无新消息"，这是漏报，现在补上。今年以来的规律是，霍尔木兹紧张 → 油价涨 → 加息预期升温、美元走强，结果金价往往跌，而不是避险上涨。偏空，但方向说不准。
+- 美联储、美元、央行购金：上期以来无新消息。
 
 ## 比特币和加密
-- CoinGlass，19 日 07:56（UTC+8）：BTC 约 45,760，24 小时涨 2.08%，区间 43,780–46,205，比上期的 45,697 基本持平。24 小时爆仓 1.96 亿美元，其中空单 1.13 亿，多于多单的 0.83 亿。持仓 354.5 亿美元，同一页面一处写涨 0.58%，另一处写跌 1.47%，互相矛盾。资金费率 0.0069%，偏低。
-- 雅虎财经，18 日 22:59（UTC+8）：BTC 一度跌回 45,000 以下，把周四涨幅回吐了一半左右。Fundstrat 认为周四的反弹主要是弱势代币的空头回补；历史上类似的反弹之后，BTC 30 天的中位数是跌 3.1%。Strategy（MSTR）融资吃紧，股价跌约 4%。偏空。
-- 现货 ETF：Farside 初步数据显示，11 月 30 日到 17 日累计净流出 11 亿美元。18 日单日的流向仍然没有查到可靠数据。
+- CoinGlass，19 日 13:59（UTC+8）：BTC 约 47,033，24 小时涨 4.99%，区间 43,780–47,270。已经冲破上期写的 46,200 阻力位，比上期的 45,760 高约 2.8%。TokenPost 统计币安、Bybit、OKX 三家：19 日 23:30（UTC+8）前的一个小时里，BTC 从 45,797 涨到 46,817，空单爆仓约 1,400 万美元。
+- 空头被挤。CoinGlass 显示 24 小时爆仓 2.21 亿美元，空单 1.68 亿，占 76%。持仓 366 亿美元，页面一处写涨 3.64%，另一处写跌 1.29%，互相矛盾。资金费率 0.0078%，仍然偏低。Global Eye（19 日 11:14，UTC+8）引用交易员的说法：恐惧指数 10，做空仓位创纪录。该站自己注明这一点没有核实。
+- 现货 ETF：KuCoin 引用 SoSoValue 的数据，18 日净流出 1.61 亿美元，FBTC 流出 1.70 亿，只有 IBIT 流入 3,300 万。
 - 交易所、稳定币、黑客、监管：上期以来无新消息。
 
 ## 接下来 24 小时
-- 19 日周六、20 日周日没有重要数据。黄金和美股都休市。
-- 本周（14–20 日）代币解锁约 7,400 万美元，分散在 18 个项目里，没有单个大额解锁。
+- 没有重要数据。20 日是周日，黄金和美股都休市。
 
 ## 对交易的提示
-- 周末加密流动性低，又没有美股带方向，BTC 在 46,200 附近的阻力位容易插针。可以等反弹到阻力位、整点收线确认后再做空，止损不要放得太近。
-- 黄金周末不交易。22 日周一开盘可能跳空，要提防周末出现霍尔木兹或美联储方面的消息。支撑在 3,621–3,627，跌破之前不要追空。
+- BTC 是靠挤空冲破 46,200 的，资金费率不高，现货 ETF 还在流出，这波涨幅可能回吐。但周末流动性低，空头还多，可能继续被挤。不要追空，也不要在 47,300 附近把止损放得太近。等整点收线确认冲高回落、跌回 46,200 下方，再考虑做空。
+- 霍尔木兹周末如果再升级，22 日周一早上黄金可能跳空，方向不确定。之前持有的黄金仓位要按跳空的风险来控制仓位大小。
 
 ## 来源
-- https://www.kitco.com/price/precious-metals
 - https://www.coinglass.com/currencies/BTC
-- https://www.cnbc.com/2026/12/18/gold-price-today-federal-reserve-metals.html
-- https://finance.yahoo.com/markets/crypto/article/crypto-stocks-slide-as-bitcoin-falls-back-below-45000-145958420.html
-- https://en.sedaily.com/world/2026/12/18/fed-officials-say-ai-driven-inflation-outweighs-tariff
-- https://www.kucoin.com/news/flash/major-token-unlocks-scheduled-for-18-altcoins-this-week
+- https://www.tokenpost.com/news/investing/78664
+- https://www.tokenpost.com/news/investing/78667
+- https://globaleye24.com/news/bitcoin-jumps-to-47-000-as-record-bearish-bets-are-squeezed-6044
+- https://www.kucoin.com/news/flash/bitcoin-spot-etfs-see-161m-net-outflow-on-dec-18-blackrock-s-ibit-the-only-net-inflow
+- https://democracynow.org/2026/12/18/headlines/iran_strikes_eight_vessels_in_strait_of_hormuz
+- https://www.ap7am.com/en/141743/irans-army-says-two-violating-tankers-ablaze-east-of-hormuz-strait
+- https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html
+- https://www.kitco.com/price/precious-metals
