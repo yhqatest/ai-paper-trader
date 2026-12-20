@@ -1,31 +1,30 @@
-<!-- updated 2026-12-20T12:01:59.336Z -->
-I've gathered the news and I'm writing the brief now.
-
+<!-- updated 2026-12-20T18:01:34.526Z -->
 ## 黄金
-- 周末休市，金价仍是周五收盘约 3,657。Kitco 18 日公布的每周调查（13 位分析师）：看涨 3 人、看跌 4 人、看横盘 6 人。理由是金价没守住 3,700，美元偏强，利率在上升。支撑在 3,570–3,600，有人看到 3,453，FxPro 认为明年一季度末可能到 3,200–3,300。散户看涨和看跌各占 38%。整体偏空。
-- 中东：上期之后没有找到 20 日的新报道。上期提到的事件在 18–19 日后没有新进展，包括伊朗一天打击 8 艘油轮、与沙特有关的油轮 Lilac 在亚丁湾遇袭（各家报道不一致，有的说已沉没，有的说还在燃烧）、胡塞武装声称打击沙特的能源设施。局势仍在升级，这对金价有避险支撑，但到目前为止压不过偏鹰的美联储。
-- 美联储、美元、美债收益率、央行购金：无新消息。
+- 周末休市，金价仍是 18 日周五收盘的约 3,657（当日跌 0.99%）。上期之后没有找到新的报道。
+- 美联储、美元、美债收益率、央行购金：无新消息。最近已知的情况是：12 月 9 日美联储加息到 4.00–4.25%；期货市场给 1 月再加息的概率约 80%；美元指数一度升到 106 以上；10 年期美债收益率约 4.9%。这些都对金价不利。
+- 中东：没有找到 20 日的新报道，局势和上期一样。
 
 ## 比特币和加密
-- CoinGlass 20 日 19:55（UTC+8）：BTC 46,480，24 小时跌 1.58%，区间 46,082–47,437。24 小时爆仓 0.47 亿美元，其中多单约 69%。持仓降 3.5% 到 356 亿，资金费率从上期的 0.0080% 降到 0.0050%。多头在减仓，周六那次空头回补之后没有新的买盘进来。
-- ETH：同一时间 1,551，24 小时跌 0.79%，区间 1,530–1,570，持仓降 4.9%，资金费率 0.0070%。
-- ETF、黑客、交易所、稳定币、监管：无新消息（周末没有 ETF 数据）。
+- CoinGlass 21 日 01:58（UTC+8）：BTC 46,675，24 小时跌 0.33%，区间 45,866–47,450。盘中最低比上期的 46,082 更低，之后反弹。24 小时爆仓 1.21 亿美元，多单占 64%。持仓降 2.6% 到 355 亿，资金费率从 0.0050% 降到 0.0014%，接近 0，多头情绪很弱。
+- 20 日的报道（crypto.news 等）：OpenAI 19 日发表了一篇椭圆曲线数学论文，引发市场担心比特币加密的安全。文章本身说这篇论文不能用来破解私钥。同一批报道说，上周美国现货 BTC ETF 净流出 9.02 亿美元，恐惧与贪婪指数在 8–12（极度恐惧）。另有报道说两天内有价值 3.29 亿美元的老 BTC 被转移，但我没能核实这一条。
+- ETH：01:58 时 1,547，24 小时涨 0.21%，区间 1,513–1,584，资金费率 0.0027%。SOL 略低于 60。
+- 黑客、交易所、稳定币、监管：无新消息。
 
 ## 接下来 24 小时
-- 21 日周一约 07:00（UTC+8）：黄金期货开盘。
-- 21 日周一 08:00（UTC+8）：BTC 周线收盘。
-- 21 日周一约 09:00（UTC+8）：中国 LPR，市场普遍预期维持 3.0%/3.5%，影响小。
-- 除此之外没有重要数据。上期待核实的 PCE 已经确认：23 日周三 21:30（UTC+8），和三季度 GDP 终值、耐用品订单同时公布。22 日周二 23:00 还有谘商会消费者信心指数。这几项都在 24 小时之外。
+- 21 日 07:00（UTC+8）：黄金期货开盘。
+- 21 日 08:00（UTC+8）：BTC 周线收盘。
+- 21 日约 09:00（UTC+8）：中国 LPR，预期维持不变，影响小。
+- 除此之外没有重要数据。PCE 在 23 日 21:30（UTC+8），在 24 小时之外。
 
 ## 对交易的提示
-- BTC 在 46,400–46,500，仍在做空触发位 46,200 上方，盘中最低 46,082 只是短暂跌破。周线收盘前后（07:00–09:00）流动性很薄，等整点收线确认跌破 46,200 再入场，止损仍放在 47,500 以上。
-- 黄金：周一开盘可能因为中东消息跳空，开盘后第一个小时不要追单。这一周是圣诞假期，成交清淡，波动可能被放大。
+- BTC 盘中跌到 45,866，跌破了做空触发位 46,200，但没有收在下面，已经弹回 46,600 以上，这是一次假跌破。资金费率接近 0、情绪极度恐惧，空头仓位已经拥挤，可能出现轧空反弹。07:00–09:00 周线收盘前后流动性很薄，要等整点收线确认收在 46,200 下方再入场，止损仍放在 47,500 以上。
+- 黄金：周一开盘第一个小时不要追单。这一周是圣诞假期，成交清淡，波动可能被放大。
 
 ## 来源
 - https://www.coinglass.com/currencies/BTC
 - https://www.coinglass.com/currencies/ETH
+- https://finwire.io/news/crypto-news/bitcoin-price-slides-alongside-ethereum-and-xrp-amid-renewed-ai-security-fears-market-watch
+- https://thecompanychronicle.com/story/crypto-prices-today-december-20-2026
 - https://www.kitco.com/news/article/2026-12-18/wall-street-stampedes-sidelines-ahead-holidays-main-street-perfectly
-- https://tradingeconomics.com/articles/12182026183700.htm
-- https://www.newarab.com/news/eight-tankers-hit-hormuz-houthis-target-saudi-energy-sites
-- https://www.hngn.com/articles/274180/20261219/iran-targets-tanker-transfers-houthis-hit-saudi-power-grid.htm
-- https://sundayguardianlive.com/business/bitcoin-price-today-december-20-2026-btc-trades-at-46379-4285-lakh-check-latest-bitcoin-price-in-usd-and-inr-market-trends-price-snapshot-more-338693/
+- https://meltvalue.com/gold-price-on/2026-12-18
+- https://www.fxstreet.com/analysis/us-dollar-what-the-feds-2027-dot-plot-means-for-the-greenbacks-21-month-record-high-202612151718
