@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T22:01:01.853Z",
+ "updated": "2026-12-20T23:01:54.631Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1634,10 +1634,10 @@
    "entryTime": 1797728400000,
    "qty": 0.06808510638297872,
    "estimated": false,
-   "alt": 35.90450382978703,
+   "alt": 64.97003574468076,
    "outcome": "open",
-   "exit": 46376.8,
-   "exitTime": 1797804060653,
+   "exit": 45949.9,
+   "exitTime": 1797807713234,
    "done": false
   },
   {
@@ -1659,12 +1659,30 @@
    "entryTime": 1797778854260,
    "qty": 0.0478494623655914,
    "estimated": false,
-   "alt": -13.487823677419355,
+   "alt": 6.939111806451683,
    "outcome": "open",
-   "exit": 46376.8,
-   "exitTime": 1797804061286,
+   "exit": 45949.9,
+   "exitTime": 1797807713836,
    "done": false,
    "cancelled": "2026-12-20T15:00:54.260Z"
+  },
+  {
+   "id": "rejected|2026-12-20T23:01:46.848Z|SOLUSDT",
+   "time": "2026-12-20T23:01:46.848Z",
+   "symbol": "SOLUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "reject",
+   "zone": 59.5,
+   "level": 59.2,
+   "stop": 60.2,
+   "take": 57.6,
+   "actual": 0,
+   "note": "SOL回抽59.5（原横盘下沿）再收回59.2下方的思路对，但止损60.2只比05:00影线高点60.19高0.01，且仍在12-21 01:00–04:00横盘60.0–60.64内部，回抽插进原横盘就会被扫；回测同类6次平均-0.24R、低于基准+0.19R。建议止损移到04",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
@@ -2300,7 +2318,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797728400000,
-   "pnl": 35.90450382978703,
+   "pnl": 64.97003574468076,
    "done": false,
    "ratio": 0.65,
    "loud": false
@@ -2312,7 +2330,7 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797778800000,
-   "pnl": -13.487823677419355,
+   "pnl": 6.939111806451683,
    "done": false,
    "ratio": 5.17,
    "loud": true
