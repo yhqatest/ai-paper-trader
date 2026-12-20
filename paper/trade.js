@@ -32,7 +32,9 @@
 //   - a stop at least 1.5× the coin's average hourly range away (gold 2×; for futures, before the liquidation price),
 //   - a take-profit at least 1.5× as far as the stop (an order filling: 1.2× from the fill price, it passed 1.5× from its level),
 //   - longs only in the majors and gold (LONG_COINS),
-//   - no gold breakout longs (an `order above` buy or long on XAUTUSDT): every one so far fell back,
+//   - no gold breakout longs (an `order above` buy or long on XAUTUSDT): every one so far fell back; since 12-20 no gold
+//     entries at all while GOLD_PAUSED,
+//   - a reject order's stop at least REJECT_STOP_ATR hourly ranges beyond its zone,
 //   - size such that hitting the stop loses at most the mode's risk per trade (half after 3 losing exits in a row),
 //   - no buying or going long while BTC's daily trend is down, and no shorting while BTC is ≥5% above its 3-day low
 //     unless that rebound has stalled (its 12-hour high ≥3 closed hours old and the last close ≥1% under it);
@@ -41,6 +43,7 @@
 //   - all crypto positions on the same side within the mode's same-side risk if every stop is hit (gold is exempt from these three),
 //   - no new entries once the portfolio is down the mode's daily loss limit, and no adding to a losing spot position,
 //   - today's filled entries within the mode's daily risk at their stops, win or lose (checked when an entry fills),
+//   - an order whose trigger candle traded with loud volume (ORDER_LOUD ≥ VOLUME_X, from paper/orders.js) fills at LOUD_RISK of the budget,
 //   - no re-entry on the same coin and side within 2 hours of a losing exit there.
 // In a wallet whose mode is orders-only (MODES in lib.js; both wallets since 12-09), every entry must be an order.
 // Gold trades at half the risk and at most 3x. The losing streak is counted apart for gold and for crypto.
@@ -51,7 +54,7 @@
 const fs = require('fs');
 const {backtest, btText} = require('./backtest');
 const {GOLD, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
-  GOLD_MAX_LEVERAGE, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT, BREAKDOWN_SHORT, MAX_ORDERS, ORDER_HOURS, ORDERS_ONLY, orderWhen,
+  GOLD_MAX_LEVERAGE, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT, BREAKDOWN_SHORT, VOLUME_X, LOUD_RISK, REJECT_STOP_ATR, GOLD_PAUSED, MAX_ORDERS, ORDER_HOURS, ORDERS_ONLY, orderWhen,
   loadState, saveState, readLog, appendLog, tickers, futuresTickers, hourlyAtr, atrStop, recentLoss, btcTrend, riskBudget, riskToday, dayStart,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value, bitget} = require('./lib');
 
@@ -161,6 +164,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (!(amount > 0) || !(stop > 0) || !(take > 0) || !reason) fail(USAGE);
   if (ORDERS_ONLY && !order && !process.env.ORDER_FILL) fail(`这个钱包只用挂单进场：用 order above|below LEVEL ${action} … 挂在关键位，小时线收过去才成交；区间上沿/下沿被拒用 order reject ZONE LEVEL ${action} …`);
   if (long && !LONG_COINS.includes(symbol)) fail(`只做多主流币和黄金（${LONG_COINS.map(s => s.replace('USDT', '')).join('、')}）：最早 8 笔小币做多全部止损`);
+  if (symbol === GOLD && GOLD_PAUSED) fail('黄金暂停开仓（12-20 起）：11 次平仓只赢 3 次，合计 −49.0 USDT，减半风险、3 倍杠杆以内也一样多空都亏；黄金只记录观点（gold buy|watch|sell），不挂单');
   if (long && symbol === GOLD && order?.when === 'above') fail('黄金不做突破多（order above … long/buy）：3 张被挡的黄金突破多单推演全是亏损（−23、−5.5、−30），回测同类 11 次平均 −0.33R、19 次 −0.63R；黄金做多只用回踩被拒单（order reject ZONE LEVEL long …）');
   let exposure = amount * leverage, fee = exposure * (futures ? FUT_FEE : FEE);
   // The entry's levels and size, kept with proposals, orders and their rejections so paper/replay.js can play them out.
@@ -189,9 +193,12 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (long ? !(stop < price && take > price) : !(stop > price && take < price)) fail(`${action} 的止损要在${order ? '触发价' : '现价'} ${price} ${long ? '下方' : '上方'}，止盈在${long ? '上方' : '下方'}`);
   const risk = Math.abs(price - stop), atr = await hourlyAtr(symbol, futures), mult = atrStop(symbol);
   if (risk < mult * atr) fail(`止损离现价只有 ${fmt(risk)}（${(risk / price * 100).toFixed(2)}%），小于 ${mult} 倍小时平均波动 ${fmt(mult * atr)}（${(mult * atr / price * 100).toFixed(2)}%），正常波动就会打到；止损放远一点、仓位缩小`);
+  if (order?.when === 'reject' && Math.abs(stop - order.zone) < REJECT_STOP_ATR * atr) fail(`被拒挂单的止损 ${stop} 离${long ? '下探区' : '冲高区'} ${order.zone} 只有 ${fmt(Math.abs(stop - order.zone))}，要至少 ${REJECT_STOP_ATR} 倍小时波幅 ${fmt(REJECT_STOP_ATR * atr)}：冲到 ${order.zone} 的那根影线常常再多走一点，止损贴着就被一起扫掉；止损放到 ${fmt(order.zone + (long ? -1 : 1) * REJECT_STOP_ATR * atr)} ${long ? '下方' : '上方'}，赚亏比不够就把止盈放远或缩小仓位`);
   const minRR = process.env.ORDER_FILL ? FILL_REWARD_RISK : MIN_REWARD_RISK;
   if (Math.abs(take - price) < minRR * risk) fail(`止盈距离 ${fmt(Math.abs(take - price))} 不到止损距离 ${fmt(risk)} 的 ${minRR} 倍，赚亏比不够`);
   let {streak, halved, budget} = riskBudget(v.total, readLog(), symbol);
+  const loud = process.env.ORDER_FILL && +process.env.ORDER_LOUD >= VOLUME_X;
+  if (loud) budget *= LOUD_RISK;
   // Today's risk is spent when an entry fills (an order is armed at full size and shrinks at the fill if today is nearly used).
   const dayLeft = day.total * DAILY_RISK - riskToday(readLog());
   if (!order && dayLeft < budget * 0.2) fail(`今天已成交的单打到止损合计会亏 ${(day.total * DAILY_RISK - dayLeft).toFixed(2)} USDT，每日风险额度 ${(day.total * DAILY_RISK).toFixed(2)}（当天起点的 ${DAILY_RISK * 100}%，约 3 笔满额单，不管输赢）只剩 ${Math.max(0, dayLeft).toFixed(2)}，今天不再开新仓`);
@@ -202,7 +209,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     // An order fills past its level, farther from the stop than it was sized for, or with little of today's risk left: it
     // shrinks to fit rather than being dropped (12-07 BTC: refused at 66.89 > 64, re-armed lower, and that one lost −24.65).
     if (process.env.ORDER_FILL) {
-      reason += `（${budget < dayLeft ? '成交价离止损比触发价远' : '今天的风险额度只剩这么多'}，${futures ? '保证金' : '金额'}从 ${amount} 缩到 ${most.toFixed(2)}，风险不超过 ${budget.toFixed(2)}）`;
+      reason += `（${loud ? `触发K线放量 ${process.env.ORDER_LOUD} 倍，风险减到 ${LOUD_RISK * 100}%` : budget < dayLeft ? '成交价离止损比触发价远' : '今天的风险额度只剩这么多'}，${futures ? '保证金' : '金额'}从 ${amount} 缩到 ${most.toFixed(2)}，风险不超过 ${budget.toFixed(2)}）`;
       amount = Math.floor(most * 100) / 100;
       exposure = amount * leverage; fee = exposure * (futures ? FUT_FEE : FEE); loss = exposure * risk / price + fee * 2;
     } else fail(`打到止损会亏 ${loss.toFixed(2)} USDT，超过上限 ${budget.toFixed(2)}（组合的 ${(budget / v.total * 100).toFixed(2)}%${symbol === GOLD ? '，黄金减半' : ''}${halved ? `，${symbol === GOLD ? '黄金' : '币'}已连亏 ${streak} 笔所以减半` : ''}）；${futures ? '保证金' : '金额'}最多 ${most.toFixed(2)} USDT`);

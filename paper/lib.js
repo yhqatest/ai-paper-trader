@@ -71,10 +71,25 @@ const BOUNCE_NO_SHORT = 0.05; // no new crypto shorts while BTC is ≥5% above i
 // still making new lows; all 10 losers in both wallets (12-05~11, −95.5 in the 1,000 one) came with BTC 6.8–17% off it,
 // bouncing in a range where every breakdown was pulled back. Range-top reject shorts are left alone.
 const BREAKDOWN_SHORT = 0.05;
+// A triggered order whose trigger candle traded ≥VOLUME_X its last 24 hours' average volume fills at LOUD_RISK of the risk
+// budget (12-20). By then such loud triggers, filled or played out, were 25 for −345 USDT (7 wins) and the quieter ones 27 for
+// +741 (16 wins); only 4 of the loud ones had actually filled (+6.8), so it halves them rather than dropping them.
+const VOLUME_X = 1.5, LOUD_RISK = 0.5;
+// An untriggered order whose trigger (a reject order's zone, otherwise its level) was more than FAR_ATR hourly ranges from
+// the last two hourly closes is dropped (paper/orders.js): far orders held a slot without filling (12-20: a 48000 order kept
+// for 22 hours at 2.3–5.7 ranges away). Played back from 12-09, it would have dropped 5 orders, none of which ever filled.
+const FAR_ATR = 3;
+// A reject order's stop is at least this many hourly ranges beyond its zone, so the wick that reaches the zone doesn't take
+// the stop too (12-20; the reviewer twice caught stops 54 and 60 past the high). Measured from the 12-hour high instead it
+// would have blocked the NEAR fill (+26.9), so it is measured from the zone; no fill since 12-09 had less than 1.2.
+const REJECT_STOP_ATR = 1;
+// Gold entries are paused (12-20): 3 wins in 11 exits, −49.0 USDT, losing on both sides even at half risk and ≤3x. The gold
+// view is still recorded every run; lift this once the view has called gold right for a while.
+const GOLD_PAUSED = true;
 const LESSONS = path.join(DIR, 'lessons.md'); // the daily review's lessons, read by every run
 // The rules this run trades under, stamped on every log line and in experiment.json (paper/health.js) so results from
 // different rule sets aren't mixed up. Bump it with every material change to the rules, prompts, model or fills.
-const RULE_VERSION = '2026-12-14.1';
+const RULE_VERSION = '2026-12-20.1';
 const GOLD = 'XAUTUSDT';      // Tether Gold, 1 token = 1 troy oz; the owner wants gold watched every run
 
 function loadState() {
@@ -388,6 +403,6 @@ function value(state, tk, ftk = {}) {
 
 module.exports = {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, RULE_VERSION, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
   RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT, BREAKDOWN_SHORT,
-  MAX_ORDERS, ORDER_HOURS, orderTrigger, orderWhen, utc8, slip, stopFill,
+  VOLUME_X, LOUD_RISK, FAR_ATR, REJECT_STOP_ATR, GOLD_PAUSED, MAX_ORDERS, ORDER_HOURS, orderTrigger, orderWhen, utc8, slip, stopFill,
   loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, lossStreak, riskBudget, riskToday, dayStart, btcAt,
   liqPrice, openRisk, sellSpot, closeFutures, settle, value};

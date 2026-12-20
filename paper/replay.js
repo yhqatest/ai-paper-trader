@@ -7,17 +7,17 @@
 // Each case runs against Bitget's 1-minute candles (hourly candles to skip ahead) for up to HORIZON after the entry:
 // the first candle to reach the stop or the take-profit decides (both in one minute counts as the stop); if neither
 // is reached it is marked at the last price. Unfinished cases are played again on later runs.
-// Volume (12-09, not a rule yet): for every order that triggered, filled or not, the trigger candle's volume against the
-// 24 hours before it, with what it made (a fill) or would have made (a case above), so the 复盘 can show what requiring
-// ≥VOLUME_X would have changed before anyone makes it a rule.
+// Volume (12-09): for every order that triggered, filled or not, the trigger candle's volume against the 24 hours before
+// it, with what it made (a fill) or would have made (a case above). Since 12-20 a loud trigger (≥VOLUME_X) fills at half
+// risk (LOUD_RISK in lib.js), so keep watching whether loud fills keep losing.
 // Rejections before 12-07 carry no levels and can't be replayed; old orders carry no size, so it is estimated from
 // the risk budget at the time (marked estimated).
 //   node paper/replay.js
 const fs = require('fs');
 const path = require('path');
-const {GOLD, FUT_FEE, ORDER_HOURS, loadState, readLog, bitget, futuresTickers, riskBudget, orderTrigger, stopFill} = require('./lib');
+const {GOLD, VOLUME_X, FUT_FEE, ORDER_HOURS, loadState, readLog, bitget, futuresTickers, riskBudget, orderTrigger, stopFill} = require('./lib');
 
-const MIN = 60000, HOUR = 60 * MIN, HORIZON = 48 * HOUR, VOLUME_X = 1.5, LOOK_HOURS = 24;
+const MIN = 60000, HOUR = 60 * MIN, HORIZON = 48 * HOUR, LOOK_HOURS = 24;
 // Orders carry no placed / expires before 12-09 (nor do rejected ones): placed when logged, lasting 12 hours until orders
 // went to 24 that day. An amended order counts from when it was first placed.
 const placedAt = e => Date.parse(e.placed || e.time);

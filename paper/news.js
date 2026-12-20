@@ -25,7 +25,9 @@ function read() {
     process.exit(1);
   }
   if (cmd === 'save') {
-    const text = fs.readFileSync(0, 'utf8').trim();
+    // The brief starts at its first heading: Claude sometimes prints a line about its own work first (12-20: "I've gathered
+    // the news and I'm writing the brief now."), which the traders then read as news.
+    const raw = fs.readFileSync(0, 'utf8'), start = raw.search(/^#/m), text = (start > 0 ? raw.slice(start) : raw).trim();
     if (text.length < 80) { console.error('news: brief too short, kept the old one'); process.exit(1); }
     fs.mkdirSync(path.dirname(FILE), {recursive: true});
     fs.writeFileSync(FILE, `<!-- updated ${new Date().toISOString()} -->\n${text}\n`);
