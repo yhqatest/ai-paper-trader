@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T14:01:49.282Z",
+ "updated": "2026-12-20T15:01:47.293Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1634,11 +1634,37 @@
    "entryTime": 1797728400000,
    "qty": 0.06808510638297872,
    "estimated": false,
-   "alt": -10.195921702127759,
+   "alt": 51.32578042553172,
    "outcome": "open",
-   "exit": 47053.9,
-   "exitTime": 1797775309055,
+   "exit": 46150.3,
+   "exitTime": 1797778906591,
    "done": false
+  },
+  {
+   "id": "order|2026-12-20T14:01:35.580Z|BTCUSDT",
+   "time": "2026-12-20T14:01:35.580Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "triggered",
+   "side": "short",
+   "when": "reject",
+   "zone": 46800,
+   "level": 46500,
+   "stop": 47800,
+   "take": 43900,
+   "actual": 0,
+   "note": "比特币已经从 3 天低点 43831.0 反弹了 5.3%（≥5%），而且反弹还没停（12 小时高点 47438.1 是 1 小时前）；等高点至少 3 小时没再创新、小时线收在高点 1% 以下，或比特币跌回低点附近再空",
+   "entry": 46150.3,
+   "entryTime": 1797778854260,
+   "qty": 0.0478494623655914,
+   "estimated": false,
+   "alt": -2.649920451612903,
+   "outcome": "open",
+   "exit": 46150.3,
+   "exitTime": 1797778906942,
+   "done": false,
+   "cancelled": "2026-12-20T15:00:54.260Z"
   }
  ],
  "volumeX": 1.5,
@@ -2262,10 +2288,22 @@
    "side": "short",
    "source": "rejected",
    "close": 1797728400000,
-   "pnl": -10.195921702127759,
+   "pnl": 51.32578042553172,
    "done": false,
    "ratio": 0.65,
    "loud": false
+  },
+  {
+   "id": "order|2026-12-20T14:01:35.580Z|BTCUSDT",
+   "time": "2026-12-20T14:01:35.580Z",
+   "symbol": "BTCUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1797778800000,
+   "pnl": -2.649920451612903,
+   "done": false,
+   "ratio": 5.17,
+   "loud": true
   }
  ]
 }
