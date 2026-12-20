@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:01:47.293Z",
+ "updated": "2026-12-20T16:01:07.637Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1634,10 +1634,10 @@
    "entryTime": 1797728400000,
    "qty": 0.06808510638297872,
    "estimated": false,
-   "alt": 51.32578042553172,
+   "alt": 37.18450382978723,
    "outcome": "open",
-   "exit": 46150.3,
-   "exitTime": 1797778906591,
+   "exit": 46358,
+   "exitTime": 1797782466556,
    "done": false
   },
   {
@@ -1659,10 +1659,10 @@
    "entryTime": 1797778854260,
    "qty": 0.0478494623655914,
    "estimated": false,
-   "alt": -2.649920451612903,
+   "alt": -12.588253784946097,
    "outcome": "open",
-   "exit": 46150.3,
-   "exitTime": 1797778906942,
+   "exit": 46358,
+   "exitTime": 1797782467204,
    "done": false,
    "cancelled": "2026-12-20T15:00:54.260Z"
   }
@@ -2288,7 +2288,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797728400000,
-   "pnl": 51.32578042553172,
+   "pnl": 37.18450382978723,
    "done": false,
    "ratio": 0.65,
    "loud": false
@@ -2300,7 +2300,7 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797778800000,
-   "pnl": -2.649920451612903,
+   "pnl": -12.588253784946097,
    "done": false,
    "ratio": 5.17,
    "loud": true
