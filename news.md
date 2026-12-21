@@ -1,32 +1,29 @@
-<!-- updated 2026-12-21T12:02:10.278Z -->
+<!-- updated 2026-12-21T18:01:58.599Z -->
 ## 黄金
-- 金价跌破了上期提示的 3,643–3,650 支撑区。Kitco 显示，21 日 19:58（UTC+8）现货金报 3,642.2，跌 0.4%，日内最低 3,639.6，今天早上曾冲到 3,689.3 后回落。FXStreet 21 日的文章说，金价在 3,700 附近冲高失败，连跌第二天，欧盘前半段跌到 3,650 以下。这对金价偏空。
-- 美联储：CME FedWatch 显示，市场认为 1 月加息的概率是 85%，比上期的 84% 略高。克利夫兰联储主席 Hammack 说她预计还会再加息，报道没写她是哪天说的。Mining.com 上周五（18 日）报道，美元正走向三年多来最长的连涨。加息预期加上美元走强，继续压低金价。
-- 地缘政治：据半岛电视台，20 日伊朗当地时间 08:30（20 日 13:00，UTC+8），德黑兰以西发生汽车爆炸，死了两人，伊朗方面称是"定点暗杀"。美国、以色列和伊朗的战争已经打了近 10 个月，至今谈不拢停火。金价对这件事没有反应。央行购金、美债收益率：无新消息。
+- 金价跌破了上期提示的 3,640。Kitco 显示，22 日 02:00（UTC+8）现货金报 3,621，跌 0.98%（-35.9），日内最低 3,612.4。Kitco 21 日 21:34（UTC+8）的早盘报道说，金价在亚洲时段冲到 3,689 后回落，连跌第二天。这对金价偏空。
+- 美债和美元：同一篇报道说，10 年期美债收益率重新涨回 5.00% 以上，美元指数在 106.3 附近。CME FedWatch 显示，市场认为 1 月加息的概率约 84%，并开始押注 1 月和 3 月各加息一次。收益率高、美元强，继续压低金价。
+- 油价：报道说中东供应担忧推高油价，布伦特原油约 90 美元，WTI 约 82 美元。这会加重通胀和加息的担忧，间接利空黄金。央行购金和地缘政治：无新消息。
 
 ## 比特币和加密
-- BTC 又创新低。CoinGlass 显示，21 日 19:55（UTC+8）报 45,167，24 小时跌 2.84%，盘中最低 44,858，跌破上期写的 45,358，第一次跌破 45,000。24 小时爆仓 1.70 亿美元，多单占 74%。资金费率 0.0065%。ETH 约 1,495，24 小时跌 3.8%，比 BTC 弱。
-- CoinDesk 21 日下午（UTC+8）的两篇文章：上周美股涨了，BTC 却跌了约 2%，原因是机构撤资和期权市场的影响；BTC 今年可能是有史以来第一次连续两年下跌。据 Cryptonomist 21 日的文章，引用 SoSoValue 数据，12 月 14–18 日现货 BTC ETF 净流出 9.02 亿美元，IBIT 流出最多。
-- 狗狗币跨链桥被攻击的后续（CoinDesk，约 21 日 14:00，UTC+8）：攻击者在 ETH 链和 BNB 链上伪造增发了大量 DOGE，真 DOGE 的储备被转走约 200 万美元。对大盘影响小。
-- 监管：CoinDesk 21 日凌晨（UTC+8）报道，美国参议院确认了 SEC 和 CFTC 的提名人选，他们会参与制定加密规则。这条影响中性。
+- BTC 继续创新低。CoinGlass 显示，22 日 01:56（UTC+8）报 44,816，24 小时跌 4.1%，最低 44,627。从上期的 45,167 又跌了一段，45,000 已经失守。24 小时爆仓 1.09 亿美元，多单占 81%。资金费率 0.0056%，比上期低。
+- 以太坊：据 CoinDesk 约 22 日 01:00（UTC+8）的报道，Tom Lee 确认 Bitmine 停止买入 ETH。它已持有 611.6 万枚，占 ETH 总量的 5%，账面浮亏约 110 亿美元。ETH 少了一个稳定的大买家，偏空。另据 CoinDesk 约 21 日 21:00（UTC+8）的报道，以太坊开发者发现一种攻击方式，可能让超过 13 万个验证者同时被罚，所以计划暂停这项惩罚。这是技术风险消息，偏空但影响有限。
+- 狗狗币跨链桥被攻击：CoinDesk 把损失更新为约 500 万美元（上期是约 200 万）。对大盘影响小。ETF 资金流：无新消息。
 
 ## 接下来 24 小时
-- 21 日 23:00（UTC+8）：欧元区消费者信心，影响小。
-- 22 日上午（UTC+8）：澳洲联储会议纪要、日本央行 10 月会议纪要，影响小。
-- 没有重要的美国数据。PCE、耐用品订单在 23 日 21:30（UTC+8），在 24 小时之外。
+- 22 日约 21:15（UTC+8）：美国 ADP 每周就业数据，影响中等偏小。
+- 22 日 23:00（UTC+8）：美国 12 月谘商会消费者信心指数，影响中等。
+- PCE、第三季度 GDP 终值、耐用品订单都在 23 日 21:30（UTC+8），在 24 小时之外。这三天都没有美联储官员讲话的安排。
 
 ## 对交易的提示
-- BTC 跌破 45,000，下跌趋势还在，但空头仓位拥挤，像 19 日那种 6% 的轧空可能再来。追空要等整点收线确认，止损不要放太近。
-- 黄金离跌破 3,640 只差一点：如果整点收线站稳在 3,640 下方，下行信号才成立；如果收回到 3,650 上方，就是假跌破。圣诞周成交清淡，23 日 PCE 前要小心大幅波动。
+- 黄金已经按整点收线确认跌破 3,640，下方先看 3,612 附近。如果收回到 3,640 上方，要防假跌破。22 日 23:00 消费者信心数据前后波动可能加大。
+- BTC 空单仍然顺势，但多单正在被集中爆仓，加上圣诞周成交清淡，随时可能出现急速反弹。不要在急跌后追空，等整点收线确认再进场。
 
 ## 来源
 - https://www.kitco.com/charts/gold
-- https://www.fxstreet.com/analysis/british-pound-faces-a-sluggish-2027-as-the-gap-between-the-fed-and-the-boe-widens-202612211010
-- https://www.miningsee.eu/gold-falls-for-second-week-as-traders-bet-on-january-fed-rate-rise/
-- https://aljazeera.com/news/2026/12/21/iranian-expert-killed-in-a-targeted-assassination-what-do-we-know
+- https://www.kitco.com/news/article/2026-12-21/gold-and-silver-prices-ease-treasury-yields-breach-5-investors-await-pce
+- https://talkmarkets.com/article/gold-slides-below-3650-as-fed-hike-bets-and-iran-risks-support-usd-ahead-of-us-p
+- https://finscans.com/news/2026/12/21/gold-slips-toward-3650-as-fed-rate-hike-bets-weigh-on
 - https://www.coinglass.com/currencies/BTC
-- https://www.coindesk.com/markets/2026/12/21/bitcoin-is-again-struggling-to-join-the-wall-street-recovery-here-s-why
-- https://www.coindesk.com/markets/2026/12/21/bitcoin-is-heading-for-its-first-ever-back-to-back-annual-loss
+- https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss
 - https://www.coindesk.com/latest-crypto-news
-- https://en.cryptonomist.ch/2026/12/21/spot-bitcoin-etf-flows/
 - https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-21st---25th-december-2026
