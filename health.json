@@ -1,10 +1,10 @@
 {
   "status": "healthy",
   "last_decision_at": "2026-12-21T02:01:01.145Z",
-  "market_data_at": "2026-12-21T02:15:34.815Z",
+  "market_data_at": "2026-12-21T02:27:06.670Z",
   "market_source": "Bitget public API",
-  "workflow_run": "50712963062",
-  "checked_at": "2026-12-21T02:15:34.959Z",
+  "workflow_run": "50714323995",
+  "checked_at": "2026-12-21T02:27:06.819Z",
   "ai_ran": false,
   "wake_reason": "不用叫醒 AI：这个小时已经看过，之后没有成交、止损止盈、新闻或接近挂单的情况"
 }
