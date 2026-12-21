@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-21T10:45:57.347Z",
-  "market_data_at": "2026-12-21T10:46:08.523Z",
+  "last_decision_at": "2026-12-21T11:01:01.029Z",
+  "market_data_at": "2026-12-21T11:01:08.545Z",
   "market_source": "Bitget public API",
-  "workflow_run": "50783314325",
-  "checked_at": "2026-12-21T10:46:08.742Z",
+  "workflow_run": "50785800207",
+  "checked_at": "2026-12-21T11:01:08.715Z",
   "ai_ran": true,
-  "wake_reason": "BTCUSDT 盈利已超过 1R，止损还没移到保本"
+  "wake_reason": "新的小时线收盘"
 }
