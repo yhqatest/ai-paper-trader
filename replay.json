@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T01:01:09.250Z",
+ "updated": "2026-12-22T02:02:18.079Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1659,10 +1659,10 @@
    "entryTime": 1797778854260,
    "qty": 0.0478494623655914,
    "estimated": false,
-   "alt": 52.17120858064538,
+   "alt": 49.38636987096775,
    "outcome": "open",
-   "exit": 45004.6,
-   "exitTime": 1797901268793,
+   "exit": 45062.8,
+   "exitTime": 1797904937550,
    "done": false,
    "cancelled": "2026-12-20T15:00:54.260Z"
   },
@@ -1683,6 +1683,24 @@
    "outcome": "none",
    "alt": 0,
    "done": true
+  },
+  {
+   "id": "rejected|2026-12-22T02:02:10.658Z|ZECUSDT",
+   "time": "2026-12-22T02:02:10.658Z",
+   "symbol": "ZECUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "reject",
+   "zone": 617,
+   "level": 613,
+   "stop": 625,
+   "take": 594,
+   "actual": 0,
+   "note": "与#2是同一张ZEC空单（触发、止损、止盈完全相同），重复挂单会让风险翻倍；只保留理由更完整、解释了回测差异的#2。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
@@ -1889,6 +1907,18 @@
    "pnl": null,
    "done": false,
    "ratio": 1.27,
+   "loud": false
+  },
+  {
+   "id": "fill|2026-12-22T02:01:10.220Z|SOLUSDT",
+   "time": "2026-12-22T02:01:10.220Z",
+   "symbol": "SOLUSDT",
+   "side": "short",
+   "source": "filled",
+   "close": 1797904800000,
+   "pnl": null,
+   "done": false,
+   "ratio": 1.19,
    "loud": false
   },
   {
@@ -2330,7 +2360,7 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797778800000,
-   "pnl": 52.17120858064538,
+   "pnl": 49.38636987096775,
    "done": false,
    "ratio": 5.17,
    "loud": true
