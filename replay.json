@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T05:01:11.515Z",
+ "updated": "2026-12-22T06:02:46.489Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1659,10 +1659,10 @@
    "entryTime": 1797778854260,
    "qty": 0.0478494623655914,
    "estimated": false,
-   "alt": 24.059649440860426,
+   "alt": 62.76507954838738,
    "outcome": "open",
-   "exit": 45592.1,
-   "exitTime": 1797915669809,
+   "exit": 44783.2,
+   "exitTime": 1797919364855,
    "done": false,
    "cancelled": "2026-12-20T15:00:54.260Z"
   },
@@ -1702,10 +1702,10 @@
    "entryTime": 1797915600000,
    "qty": 1.6313213703099512,
    "estimated": false,
-   "alt": -1.1990995106035889,
+   "alt": 16.256039151712777,
    "outcome": "open",
-   "exit": 612.54,
-   "exitTime": 1797915670199,
+   "exit": 601.84,
+   "exitTime": 1797919365234,
    "done": false
   },
   {
@@ -1727,10 +1727,10 @@
    "entryTime": 1797915600000,
    "qty": 1.6313213703099512,
    "estimated": false,
-   "alt": -1.1990995106035889,
+   "alt": 16.256039151712777,
    "outcome": "open",
-   "exit": 612.54,
-   "exitTime": 1797915670593,
+   "exit": 601.84,
+   "exitTime": 1797919365622,
    "done": false,
    "cancelled": "2026-12-22T03:01:09.650Z"
   },
@@ -1749,8 +1749,14 @@
    "take": 1436,
    "actual": 0,
    "note": "BTC空单已被止损、按每日复盘规则同轮撤掉同向山寨单；而且ETH 10:00收1503.99、高点1507.61，已站回20日均线1476上方，24小时+0.3%，比BTC强，‘跌破后第一次回抽’的论点不成立。现价1512离止损1522只剩0.7倍小时波幅，触发前撤。",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 1459.74,
+   "entryTime": 1797919200000,
+   "qty": 1.0080645161290323,
+   "estimated": false,
+   "alt": -1.765814516129032,
+   "outcome": "open",
+   "exit": 1459.74,
+   "exitTime": 1797919365867,
    "done": false,
    "cancelled": "2026-12-22T03:15:17.709Z"
   }
@@ -2412,7 +2418,7 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797778800000,
-   "pnl": 24.059649440860426,
+   "pnl": 62.76507954838738,
    "done": false,
    "ratio": 5.17,
    "loud": true
@@ -2424,7 +2430,7 @@
    "side": "short",
    "source": "rejected",
    "close": 1797915600000,
-   "pnl": -1.1990995106035889,
+   "pnl": 16.256039151712777,
    "done": false,
    "ratio": 0.75,
    "loud": false
@@ -2436,10 +2442,22 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797915600000,
-   "pnl": -1.1990995106035889,
+   "pnl": 16.256039151712777,
    "done": false,
    "ratio": 0.75,
    "loud": false
+  },
+  {
+   "id": "order|2026-12-22T02:34:45.197Z|ETHUSDT",
+   "time": "2026-12-22T02:34:45.197Z",
+   "symbol": "ETHUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1797919200000,
+   "pnl": -1.765814516129032,
+   "done": false,
+   "ratio": 3.54,
+   "loud": true
   }
  ]
 }
