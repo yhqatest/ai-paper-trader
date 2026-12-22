@@ -89,7 +89,7 @@ const GOLD_PAUSED = true;
 const LESSONS = path.join(DIR, 'lessons.md'); // the daily review's lessons, read by every run
 // The rules this run trades under, stamped on every log line and in experiment.json (paper/health.js) so results from
 // different rule sets aren't mixed up. Bump it with every material change to the rules, prompts, model or fills.
-const RULE_VERSION = '2026-12-20.1';
+const RULE_VERSION = '2026-12-22.1';
 const GOLD = 'XAUTUSDT';      // Tether Gold, 1 token = 1 troy oz; the owner wants gold watched every run
 
 function loadState() {
@@ -179,13 +179,16 @@ const atrStop = symbol => symbol === GOLD ? GOLD_ATR_STOP : ATR_STOP;
 // `from` and by `to` that closes at or past the level (above / below), or, for a reject order, that closes back under
 // (short) / over (long) the level once price has reached the zone since `from`, in that candle or an earlier one: a push
 // into resistance (support) that failed. Returns {time: the close's time, price: the close} or null.
+// The candle reaching the zone must open on the near side of it (short: below the zone), so it was a push into it; a candle
+// that opens above the zone and falls through is a breakdown, not a rejection (12-22, mistake M02: 12-18 07:00 opened at
+// 45740 over a 45400 zone, filled, −22.11). Played back over every reject order since 12-09, only that fill changes.
 const HOUR = 3600000;
 function orderTrigger(o, candles, from, to) {
   let touched = false;
-  for (const [t, , high, low, close] of candles) {
+  for (const [t, open, high, low, close] of candles) {
     if (t + HOUR <= from || t + HOUR > to) continue;
     if (o.when === 'reject') {
-      touched ||= o.side === 'short' ? high >= o.zone : low <= o.zone;
+      touched ||= o.side === 'short' ? open < o.zone && high >= o.zone : open > o.zone && low <= o.zone;
       if (!touched || (o.side === 'short' ? close > o.level : close < o.level)) continue;
     } else if (o.when === 'above' ? close < o.level : close > o.level) continue;
     return {time: t + HOUR, price: close};

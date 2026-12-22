@@ -2,7 +2,8 @@
 # One wallet's turn in CI: the daily review if it is due, armed orders whose trigger closed (paper/orders.js), then, when
 # paper/wake.js says so (after each hourly close, or when something happened), the trader, the reviewer for any proposed
 # entries, the replay of trades not taken (paper/replay.js) and a hold line if the run recorded no decision; and always
-# health.json / experiment.json (paper/health.js). Each wallet is its own AI with its own state, log and lessons.
+# health.json / experiment.json (paper/health.js) and the mistake ledger's code checks (paper/mistakes.js). Each wallet is
+# its own AI with its own state, log and lessons.
 #   paper/run.sh NAME STATE_DIR      (env: CLAUDE_CODE_OAUTH_TOKEN, RUN_ID; MODE aggressive/steady; START_CASH for a new wallet)
 # The prompts get the wallet's mode and limits filled in by paper/prompt.js.
 # Leaves the run's summary line in summary-NAME.txt for the commit message. A failed step doesn't stop the rest.
@@ -15,13 +16,15 @@ opus() { claude -p "$(node paper/prompt.js "$1")" --model opus --allowedTools "$
 
 if [ -s "$STATE_DIR/log.jsonl" ] && node paper/lessons.js due; then
   echo "::group::$NAME daily review"
-  opus paper/daily-review.md "Bash(node paper/lessons.js:*)" "Bash(node paper/market.js:*)" | tee "lessons-$NAME.log"
+  opus paper/daily-review.md "Bash(node paper/lessons.js:*)" "Bash(node paper/market.js:*)" "Bash(node paper/mistakes.js:*)" | tee "lessons-$NAME.log"
   echo "::endgroup::"
 fi
 
 echo "::group::$NAME orders"
 node paper/orders.js
 echo "::endgroup::"
+# The mistake ledger's code checks (paper/mistakes.js): repeats of known mistakes found in the log, for paper.html.
+node paper/mistakes.js scan
 
 # The trader runs after each hourly close and in between only when something happened (paper/wake.js, which also
 # settles positions); otherwise this turn is code only: settle, fill orders, write health.

@@ -1,7 +1,7 @@
 // What the AI trader looks at each run.
 //   node paper/market.js           → settles positions (stops, take-profits, funding, liquidation), then why the trader was
 //                                    woken (WAKE_REASON, paper/wake.js), BTC's daily trend, portfolio, armed orders, today's P&L,
-//                                    your track record and risk budget, the daily review's lessons, recent decisions (including
+//                                    your track record and risk budget, the daily review's lessons, the mistake ledger, recent decisions (including
 //                                    entries the reviewer rejected), the shared news brief (paper/news.js), the focus coins (held,
 //                                    armed, majors, gold and the biggest movers: levels, hourly range and the last 12 hourly
 //                                    candles each), top movers and futures funding
@@ -76,6 +76,9 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
   const log = readLog(), cooling = [...new Set(log.filter(e => e.symbol).map(e => e.symbol))].flatMap(s => ['long', 'short'].map(side => [s, side, recentLoss(log, s, side)])).filter(c => c[2]);
   if (cooling.length) console.log(`cooldown (losing exit < 2h ago, same coin and side blocked): ${cooling.map(([s, side, e]) => `${s} ${side} until ${new Date(Date.parse(e.time) + 2 * 3600000).toISOString().slice(11, 16)} UTC`).join(', ')}`);
   if (fs.existsSync(LESSONS)) console.log(`\n== Lessons from your daily review (follow them unless the market clearly changed)\n${fs.readFileSync(LESSONS, 'utf8').replace(/^<!--.*-->\n/, '').trim()}`);
+  // The mistake ledger (paper/mistakes.js): every mistake that has cost money, kept for good, unlike the daily lessons.
+  const ledger = spawnSync(process.execPath, [require.resolve('./mistakes.js'), 'brief'], {encoding: 'utf8'});
+  console.log(`\n== Mistake ledger 错题本 (each one lost money before and is never dropped; check every plan against all of them, the reviewer rejects repeats; \`node paper/mistakes.js\` for the evidence)\n${(ledger.stdout || ledger.stderr).trim()}`);
   console.log('\n== Your last 10 decisions (UTC+8)');
   readLog().filter(e => e.action !== 'gold').slice(-10).forEach(e => console.log(`  ${utc8(Date.parse(e.time))} ${e.action} ${e.symbol || ''}${e.leverage ? ' ' + e.leverage + 'x' : ''} ${e.usdt ? e.usdt.toFixed(2) + ' USDT' : ''}${e.pnl != null ? ' pnl ' + e.pnl.toFixed(2) : ''} — ${e.reason.replace(/〔审核：[\s\S]*?〕/g, '').slice(0, 220)}`));
   const liquid = Object.values(tk).filter(t => +t.usdtVolume >= MIN_VOLUME);

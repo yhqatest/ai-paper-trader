@@ -1,7 +1,8 @@
 # AI paper trading: every 15 minutes positions are settled and orders filled in code; Claude (paper/wake.js decides when:
 # after each hourly close, or when something happened) reads Bitget market data (paper/market.js), decides, and places
 # simulated orders through paper/trade.js. Its entries wait for a second Claude, the reviewer (paper/review.md),
-# who fills or rejects them; once a day a third pass rewrites the lessons the trader reads (paper/daily-review.md).
+# who fills or rejects them; once a day a third pass keeps the mistake ledger (paper/mistakes.js) and rewrites the lessons
+# the trader reads (paper/daily-review.md).
 # Four times a day one more pass writes a news brief the wallet reads (paper/news.md, paper/news.js).
 # One wallet runs (paper/run.sh): 1,000 USDT at the root of the `paper` branch, in aggressive mode (target +20 USDT a day;
 # MODES in paper/lib.js). The 50 USDT steady wallet in w50/ was stopped on 2026-12-16; its old data stays there. Each keeps state.json, log.jsonl and lessons.md there. See paper/prompt.md. The dashboard is paper.html on chickenstock-xi.vercel.app (repo yinghui02/t-monitor).
