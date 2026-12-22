@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-22T03:01:12.983Z",
-  "market_data_at": "2026-12-22T03:01:19.862Z",
+  "last_decision_at": "2026-12-22T03:15:38.461Z",
+  "market_data_at": "2026-12-22T03:15:44.543Z",
   "market_source": "Bitget public API",
-  "workflow_run": "50959109643",
-  "checked_at": "2026-12-22T03:01:20.093Z",
+  "workflow_run": "50961217947",
+  "checked_at": "2026-12-22T03:15:44.764Z",
   "ai_ran": true,
-  "wake_reason": "新的小时线收盘"
+  "wake_reason": "仓位被结算：BTCUSDT short stop-loss hit at 45710, filled 45732.855 with slippage (12-22 11:12), pnl 27.99 USDT"
 }

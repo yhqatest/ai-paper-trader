@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T03:01:19.949Z",
+ "updated": "2026-12-22T03:15:44.635Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1662,7 +1662,7 @@
    "alt": 30.777713956989526,
    "outcome": "open",
    "exit": 45451.7,
-   "exitTime": 1797908479010,
+   "exitTime": 1797909343411,
    "done": false,
    "cancelled": "2026-12-20T15:00:54.260Z"
   },
@@ -1721,6 +1721,26 @@
    "alt": 0,
    "done": false,
    "cancelled": "2026-12-22T03:01:09.650Z"
+  },
+  {
+   "id": "order|2026-12-22T02:34:45.197Z|ETHUSDT",
+   "time": "2026-12-22T02:34:45.197Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "reject",
+   "zone": 1497,
+   "level": 1488,
+   "stop": 1522,
+   "take": 1436,
+   "actual": 0,
+   "note": "BTC空单已被止损、按每日复盘规则同轮撤掉同向山寨单；而且ETH 10:00收1503.99、高点1507.61，已站回20日均线1476上方，24小时+0.3%，比BTC强，‘跌破后第一次回抽’的论点不成立。现价1512离止损1522只剩0.7倍小时波幅，触发前撤。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-22T03:15:17.709Z"
   }
  ],
  "volumeX": 1.5,
@@ -1924,8 +1944,8 @@
    "side": "short",
    "source": "filled",
    "close": 1797804000000,
-   "pnl": null,
-   "done": false,
+   "pnl": 27.991453538032033,
+   "done": true,
    "ratio": 1.27,
    "loud": false
   },
