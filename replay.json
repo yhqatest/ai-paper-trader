@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T04:01:05.511Z",
+ "updated": "2026-12-22T05:01:11.515Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1659,10 +1659,10 @@
    "entryTime": 1797778854260,
    "qty": 0.0478494623655914,
    "estimated": false,
-   "alt": 12.73846664516157,
+   "alt": 24.059649440860426,
    "outcome": "open",
-   "exit": 45828.7,
-   "exitTime": 1797912064767,
+   "exit": 45592.1,
+   "exitTime": 1797915669809,
    "done": false,
    "cancelled": "2026-12-20T15:00:54.260Z"
   },
@@ -1698,8 +1698,14 @@
    "take": 594,
    "actual": 0,
    "note": "与#2是同一张ZEC空单（触发、止损、止盈完全相同），重复挂单会让风险翻倍；只保留理由更完整、解释了回测差异的#2。",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 612.54,
+   "entryTime": 1797915600000,
+   "qty": 1.6313213703099512,
+   "estimated": false,
+   "alt": -1.1990995106035889,
+   "outcome": "open",
+   "exit": 612.54,
+   "exitTime": 1797915670199,
    "done": false
   },
   {
@@ -1717,8 +1723,14 @@
    "take": 594,
    "actual": 0,
    "note": "10:00这根放量（315，12小时最大）从606.83冲到632.29，一小时振幅约4.2%，已越过止损位625和02:00–07:00的全部反抽高点，高点逐级降低的论点不成立。止损若放到影线外1倍波幅（约640），从613成交赚亏比不够；按“单小时振幅超过4%不碰”撤单，触发",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 612.54,
+   "entryTime": 1797915600000,
+   "qty": 1.6313213703099512,
+   "estimated": false,
+   "alt": -1.1990995106035889,
+   "outcome": "open",
+   "exit": 612.54,
+   "exitTime": 1797915670593,
    "done": false,
    "cancelled": "2026-12-22T03:01:09.650Z"
   },
@@ -2400,10 +2412,34 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797778800000,
-   "pnl": 12.73846664516157,
+   "pnl": 24.059649440860426,
    "done": false,
    "ratio": 5.17,
    "loud": true
+  },
+  {
+   "id": "rejected|2026-12-22T02:02:10.658Z|ZECUSDT",
+   "time": "2026-12-22T02:02:10.658Z",
+   "symbol": "ZECUSDT",
+   "side": "short",
+   "source": "rejected",
+   "close": 1797915600000,
+   "pnl": -1.1990995106035889,
+   "done": false,
+   "ratio": 0.75,
+   "loud": false
+  },
+  {
+   "id": "order|2026-12-22T02:02:14.706Z|ZECUSDT",
+   "time": "2026-12-22T02:02:14.706Z",
+   "symbol": "ZECUSDT",
+   "side": "short",
+   "source": "cancelled",
+   "close": 1797915600000,
+   "pnl": -1.1990995106035889,
+   "done": false,
+   "ratio": 0.75,
+   "loud": false
   }
  ]
 }
