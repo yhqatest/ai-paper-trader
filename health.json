@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-22T20:01:01.231Z",
-  "market_data_at": "2026-12-22T20:15:37.066Z",
+  "last_decision_at": "2026-12-22T20:29:10.225Z",
+  "market_data_at": "2026-12-22T20:29:16.056Z",
   "market_source": "Bitget public API",
-  "workflow_run": "51159168469",
-  "checked_at": "2026-12-22T20:15:37.208Z",
-  "ai_ran": false,
-  "wake_reason": "不用叫醒 AI：这个小时已经看过，之后没有成交、止损止盈、新闻或接近挂单的情况"
+  "workflow_run": "51161833753",
+  "checked_at": "2026-12-22T20:29:16.270Z",
+  "ai_ran": true,
+  "wake_reason": "仓位被结算：SOLUSDT short stop-loss hit at 58.75, filled 58.80875 with slippage (12-23 04:27), pnl -35.05 USDT"
 }
