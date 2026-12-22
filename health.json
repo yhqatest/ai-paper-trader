@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-21T23:45:48.078Z",
-  "market_data_at": "2026-12-21T23:45:54.875Z",
+  "last_decision_at": "2026-12-22T00:02:08.310Z",
+  "market_data_at": "2026-12-22T00:02:14.401Z",
   "market_source": "Bitget public API",
-  "workflow_run": "50928220201",
-  "checked_at": "2026-12-21T23:45:55.166Z",
+  "workflow_run": "50930694828",
+  "checked_at": "2026-12-22T00:02:14.669Z",
   "ai_ran": true,
-  "wake_reason": "SOLUSDT 现价 57.937 离挂单冲高/下探区 58 不到 0.5 倍小时波幅"
+  "wake_reason": "新的小时线收盘"
 }
