@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:01:11.465Z",
+ "updated": "2026-12-22T18:02:13.887Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1702,11 +1702,11 @@
    "entryTime": 1797915600000,
    "qty": 1.6313213703099512,
    "estimated": false,
-   "alt": 12.862890701468197,
-   "outcome": "open",
-   "exit": 603.92,
-   "exitTime": 1797958870205,
-   "done": false
+   "alt": 29.045598694942846,
+   "outcome": "take",
+   "exit": 594,
+   "exitTime": 1797962040000,
+   "done": true
   },
   {
    "id": "order|2026-12-22T02:02:14.706Z|ZECUSDT",
@@ -1727,11 +1727,11 @@
    "entryTime": 1797915600000,
    "qty": 1.6313213703099512,
    "estimated": false,
-   "alt": 12.862890701468197,
-   "outcome": "open",
-   "exit": 603.92,
-   "exitTime": 1797958870574,
-   "done": false,
+   "alt": 29.045598694942846,
+   "outcome": "take",
+   "exit": 594,
+   "exitTime": 1797962040000,
+   "done": true,
    "cancelled": "2026-12-22T03:01:09.650Z"
   },
   {
@@ -1753,10 +1753,10 @@
    "entryTime": 1797919200000,
    "qty": 1.0080645161290323,
    "estimated": false,
-   "alt": -11.493637096774284,
+   "alt": -3.792024193548378,
    "outcome": "open",
-   "exit": 1469.39,
-   "exitTime": 1797958870942,
+   "exit": 1461.75,
+   "exitTime": 1797962532924,
    "done": false,
    "cancelled": "2026-12-22T03:15:17.709Z"
   }
@@ -2430,8 +2430,8 @@
    "side": "short",
    "source": "rejected",
    "close": 1797915600000,
-   "pnl": 12.862890701468197,
-   "done": false,
+   "pnl": 29.045598694942846,
+   "done": true,
    "ratio": 0.75,
    "loud": false
   },
@@ -2442,8 +2442,8 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797915600000,
-   "pnl": 12.862890701468197,
-   "done": false,
+   "pnl": 29.045598694942846,
+   "done": true,
    "ratio": 0.75,
    "loud": false
   },
@@ -2454,7 +2454,7 @@
    "side": "short",
    "source": "cancelled",
    "close": 1797919200000,
-   "pnl": -11.493637096774284,
+   "pnl": -3.792024193548378,
    "done": false,
    "ratio": 3.54,
    "loud": true
