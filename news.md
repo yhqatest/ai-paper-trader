@@ -1,38 +1,44 @@
-<!-- updated 2026-12-23T12:01:38.305Z -->
+<!-- updated 2026-12-23T18:02:00.438Z -->
 ## 黄金
-- 金价仍在 3,600 附近等 PCE：Kitco 23 日 19:59（UTC+8）买价 3,602.4（+0.11%），日内 3,581.9–3,613.9，比上期高约 4.5 美元。22 日低点约 3,567 未破。技术面仍偏空，阻力约 3,682（20 日均线）。
-- 油价跌幅扩大（新）：布伦特 23 日跌约 3%，至 91 美元左右（上期约 92.9）。主因仍是特朗普称暂无再次打击伊朗的计划。通胀压力减轻，对黄金略偏多，但避险需求也减弱；霍尔木兹航运风险未解除。
-- 美元和利率仍压制金价，与上期基本相同：美元指数约 106.3，接近 21 个月高位；10 年期美债约 5.03%；1 月加息概率约 83%。偏空。
-- 据 23 日报道，中国考虑扩大稀土出口管制，中美摩擦升温（仅一家来源，待核实），略利多避险。央行购金：无新消息。
+- PCE 已公布（23 日 21:30，UTC+8）：11 月核心环比 0.2%，符合预期；核心同比 3.4%（前值 3.3%），约三年新高；总体同比 3.8%，高于预期的 3.7%。同时公布的初请 18.1 万（预期 19 万），三季度 GDP 终值 4.3%。1 月加息概率约 85%（上期 83%）。偏空。
+- 金价先跌后回：数据后跌破 3,590，日内低点 3,568，守住 22 日低点约 3,567。Kitco 24 日 01:59 买价 3,609.2（+0.30%），比上期高约 7 美元。利空后未续跌，短线空头动能减弱。
+- 美元指数约 106.3（+0.2%），接近 21 个月高位；10 年期美债约 5.03%，均与上期基本相同。偏空。
+- 地缘：伊朗称第三艘油轮在霍尔木兹以东触雷起火（约 23 日 05:20，未获独立证实）。路透称中国考虑限制甚至全面禁止稀土出口，是否决定未知。均略利多避险；但布伦特仍跌约 3%，至 91 美元。央行购金：无新消息。
 
 ## 比特币和加密
-- 急涨回吐后企稳：CoinGlass 20:00 报 BTC 47,213，比上期高约 0.3%，24 小时涨 4.4%（区间 44,922–49,580）。ETH 1,519，基本持平；SOL 59.1，比上期高约 1.4%。暂无新方向。
-- 杠杆仍偏多（新）：BTC 未平仓量约 368 亿美元，24 小时增 3.8%；资金费率 0.0098%（上期 0.0094%）。24 小时爆仓约 3.04 亿美元，其中空单 2.27 亿。若 PCE 偏热，多头易被挤压，偏空。
-- 现货 ETF：无新消息。22 日净流出约 7,738 万美元，仍只有 crypto.news 一家报道。
-- 黑客、交易所、稳定币和监管：未查到 22–23 日的新消息。
+- PCE 后 BTC 下探再回升：23 日 23:19 最低 46,073（Coinbase），CoinGlass 24 日 01:55 报 46,869，比上期低约 0.7%。22 日急涨已回吐一部分，加息预期偏空。ETH 1,511（-0.5%），SOL 58.97（-0.2%），均为较上期。
+- 杠杆：BTC 未平仓约 367 亿美元，与上期相近；资金费率降至 0.0083%（上期 0.0098%）。24 小时爆仓 3.30 亿美元，其中空单 2.33 亿、多单 0.97 亿。多头热度略降，中性。
+- 现货 ETF：22 日 BTC 净流出约 7,738 万美元，现已有多家来源证实，此前 21 日流出约 2.17 亿；ETH 流出约 3,250 万，结束三日流入。偏空。23 日数据未查到。
+- 土耳其交易所 Paribu 热钱包被盗约 1,360 万美元（23 日 03:24 起），涉及 CHZ 和球迷代币；平台称全额赔付，提现分批恢复。对大盘影响小，CHZ 波动风险高。
 
 ## 接下来 24 小时
-- **23 日 21:30（UTC+8）：11 月 PCE**。核心环比预期 0.2%（前值 0.3%），核心同比预期 3.3%（前值 3.3%）。同时公布三季度 GDP 终值（预期 4.3%）、耐用品订单（预期 -0.5%）和个人收支。
-- 23 日 23:00：11 月新屋销售（预期 66 万）；23:30：EIA 原油库存；24 日 02:00：5 年期 TIPS 拍卖。影响较小。
-- 24 日 17:00：SOSO 解锁约 2,346 万枚（新查到时间，数据待核实）。
-- 稍晚于 24 小时：24 日 21:30 初请失业金（预期 19 万；另有来源称 23 日公布）；22:00 MON 解锁约 9.92 亿枚（待核实）；22:30 美联储理事库克讲话。
+- 24 日 17:00：SOSO 解锁（时间沿用上期，数量待核实）。
+- 24 日 22:00：MON 解锁，多数来源称约 9.92 亿枚，各家数字不一（时间沿用上期）。
+- 24 日 22:30：美联储理事库克讲话。
+- 初请已于 23 日公布，24 日不再有。无其他重要数据。
+- 稍晚于 24 小时：25 日 02:45 COMEX 黄金提前收盘，至 28 日 07:00 重开（以 CME 公告为准）；25 日 16:00 约 98 亿美元 BTC 期权到期。
 
 ## 对交易的提示
-- PCE 就在本时段内：20:30 到 22:00（公布后第一根小时线收盘）不宜新开仓，未成交挂单要谨慎。数据偏热利空黄金和 BTC，偏冷则可能引发反弹、挤压空头；首波走势可能反转。
-- BTC 关注 47,000 和 49,000–51,000 阻力区。做空 MON、SOSO 要防解锁前后急动。圣诞前流动性薄，25 日 16:00 还有约 98 亿美元 BTC 期权到期。
+- 未来 6 小时没有重要数据，但圣诞前流动性薄，突破容易是假的。黄金在 3,567–3,568 两次止跌，追空要谨慎；BTC 关注 46,000 支撑和 47,000 上方阻力。
+- 油轮、稀土消息随时可能引发跳动。做空 CHZ、SOSO、MON 要防急拉急跌。
 
 ## 来源
 - https://www.kitco.com/charts/gold
+- http://www.kitco.com/news/article/2026-12-23/spot-gold-slips-below-3600oz-us-core-pce-rises-02-november-final-gdp-rises
+- https://finviz.com/calendar/economic?dateFrom=2026-12-21
 - https://tradingeconomics.com/commodity/gold
-- https://tradingeconomics.com/commodity/brent-crude-oil
 - https://tradingeconomics.com/united-states/currency
 - https://tradingeconomics.com/united-states/government-bond-yield
-- https://www.tmgm.com/en-in/analysis/market-news/article/gold-consolidates-near-3-600-ahead-of-us-pce-inflation-data-202612231039
-- https://www.cnbc.com/2026/12/23/oil-price-today-wti-brent-hormuz.html
+- https://tradingeconomics.com/commodity/brent-crude-oil
+- https://www.nation.com.pk/23-Dec-2026/iran-says-3rd-oil-tanker-caught-fire-striking-naval-mine-east-strait-hormuz
+- https://oilprice.com/Latest-Energy-News/World-News/China-Weighs-Rare-Earth-Export-Ban-to-Counter-US-Chip-Bill.html
+- https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report
 - https://www.coinglass.com/currencies/BTC
 - https://www.coinglass.com/currencies/ETH
 - https://www.coinglass.com/currencies/SOL
-- https://crypto.news/why-is-bitcoin-price-up-today-anthropic-quantum
-- https://finviz.com/calendar/economic?dateFrom=2026-12-21
-- https://panews.io/articles/01a29342-9707-7633-895b-3e83c6c02506
+- https://thecryptobasic.com/2026/12/23/bitcoin-and-ethereum-etfs-lose-109-8-million-as-ethereums-three-day-inflow-streak-ends/
+- https://globaleye24.com/news/spot-bitcoin-etfs-lose-77-4m-on-tuesday-after-216-7m-outflow-6662
+- https://crypto.news/paribu-crypto-exchange-hack-13-million-loss
+- https://en.coinotag.com/monad-992-42-million-mon-unlock-december-24
+- https://www.mql5.com/en/blogs/post/785308
 - https://blockchainreporter.net/bitcoin-options-expiry-december-25-max-pain/
