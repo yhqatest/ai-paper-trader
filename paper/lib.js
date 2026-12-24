@@ -105,21 +105,52 @@ const GOLD_PAUSED = true;
 const LESSONS = path.join(DIR, 'lessons.md'); // the daily review's lessons, read by every run
 // The rules this run trades under, stamped on every log line and in experiment.json (paper/health.js) so results from
 // different rule sets aren't mixed up. Bump it with every material change to the rules, prompts, model or fills.
-const RULE_VERSION = '2026-12-24.1';
+const RULE_VERSION = '2026-12-24.2';
 // The rules are frozen for a 4-week evaluation until this date (UTC+8): only bug fixes that don't change trading behaviour may
 // land before then, and they must NOT bump RULE_VERSION — a version bump restarts the go-live clock (paper/golive.js).
 const RULES_FROZEN_UNTIL = '2027-01-21';
 const GOLD = 'XAUTUSDT';      // Tether Gold, 1 token = 1 troy oz; the owner wants gold watched every run
 
+// State is written atomically (a temp file renamed over state.json), so a crash mid-write can't leave half a file.
+// Log lines for changes settle (and sellSpot / closeFutures) make to the state are not appended at once: they wait on the
+// state object (logLater) and saveState writes them only after the state that contains the change is on disk. Before
+// 12-24 a close was appended first and the state saved later by the caller; when anything in between failed (a Bitget
+// timeout on the next coin), the position was still open in state.json and the next run closed and logged it again.
+// For a crash between the two writes, the waiting lines are saved inside state.json (pendingLog) first, and loadState
+// appends any of them the log doesn't have yet, so each line is logged exactly once.
+const PENDING = Symbol('pendingLog'); // not enumerable to JSON.stringify, so never written as such
+function writeAtomic(file, text) {
+  const tmp = `${file}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, text);
+  fs.renameSync(tmp, file);
+}
+function appendLines(lines) {
+  if (!lines.length) return;
+  // A log whose last line was cut off (a crash mid-append) gets a newline first, so the next line stays parseable.
+  let prefix = '';
+  try { const fd = fs.openSync(LOG, 'r'), b = Buffer.alloc(1), size = fs.fstatSync(fd).size; if (size) fs.readSync(fd, b, 0, 1, size - 1); fs.closeSync(fd); if (size && b[0] !== 10) prefix = '\n'; } catch {}
+  fs.appendFileSync(LOG, prefix + lines.map(l => l + '\n').join(''));
+}
 function loadState() {
   const s = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : {cash: START_CASH, start: START_CASH, positions: {}, started: new Date().toISOString()};
   s.futures ||= {};
   s.orders ||= [];
+  if (s.pendingLog) { // the last save stopped between state.json and the log
+    const have = new Set(fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').split('\n') : []);
+    appendLines(s.pendingLog.filter(l => !have.has(l)));
+    delete s.pendingLog;
+    writeAtomic(STATE, JSON.stringify(s, null, 2) + '\n');
+  }
   return s;
 }
 function saveState(s) {
   fs.mkdirSync(DIR, {recursive: true});
-  fs.writeFileSync(STATE, JSON.stringify(s, null, 2) + '\n');
+  const lines = s[PENDING] || [];
+  if (!lines.length) return writeAtomic(STATE, JSON.stringify(s, null, 2) + '\n');
+  writeAtomic(STATE, JSON.stringify({...s, pendingLog: lines}, null, 2) + '\n');
+  appendLines(lines);
+  s[PENDING] = [];
+  writeAtomic(STATE, JSON.stringify(s, null, 2) + '\n');
 }
 function readLog() {
   return fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [];
@@ -138,11 +169,15 @@ process.on('exit', () => {
     if (!old || old < marketAt) fs.writeFileSync(MARKET, JSON.stringify({market_data_at: marketAt}) + '\n');
   } catch {}
 });
+const logLine = entry => JSON.stringify({time: new Date().toISOString(), run: process.env.RUN_ID || 'local', ...entry, rule_version: RULE_VERSION,
+  event_type: EXECUTIONS.includes(entry.action) ? 'execution' : 'decision', ...marketAt && {market_data_at: marketAt}});
 function appendLog(entry) {
   fs.mkdirSync(DIR, {recursive: true});
-  const line = {time: new Date().toISOString(), run: process.env.RUN_ID || 'local', ...entry, rule_version: RULE_VERSION,
-    event_type: EXECUTIONS.includes(entry.action) ? 'execution' : 'decision', ...marketAt && {market_data_at: marketAt}};
-  fs.appendFileSync(LOG, JSON.stringify(line) + '\n');
+  appendLines([logLine(entry)]);
+}
+// A line about a change to `state`, written by the next saveState(state) after the state itself (see PENDING above).
+function logLater(state, entry) {
+  (state[PENDING] ||= []).push(logLine(entry));
 }
 
 async function bitget(pathAndQuery) {
@@ -278,7 +313,9 @@ function riskToday(log, now = Date.now()) {
     .reduce((a, e) => a + e.qty * Math.abs(e.price - e.stop) + 2 * (e.fee || 0), 0);
 }
 
-// Where the portfolio stood when today (UTC+8) began, recorded the first time it's asked for each day.
+// Where the portfolio stood when today (UTC+8) began. settle records it first thing on a new day (dayOpen below), before
+// any of today's stops or take-profits, valued at the prices of 00:00 UTC+8. This is the fallback for a state settle
+// hasn't seen yet today: then the value the caller passes is recorded, the first time it's asked for each day.
 function dayStart(state, total) {
   const date = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
   if (state.day?.date !== date) state.day = {date, total};
@@ -300,7 +337,7 @@ function sellSpot(state, symbol, frac, price, extra) {
   state.cash += back;
   if (frac >= 1) delete state.positions[symbol];
   else Object.assign(p, {qty: p.qty - qty, cost: p.cost - cost});
-  appendLog({action: 'sell', symbol, price, qty, usdt: back, fee: gross * FEE, pnl: back - cost, ...extra});
+  logLater(state, {action: 'sell', symbol, price, qty, usdt: back, fee: gross * FEE, pnl: back - cost, ...extra});
   return {qty, back, pnl: back - cost};
 }
 
@@ -329,7 +366,7 @@ function closeFutures(state, symbol, frac, price, extra) {
   state.cash += back;
   if (frac >= 1) delete state.futures[symbol];
   else Object.assign(p, {qty: p.qty - qty, margin: p.margin - margin, cost: p.cost - cost});
-  appendLog({action: 'close', symbol, side: p.side, leverage: p.leverage, price, qty, usdt: back, fee, pnl: back - cost, ...extra});
+  logLater(state, {action: 'close', symbol, side: p.side, leverage: p.leverage, price, qty, usdt: back, fee, pnl: back - cost, ...extra});
   return {back, pnl: back - cost};
 }
 
@@ -352,7 +389,7 @@ function tighten(state, symbol, levels, price, auto, why) {
   if (!ok.length) return null;
   const stop = d > 0 ? Math.max(...ok) : Math.min(...ok), from = p.stop;
   p.stop = stop; p.autoStop = auto; // trade.js stops refuses to loosen it from here on
-  appendLog({action: 'stops', symbol, side: p.side, stop, take: p.take, auto, reason: `${auto}：${why}，止损 ${from} → ${stop}（代码自动收紧，只收不放）`});
+  logLater(state, {action: 'stops', symbol, side: p.side, stop, take: p.take, auto, reason: `${auto}：${why}，止损 ${from} → ${stop}（代码自动收紧，只收不放）`});
   return `${symbol} ${p.side} auto-stop ${auto}: ${from} → ${stop}`;
 }
 // M10 (see M10_ATR above): after BTC's `side` position closed, `how` saying how (Chinese). Gold is left alone, as in the
@@ -408,14 +445,43 @@ function stopFill(symbol, long, stop, open) {
   return +(worst * (1 + (long ? -1 : 1) * slip(symbol))).toPrecision(8);
 }
 const utc8 = ms => new Date(ms + 8 * 3600000).toISOString().slice(5, 16).replace('T', ' ');
+// The price of a coin at `at` (ms): the open of the first 1-minute candle starting at or after it, or null.
+async function priceAt(symbol, futures, at) {
+  try {
+    const k = await bitget(futures ? `/api/v2/mix/market/candles?symbol=${symbol}&productType=USDT-FUTURES&granularity=1m&startTime=${at}&endTime=${at + 5 * 60000}&limit=5`
+      : `/api/v2/spot/market/candles?symbol=${symbol}&granularity=1min&startTime=${at}&endTime=${at + 5 * 60000}&limit=5`);
+    const c = k.map(x => x.map(Number)).filter(x => x[0] >= at).sort((a, b) => a[0] - b[0])[0];
+    return c && c[1] > 0 ? c[1] : null;
+  } catch { return null; }
+}
+// The portfolio as it stands (before this settle) valued at 00:00 UTC+8 `boundary`: each position at its price then, or,
+// opened after it or with no price to be had, at its own entry (its value before any of today's moves).
+async function dayOpen(state, boundary) {
+  let total = state.cash;
+  for (const [symbol, p] of Object.entries(state.positions)) {
+    const after = Date.parse(p.opened || p.checked || 0) > boundary, px = !after && await priceAt(symbol, false, boundary);
+    total += px ? p.qty * px : p.cost;
+  }
+  for (const [symbol, p] of Object.entries(state.futures)) {
+    const after = Date.parse(p.opened || p.checked || 0) > boundary, px = !after && await priceAt(symbol, true, boundary);
+    total += equity(p, px || p.entry);
+  }
+  return total;
+}
+// Each position is checked up to the start of the last candle read (it may still be forming), so the next settle reads
+// that candle again in full: before 12-24 checked was set to now, and the rest of a forming minute was never looked at.
+// Re-reading it can't settle twice: a hit closes the position, funding counts only settlements after p.funded, and the
+// best price is a max / min. p.mark is the last price read (the candle's close), for paper/golive.js.
 async function settle(state) {
   const out = [], now = Date.now();
+  const today = new Date(now + 8 * 3600000).toISOString().slice(0, 10);
+  if (state.day?.date !== today) state.day = {date: today, total: await dayOpen(state, Date.parse(today + 'T00:00:00+08:00'))};
   for (const [symbol, p] of Object.entries(state.positions)) {
     if (!p.stop || !p.checked) continue;
     const from = Date.parse(p.checked);
-    const candles = await bitget(`/api/v2/spot/market/candles?symbol=${symbol}&granularity=${now - from > 1000 * 60000 ? '15min' : '1min'}&startTime=${from}&endTime=${now}&limit=1000`);
-    p.checked = new Date(now).toISOString();
-    for (const k of candles.sort((a, b) => a[0] - b[0])) {
+    const candles = (await bitget(`/api/v2/spot/market/candles?symbol=${symbol}&granularity=${now - from > 1000 * 60000 ? '15min' : '1min'}&startTime=${from}&endTime=${now}&limit=1000`)).sort((a, b) => a[0] - b[0]);
+    if (candles.length) Object.assign(p, {checked: new Date(+candles.at(-1)[0]).toISOString(), mark: +candles.at(-1)[4], markAt: new Date(now).toISOString()});
+    for (const k of candles) {
       const [open, high, low] = [+k[1], +k[2], +k[3]];
       const hit = low <= p.stop ? ['stop', stopFill(symbol, true, p.stop, open), '止损'] : p.take && high >= p.take ? ['take', p.take, '止盈'] : null;
       if (!hit) continue;
@@ -434,7 +500,8 @@ async function settle(state) {
     const [rates, candles] = await Promise.all([
       bitget(`/api/v2/mix/market/history-fund-rate?symbol=${symbol}&productType=USDT-FUTURES&pageSize=50`),
       bitget(`/api/v2/mix/market/candles?symbol=${symbol}&productType=USDT-FUTURES&granularity=${now - from > 1000 * 60000 ? '15m' : '1m'}&startTime=${from}&endTime=${now}&limit=1000`)]);
-    const due = rates.filter(r => +r.fundingTime > from && +r.fundingTime <= now).sort((a, b) => a.fundingTime - b.fundingTime);
+    const funded = Date.parse(p.funded || p.checked);
+    const due = rates.filter(r => +r.fundingTime > funded && +r.fundingTime <= now).sort((a, b) => a.fundingTime - b.fundingTime);
     let price = p.entry;
     const fund = until => {
       while (due.length && +due[0].fundingTime <= until) {
@@ -443,8 +510,9 @@ async function settle(state) {
         out.push(`${symbol} funding ${(+r.fundingRate * 100).toFixed(4)}% → ${paid >= 0 ? 'paid' : 'received'} ${Math.abs(paid).toFixed(4)} USDT`);
       }
     };
-    p.checked = new Date(now).toISOString();
-    for (const k of candles.sort((a, b) => a[0] - b[0])) {
+    candles.sort((a, b) => a[0] - b[0]);
+    if (candles.length) Object.assign(p, {checked: new Date(+candles.at(-1)[0]).toISOString(), mark: +candles.at(-1)[4], markAt: new Date(now).toISOString()});
+    for (const k of candles) {
       fund(+k[0]);
       const [open, high, low] = [+k[1], +k[2], +k[3]], liq = liqPrice(p), long = p.side === 'long';
       const hit = level => long ? low <= level : high >= level, nearer = (a, b) => long ? Math.max(a, b) : Math.min(a, b);
@@ -458,7 +526,7 @@ async function settle(state) {
         } else {
           if (symbol === 'BTCUSDT') btcExit = [p.side, `${at} 强平`];
           delete state.futures[symbol];
-          appendLog({action: 'liquidated', symbol, side: p.side, leverage: p.leverage, price: liq, qty: p.qty, usdt: 0, pnl: -p.cost, reason: `${at} 价格触及强平价 ${liq.toPrecision(6)}，保证金全部亏损`});
+          logLater(state, {action: 'liquidated', symbol, side: p.side, leverage: p.leverage, price: liq, qty: p.qty, usdt: 0, pnl: -p.cost, reason: `${at} 价格触及强平价 ${liq.toPrecision(6)}，保证金全部亏损`});
           out.push(`${symbol} ${p.side} LIQUIDATED at ${liq.toPrecision(6)} (${at}), lost ${p.cost.toFixed(2)} USDT`);
         }
         break;
@@ -474,6 +542,7 @@ async function settle(state) {
     }
     if (state.futures[symbol]) {
       fund(now);
+      p.funded = new Date(now).toISOString();
       const line = await lockProfit(state, symbol);
       if (line) out.push(line);
     }

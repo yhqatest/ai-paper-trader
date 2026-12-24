@@ -44,7 +44,9 @@ const row = t => `${t.symbol.padEnd(14)} last ${t.lastPr}  1h ${ch[t.symbol] ? p
     daily.forEach((c, i) => console.log(new Date(c[0] + 8 * HOUR).toISOString().slice(0, 10), c[1], c[2], c[3], c[4], c[5], i === daily.length - 1 ? '  ← 今天，未收盘' : ''));
     return;
   }
+  // Saved at once, before anything else here can fail (lib.js saveState then logs settle's closes).
   const state = loadState(), settled = await settle(state);
+  saveState(state);
   if (process.env.WAKE_REASON) console.log(`== Why you were woken: ${process.env.WAKE_REASON}\n   (you run after every hourly close and in between only when something happens; positions are settled every 15 minutes without you)\n`);
   if (settled.length) console.log(`== Since your last run\n${settled.map(l => '  ' + l).join('\n')}\n`);
   const v = value(state, tk, ftk), day = dayStart(state, v.total), btc = await btcTrend();

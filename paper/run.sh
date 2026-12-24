@@ -12,7 +12,9 @@ NAME=$1
 export STATE_DIR=$2 PROPOSALS_FILE=$PWD/proposals-$NAME.jsonl
 rm -f "$PROPOSALS_FILE"
 mkdir -p "$STATE_DIR"
-opus() { claude -p "$(node paper/prompt.js "$1")" --model opus --allowedTools "${@:2}"; }
+# File tools are denied outright (the allow lists below are the only way to act); WebFetch, where allowed, can still
+# read any URL (residual risk: prompt injection from fetched pages).
+opus() { claude -p "$(node paper/prompt.js "$1")" --model opus --disallowedTools Read Grep Glob Edit Write NotebookEdit --allowedTools "${@:2}"; }
 
 if [ -s "$STATE_DIR/log.jsonl" ] && node paper/lessons.js due; then
   echo "::group::$NAME daily review"

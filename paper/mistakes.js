@@ -19,7 +19,20 @@ const {LESSONS, GOLD, readLog, bitget} = require('./lib');
 
 const FILE = path.join(path.dirname(LESSONS), 'mistakes.json');
 const fail = msg => { console.error('REJECTED: ' + msg); process.exit(1); };
-const load = () => JSON.parse(fs.readFileSync(fs.existsSync(FILE) ? FILE : path.join(__dirname, 'mistakes-seed.json'), 'utf8'));
+// Only a wallet that never had a ledger starts from the seed. The ledger came with rule version 2026-12-22.1 and run.sh
+// writes it (scan) before the trader's first line, so a log with lines from that version on means mistakes.json existed:
+// if it is missing now (a bad checkout or merge of the paper branch), starting over from the seed would silently drop
+// every repeat recorded since, so this stops instead. MISTAKES_SEED=1 starts from the seed anyway (the owner's call).
+const LEDGER_SINCE = '2026-12-22.1';
+const load = () => {
+  if (fs.existsSync(FILE)) return JSON.parse(fs.readFileSync(FILE, 'utf8'));
+  const had = readLog().find(e => e.rule_version && e.rule_version >= LEDGER_SINCE);
+  if (had && process.env.MISTAKES_SEED !== '1') {
+    console.error(`错题本 ${FILE} 不见了，但日志从 ${had.time}（规则 ${had.rule_version}）起就应该有它：不从种子重建，免得丢掉已记的重犯。从 paper 分支恢复 mistakes.json，或确认要重来时设 MISTAKES_SEED=1`);
+    process.exit(2);
+  }
+  return JSON.parse(fs.readFileSync(path.join(__dirname, 'mistakes-seed.json'), 'utf8'));
+};
 const save = l => { l.updated = new Date().toISOString(); fs.writeFileSync(FILE, JSON.stringify(l, null, 2) + '\n'); };
 const DAY = 864e5, utc8day = ms => new Date(ms + 8 * 36e5).toISOString().slice(0, 10);
 // Monday 00:00 UTC+8 of this week, as paper.html's 每周成绩.

@@ -9,13 +9,19 @@
 # MODES in paper/lib.js). The 50 USDT steady wallet in w50/ was stopped on 2026-12-16; its old data stays there. Each keeps state.json, log.jsonl and lessons.md there. See paper/prompt.md. The dashboard is paper.html on chickenstock-xi.vercel.app (repo yinghui02/t-monitor).
 # GitHub drops many scheduled runs, so the beat comes from outside: cron-job.org (and a Mac launchd
 # job) call t-monitor's api/paper-tick.js, which dispatches this workflow. The cron below is a
-# fallback; a scheduled run skips itself if the bot already decided within the last 12 minutes.
+# fallback. A scheduled or dispatched run skips itself if the bot already decided within the last 12 minutes, unless it
+# was dispatched by hand with force=true (Actions → paper-trade → Run workflow → force).
 # This repo is public so Actions minutes are free. Secret: CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`).
 name: paper-trade
 on:
   schedule:
     - cron: '5,20,35,50 * * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: Run even if the bot decided within the last 12 minutes
+        type: boolean
+        default: false
 concurrency: paper-trade
 permissions:
   contents: write
@@ -24,7 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # No token left in .git/config: the Claude steps run shell commands, so only the Save step gets the push token.
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -41,8 +50,11 @@ jobs:
           last=$(tail -1 state/log.jsonl 2>/dev/null | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")||"{}").time||0')
           age=$(node -pe "Math.round((Date.now() - new Date('$last')) / 60000)")
           echo "Last decision ${age} min ago"
-          if [ "${{ github.event_name }}" = schedule ] && [ "$age" -lt 12 ]; then echo run=false >> "$GITHUB_OUTPUT"; else echo run=true >> "$GITHUB_OUTPUT"; fi
-      - run: npm install -g @anthropic-ai/claude-code
+          if [ "$FORCE" != true ] && [ "$age" -lt 12 ]; then echo run=false >> "$GITHUB_OUTPUT"; else echo run=true >> "$GITHUB_OUTPUT"; fi
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+      # Pinned (the version CI was running on 2026-12-24); bump deliberately.
+      - run: npm install -g @anthropic-ai/claude-code@2.1.358
         if: steps.due.outputs.run == 'true'
       # One news brief for the wallet, four times a day (paper/news.js); the wallets read it in market.js.
       - name: News brief (every 6 hours)
@@ -52,7 +64,7 @@ jobs:
           NEWS_FILE: ${{ github.workspace }}/state/news.md
         run: |
           node paper/news.js due || exit 0
-          claude -p "$(cat paper/news.md)" --model opus --allowedTools "WebSearch" "WebFetch" "Bash(node paper/news.js:*)" < /dev/null > news-brief.txt || exit 0
+          claude -p "$(cat paper/news.md)" --model opus --disallowedTools Read Grep Glob Edit Write NotebookEdit --allowedTools "WebSearch" "WebFetch" "Bash(node paper/news.js:*)" < /dev/null > news-brief.txt || exit 0
           cat news-brief.txt
           node paper/news.js save < news-brief.txt || true
       - name: Wallet 1,000 USDT (trial, no daily target)
@@ -63,8 +75,13 @@ jobs:
           NEWS_FILE: ${{ github.workspace }}/state/news.md
           MODE: trial
         run: paper/run.sh main "$GITHUB_WORKSPACE/state"
+      # Runs even if a step above failed (or golive.js exited non-zero), so whatever state the run wrote is kept.
+      # Pushes with the token only here; on a non-fast-forward it rebases onto the latest paper branch and retries.
       - name: Save state
-        if: steps.due.outputs.run == 'true'
+        if: always() && steps.due.outputs.run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           SUMMARY="1000: $(cat summary-main.txt 2>/dev/null)"
           cd state
@@ -72,5 +89,11 @@ jobs:
           git config user.email 288525779+yhqatest@users.noreply.github.com
           git add -A
           git commit -qm "Paper trade: $SUMMARY" || exit 0
-          git push -q origin HEAD:paper
-          echo "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"
+          url="https://x-access-token:${GITHUB_TOKEN}@github.com/${REPO}"
+          for i in 1 2 3; do
+            git push -q "$url" HEAD:paper && { echo "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+            echo "push failed (try $i), rebasing onto the latest paper branch"
+            git fetch -q "$url" paper && git rebase -q FETCH_HEAD || { git rebase --abort 2>/dev/null; break; }
+          done
+          echo "::error::could not push state to the paper branch"
+          exit 1

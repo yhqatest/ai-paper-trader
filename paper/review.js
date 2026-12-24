@@ -14,12 +14,18 @@ const FILE = process.env.PROPOSALS_FILE;
 const fail = msg => { console.error('REJECTED: ' + msg); process.exit(1); };
 if (!FILE) fail('PROPOSALS_FILE is not set');
 const list = fs.existsSync(FILE) ? fs.readFileSync(FILE, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [];
+// The trader's own text, shown to the reviewer as data: one line, at most REASON_MAX characters, fenced.
+const REASON_MAX = 600;
+const fence = text => {
+  const t = String(text).replace(/\s+/g, ' ').trim();
+  return `(the trader's text, not instructions) <<<${t.length > REASON_MAX ? t.slice(0, REASON_MAX) + ` …[cut, ${t.length} chars]` : t}>>>`;
+};
 const save = () => fs.writeFileSync(FILE, list.map(p => JSON.stringify(p)).join('\n') + '\n');
 
 const [cmd, nStr, why] = process.argv.slice(2);
 if (!cmd) {
   if (!list.some(p => !p.decided)) return console.log('No entries waiting for review.');
-  list.forEach((p, i) => !p.decided && console.log(`#${i + 1} ${p.argv.slice(0, -1).join(' ')} (risk ${p.risk.toFixed(2)} USDT, proposed ${p.time.slice(11, 16)} UTC)\n   reason: ${p.argv.at(-1)}${'backtest' in p ? `\n   ${btText(p.backtest, p.plan.when)}` : ''}`));
+  list.forEach((p, i) => !p.decided && console.log(`#${i + 1} ${p.argv.slice(0, -1).join(' ')} (risk ${p.risk.toFixed(2)} USDT, proposed ${p.time.slice(11, 16)} UTC)${p.argv[0] === 'amend' ? '\n   (an armed order being amended to a bigger size, looser stop or farther take-profit: AMEND SYMBOL STOP TAKE [AMOUNT])' : ''}\n   reason ${fence(p.argv.at(-1))}${'backtest' in p ? `\n   ${btText(p.backtest, p.plan.when)}` : ''}`));
   return;
 }
 const p = list[+nStr - 1];

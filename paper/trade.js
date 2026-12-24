@@ -20,7 +20,9 @@
 //                                                           after a wick into the top of a range closes back under it)
 //   node paper/trade.js amend SYMBOL STOP TAKE [AMOUNT] "reason"   (moves an armed order's stop / take-profit, and its size
 //                                                           if given, and extends it ORDER_HOURS from now; the trigger stays,
-//                                                           every rule is checked again, no second review)
+//                                                           every rule is checked again; with PROPOSALS_FILE a bigger size,
+//                                                           looser stop or farther take-profit goes to the reviewer like a new
+//                                                           order, shrinking or tightening is direct; counts as a trade per run)
 //   node paper/trade.js cancel SYMBOL "reason"             (drops that coin's order)
 // Decisions:
 //   node paper/trade.js hold "reason"                      (records a no-trade decision)
@@ -76,7 +78,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   let [action, ...args] = process.argv.slice(2);
   // An order: `order above|below LEVEL` or `order reject ZONE LEVEL` in front of an entry's own arguments.
   // amending = the armed order being amended, its entry arguments rebuilt with the new stop, take-profit and size.
-  let order = null, amending = null;
+  let order = null, amending = null, riskier = false;
   if (action === 'order') {
     const when = args.shift(), zone = when === 'reject' ? +args.shift() : undefined, level = +args.shift();
     action = args.shift();
@@ -93,7 +95,10 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     amending = loadState().orders.find(o => o.symbol === symbol);
     if (!amending) fail(`没有 ${symbol} 的挂单`);
     if (!(+stop > 0) || !(+take > 0) || !reason || (amount != null && !(+amount > 0))) fail(USAGE);
-    const a = [...amending.argv], at = a[0] === 'buy' ? 3 : 4;
+    const a = [...amending.argv], at = a[0] === 'buy' ? 3 : 4, long = amending.side !== 'short';
+    // A bigger size, a looser stop or a farther take-profit is a new risk decision: with PROPOSALS_FILE it goes to the
+    // reviewer like a new order; shrinking or tightening stays direct.
+    riskier = (amount != null && +amount > +a[2]) || (long ? +stop < +a[at] : +stop > +a[at]) || (long ? +take > +a[at + 1] : +take < +a[at + 1]);
     [a[at], a[at + 1]] = [stop, take];
     if (amount != null) a[2] = amount;
     a[a.length - 1] = `${a.at(-1).replace(/〔改单：[\s\S]*?〕/g, '')}〔改单：${reason}〕`;
@@ -181,7 +186,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (futures) [amount, leverage, stop, take, reason] = [+args[1], +args[2], +args[3], +args[4], args[5]];
   else [amount, leverage, stop, take, reason] = [+args[1], 1, +args[2], +args[3], args[4]];
   if (!(amount > 0) || !(stop > 0) || !(take > 0) || !reason) fail(USAGE);
-  const proposing = !!PROPOSALS && !amending;
+  const proposing = !!PROPOSALS && (!amending || riskier);
   const {info, adjusted} = await gate({amount, leverage, stop, take, order, propose: proposing});
   const {price, long, exposure, fee, loss, atr} = info;
   // An order filling past its level or with little of today's risk left is shrunk to fit (risk.js).
@@ -193,7 +198,10 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     if (proposing) return propose(symbol, loss, long, plan(), false);
     if (order) return arm(state, order, symbol, long, plan(), [action, ...args], amending);
     const qty = amount * (1 - FEE) / price, p = state.positions[symbol] || {qty: 0, cost: 0};
-    state.positions[symbol] = {qty: p.qty + qty, cost: p.cost + amount, stop, take, checked: new Date().toISOString(), ...exitRule(true, atr, stop)};
+    // An add-on keeps the old part's failure level and 1R (invalid / risk0) if it has them: the early-exit rule stays the
+    // one the position was opened with (the gate refuses an add-on with a looser stop); a first fill sets its own.
+    const rule = p.invalid ? {invalid: p.invalid, risk0: p.risk0} : exitRule(true, atr, stop);
+    state.positions[symbol] = {qty: p.qty + qty, cost: p.cost + amount, stop, take, checked: new Date().toISOString(), ...rule};
     state.cash -= amount;
     saveState(state);
     appendLog({action, symbol, price, qty, usdt: amount, fee, stop, take, reason, ...filled()});
@@ -213,11 +221,12 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
 
 // An order is proposed with its 时光机 backtest (paper/backtest.js), which the reviewer sees and the log keeps.
 async function propose(symbol, loss, long, plan, futures) {
-  const order = process.argv[2] === 'order', side = long ? 'long' : 'short';
+  const amend = process.argv[2] === 'amend', order = amend || process.argv[2] === 'order', side = long ? 'long' : 'short';
   const bt = order ? await backtest({symbol, futures, side, ...plan}).catch(() => null) : undefined;
   fs.appendFileSync(PROPOSALS, JSON.stringify({time: new Date().toISOString(), argv: process.argv.slice(2), symbol, side, risk: loss, plan, ...order && {backtest: bt}}) + '\n');
   if (order) console.log(btText(bt, plan.when));
-  console.log(order ? `OK proposed order: passes every rule at the trigger (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run; once approved it waits up to ${ORDER_HOURS}h and fills at the first run after the trigger (${orderWhen({...plan, side: long ? 'long' : 'short'})}), with the rules checked again then.`
+  console.log(amend ? `OK proposed amendment (bigger size, looser stop or farther take-profit): passes every rule at the trigger (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run; until then the armed order stays as it was.`
+    : order ? `OK proposed order: passes every rule at the trigger (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run; once approved it waits up to ${ORDER_HOURS}h and fills at the first run after the trigger (${orderWhen({...plan, side: long ? 'long' : 'short'})}), with the rules checked again then.`
     : `OK proposed: passes every rule (risk ${loss.toFixed(2)} USDT). A second AI reviews it after this run and fills it at the price then, or rejects it.`);
 }
 
