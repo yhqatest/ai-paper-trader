@@ -1,9 +1,9 @@
 {
-  "id": "trial-2026-12-24.1",
+  "id": "trial-2026-12-24.2",
   "name": "1000 USDT · 试运行模式",
   "model": "Claude Opus（交易 + 审核 + 每日复盘）",
-  "rule_version": "2026-12-24.1",
-  "started_at": "2026-12-24T03:59:18.717Z",
+  "rule_version": "2026-12-24.2",
+  "started_at": "2026-12-24T08:01:30.816Z",
   "benchmark": "同一时点用起始资金买入并持有 BTC",
   "variant": "trial：每笔风险 3%、同方向 6%、最高 5x、日亏 6% 停手、只用挂单开仓"
 }
