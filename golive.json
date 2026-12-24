@@ -2,7 +2,7 @@
   "rule_version": "2026-12-24.1",
   "since": "2026-12-24T04:01:03.129Z",
   "frozen_until": "2027-01-21",
-  "checked_at": "2026-12-24T04:01:44.545Z",
+  "checked_at": "2026-12-24T04:15:35.457Z",
   "status": "collecting",
   "earliest": "2027-01-21",
   "checks": [
@@ -51,7 +51,7 @@
     {
       "key": "uptime",
       "label": "最长断档（小时）",
-      "value": 0,
+      "value": 0.2,
       "target": "≤ 3 小时",
       "ok": true
     }
