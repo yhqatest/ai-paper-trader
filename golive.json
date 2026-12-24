@@ -2,7 +2,7 @@
   "rule_version": "2026-12-24.1",
   "since": "2026-12-24T04:01:03.129Z",
   "frozen_until": "2027-01-21",
-  "checked_at": "2026-12-24T06:46:53.135Z",
+  "checked_at": "2026-12-24T07:01:07.948Z",
   "status": "collecting",
   "earliest": "2027-01-21",
   "checks": [
@@ -58,20 +58,6 @@
     {
       "key": "risk_gate",
       "label": "统一风控",
-      "value": 1,
-      "target": "已完成",
-      "ok": true
-    },
-    {
-      "key": "exchange_stops",
-      "label": "止损挂在交易所",
-      "value": 1,
-      "target": "已完成",
-      "ok": true
-    },
-    {
-      "key": "reconcile",
-      "label": "启动对账",
       "value": 1,
       "target": "已完成",
       "ok": true
