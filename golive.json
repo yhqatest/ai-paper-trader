@@ -2,14 +2,14 @@
   "rule_version": "2026-12-24.1",
   "since": "2026-12-24T04:01:03.129Z",
   "frozen_until": "2027-01-21",
-  "checked_at": "2026-12-24T05:00:41.094Z",
+  "checked_at": "2026-12-24T05:15:35.903Z",
   "status": "collecting",
   "earliest": "2027-01-21",
   "checks": [
     {
       "key": "days",
       "label": "规则版本已运行天数",
-      "value": 0,
+      "value": 0.1,
       "target": "≥ 28 天",
       "ok": false
     },
