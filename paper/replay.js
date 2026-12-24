@@ -6,7 +6,8 @@
 //     at that hourly close? Orders that expired untriggered would never have traded and are left out.
 // Each case runs against Bitget's 1-minute candles (hourly candles to skip ahead) for up to HORIZON after the entry:
 // the first candle to reach the stop or the take-profit decides (both in one minute counts as the stop); if neither
-// is reached it is marked at the last price. Unfinished cases are played again on later runs.
+// is reached it is marked at the last price. Unfinished cases are played again on later runs. The stop stays where it was
+// (the last `stops` line, the code's M10 / M16 moves included): the code's later stop moves (lib.js) aren't played out.
 // Volume (12-09): for every order that triggered, filled or not, the trigger candle's volume against the 24 hours before
 // it, with what it made (a fill) or would have made (a case above). Since 12-20 a loud trigger (≥VOLUME_X) fills at half
 // risk (LOUD_RISK in lib.js), so keep watching whether loud fills keep losing.

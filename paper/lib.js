@@ -24,6 +24,9 @@ const MODES = {
 // third and fourth fills (+68, +62.5); at 15% only part of the fourth.
   aggressive: {label: '激进', risk: 0.05, side: 0.08, leverage: 10, futMargin: 0.8, weight: 0.5, dailyLoss: 0.1, dailyRisk: 0.15, target: 20, ordersOnly: true},
   steady: {label: '稳健', risk: 0.02, side: 0.04, leverage: 5, futMargin: 0.6, weight: 0.6, dailyLoss: 0.05, dailyRisk: 0.06, target: 0, ordersOnly: true},
+// trial (12-24): the go-live trial. The +20 USDT/day target pushed every entry to ~64 USDT of risk, and since 12-16 the
+// wallet averaged about −5 USDT a day; the trial trades smaller, without a target, for the 4-week evaluation (RULES_FROZEN_UNTIL).
+  trial: {label: '试运行', risk: 0.03, side: 0.06, leverage: 5, futMargin: 0.6, weight: 0.5, dailyLoss: 0.06, dailyRisk: 0.09, target: 0, ordersOnly: true},
   normal: {label: '标准', risk: 0.025, side: 0.04, leverage: 5, futMargin: 0.5, weight: 0.3, dailyLoss: 0.05, dailyRisk: 0.075, target: 0},
 };
 const MODE = MODES[process.env.MODE] ? process.env.MODE : 'normal', M = MODES[MODE];
@@ -79,6 +82,19 @@ const VOLUME_X = 1.5, LOUD_RISK = 0.5;
 // the last two hourly closes is dropped (paper/orders.js): far orders held a slot without filling (12-20: a 48000 order kept
 // for 22 hours at 2.3–5.7 ranges away). Played back from 12-09, it would have dropped 5 orders, none of which ever filled.
 const FAR_ATR = 3;
+// An order can only be placed or amended while its trigger (a reject order's zone, otherwise its level) is within this many
+// hourly ranges of the price (12-24). By then 121 orders had been placed and 18 filled (14.9%), and 57 cancels were "too far
+// from price" or "cancel and re-place elsewhere": orders 1.0–1.9 ranges away filled within 16 hours, 3.3–5.7 away never in ~40.
+const ORDER_NEAR_ATR = 2;
+// Stops the code moves by itself in settle (12-24), from the mistake ledger:
+// M10: when a BTC futures position closes (stop, take-profit, liquidation or the AI's own close), every other crypto futures
+// position on the same side gets its stop pulled to its swing extreme since entry (short: highest high, long: lowest low)
+// plus M10_ATR hourly ranges, if that is tighter. Three alts left with their stops after BTC's exit all lost (−64.70, SOL −35.05).
+const M10_ATR = 1;
+// M16: once a futures position's best open profit has reached LOCK_R of its initial risk (entry to its first stop), the stop goes
+// to at least break-even after fees and slippage, then trails the latest hourly swing extreme ± TRAIL_ATR hourly ranges. The
+// same SOL short was +31 before closing −35.05, and a BTC short that was +87 banked only +27.99.
+const LOCK_R = 0.8, TRAIL_ATR = 1;
 // A reject order's stop is at least this many hourly ranges beyond its zone, so the wick that reaches the zone doesn't take
 // the stop too (12-20; the reviewer twice caught stops 54 and 60 past the high). Measured from the 12-hour high instead it
 // would have blocked the NEAR fill (+26.9), so it is measured from the zone; no fill since 12-09 had less than 1.2.
@@ -89,7 +105,10 @@ const GOLD_PAUSED = true;
 const LESSONS = path.join(DIR, 'lessons.md'); // the daily review's lessons, read by every run
 // The rules this run trades under, stamped on every log line and in experiment.json (paper/health.js) so results from
 // different rule sets aren't mixed up. Bump it with every material change to the rules, prompts, model or fills.
-const RULE_VERSION = '2026-12-22.1';
+const RULE_VERSION = '2026-12-24.1';
+// The rules are frozen for a 4-week evaluation until this date (UTC+8): only bug fixes that don't change trading behaviour may
+// land before then, and they must NOT bump RULE_VERSION — a version bump restarts the go-live clock (paper/golive.js).
+const RULES_FROZEN_UNTIL = '2027-01-21';
 const GOLD = 'XAUTUSDT';      // Tether Gold, 1 token = 1 troy oz; the owner wants gold watched every run
 
 function loadState() {
@@ -314,9 +333,69 @@ function closeFutures(state, symbol, frac, price, extra) {
   return {back, pnl: back - cost};
 }
 
+// Hourly perpetual candles [time, open, high, low, close], oldest first; the last one is still forming.
+async function futHourly(symbol, limit) {
+  return (await bitget(`/api/v2/mix/market/candles?symbol=${symbol}&productType=USDT-FUTURES&granularity=1H&limit=${limit}`))
+    .map(x => x.slice(0, 5).map(Number)).sort((a, b) => a[0] - b[0]);
+}
+// Average hourly true range of the last 25 of those candles, the same measure as hourlyAtr.
+function rangeOf(c) {
+  c = c.slice(-25);
+  const tr = c.slice(1).map(([, , h, l], i) => Math.max(h - l, Math.abs(h - c[i][4]), Math.abs(l - c[i][4])));
+  return tr.reduce((a, b) => a + b, 0) / tr.length;
+}
+// The code's own stop moves (M10, M16): the tightest of `levels` that is tighter than the stop and still on the safe side of
+// `price` (a stop past the price would fill at once), logged like the AI's `stops`. Never loosens. Returns a settle line or null.
+function tighten(state, symbol, levels, price, auto, why) {
+  const p = state.futures[symbol], d = dir(p);
+  const ok = levels.filter(x => x > 0 && d * (x - p.stop) > 0 && d * (price - x) > 0).map(x => +x.toPrecision(6)).filter(x => d * (x - p.stop) > 0);
+  if (!ok.length) return null;
+  const stop = d > 0 ? Math.max(...ok) : Math.min(...ok), from = p.stop;
+  p.stop = stop; p.autoStop = auto; // trade.js stops refuses to loosen it from here on
+  appendLog({action: 'stops', symbol, side: p.side, stop, take: p.take, auto, reason: `${auto}：${why}，止损 ${from} → ${stop}（代码自动收紧，只收不放）`});
+  return `${symbol} ${p.side} auto-stop ${auto}: ${from} → ${stop}`;
+}
+// M10 (see M10_ATR above): after BTC's `side` position closed, `how` saying how (Chinese). Gold is left alone, as in the
+// same-side rule: it doesn't move with BTC. Returns settle lines.
+async function sameSideExit(state, side, how) {
+  const out = [];
+  for (const [symbol, p] of Object.entries(state.futures)) {
+    if (symbol === 'BTCUSDT' || symbol === GOLD || p.side !== side) continue;
+    const opened = Date.parse(p.opened), c = await futHourly(symbol, Math.min(1000, Math.max(25, Math.ceil((Date.now() - opened) / HOUR) + 2)));
+    const since = c.filter(k => k[0] + HOUR > opened), atr = rangeOf(c), long = side === 'long';
+    if (!since.length || !(atr > 0)) continue;
+    const ext = long ? Math.min(...since.map(k => k[3])) : Math.max(...since.map(k => k[2]));
+    const line = tighten(state, symbol, [ext - dir(p) * M10_ATR * atr], c.at(-1)[4], 'M10',
+      `比特币${long ? '多' : '空'}单已出场（${how}），同方向的 ${symbol} 止损收到入场以来${long ? '最低' : '最高'}点 ${ext} ${long ? '下' : '上'}方 ${M10_ATR} 倍小时波幅（${atr.toPrecision(4)}）；之前 BTC 出场后山寨仓止损不动 3 次全亏（−64.70，SOL 空单 −35.05）`);
+    if (line) out.push(line);
+  }
+  return out;
+}
+// M16 (see LOCK_R above), for an open futures position whose best price since entry is p.best. The initial stop is p.stop0
+// (set at entry; for older positions the stop as first seen, unless it was already past the entry). Returns a settle line or null.
+async function lockProfit(state, symbol) {
+  const p = state.futures[symbol], d = dir(p), r = Math.abs(p.entry - p.stop0);
+  if (!(r > 0) || !(p.best > 0)) return null;
+  const bestR = d * (p.best - p.entry) / r;
+  if (!p.locked && bestR < LOCK_R) return null;
+  const c = await futHourly(symbol, 49), atr = rangeOf(c), price = c.at(-1)[4], opened = Date.parse(p.opened);
+  // The latest swing since entry: a closed hour whose low (long) / high (short) is at or past both neighbours', also closed.
+  const closed = c.slice(0, -1), at = d > 0 ? 3 : 2;
+  let swing = null;
+  for (let i = closed.length - 2; i >= 1 && closed[i][0] + HOUR > opened; i--)
+    if (d * (closed[i - 1][at] - closed[i][at]) >= 0 && d * (closed[i + 1][at] - closed[i][at]) >= 0) { swing = closed[i][at]; break; }
+  const be = p.entry * (1 + d * (2 * FUT_FEE + slip(symbol)));
+  const first = !p.locked;
+  p.locked = true;
+  return tighten(state, symbol, [be, ...swing != null ? [swing - d * TRAIL_ATR * atr] : []], price, 'M16',
+    `${first ? `最佳浮盈到过 ${bestR.toFixed(2)}R（≥${LOCK_R}R，1R = ${+r.toPrecision(6)}），止损至少移到保本加手续费 ${+be.toPrecision(6)}` : '浮盈已锁'}${swing != null ? `，再跟到最近小时线摆动${d > 0 ? '低' : '高'}点 ${swing} ${d > 0 ? '下' : '上'}方 ${TRAIL_ATR} 倍小时波幅（${atr.toPrecision(4)}）` : ''}；之前 SOL 空单浮盈 +31 最后亏 −35.05，BTC 空单浮盈 +87 只拿到 +27.99`);
+}
+
 // Catches positions up with what happened since they were last checked, against 1-minute candles (15-minute
 // when the gap is over 1000 minutes), in time order: spot stop-loss / take-profit, and for futures funding
 // settlements, stop-loss / take-profit and liquidation. Within one candle the stop counts before the take-profit.
+// Then the code's own stop moves, at the end of each settle (not candle by candle, as a bot checking every run would):
+// M16 locks in a futures position's profit, and M10 tightens the same-side alts after BTC's position closed.
 // Times in log reasons are UTC+8. Returns lines describing what happened.
 // A stop-loss is a market order once touched, so it fills worse than its price: at the candle's open if price gapped past
 // it, then STOP_SLIP further (12-09, after NautilusTrader's fill models; filling every stop at its exact price flattered
@@ -346,8 +425,12 @@ async function settle(state) {
       break;
     }
   }
+  let btcExit = null; // [side, how] when BTC's futures position closed in this settle (M10)
   for (const [symbol, p] of Object.entries(state.futures)) {
     const from = Date.parse(p.checked);
+    // The initial stop and the best price since entry, for M16; positions opened before 12-24 start tracking now.
+    if (p.stop0 == null && dir(p) * (p.entry - p.stop) > 0) p.stop0 = p.stop;
+    p.best ??= p.entry;
     const [rates, candles] = await Promise.all([
       bitget(`/api/v2/mix/market/history-fund-rate?symbol=${symbol}&productType=USDT-FUTURES&pageSize=50`),
       bitget(`/api/v2/mix/market/candles?symbol=${symbol}&productType=USDT-FUTURES&granularity=${now - from > 1000 * 60000 ? '15m' : '1m'}&startTime=${from}&endTime=${now}&limit=1000`)]);
@@ -371,7 +454,9 @@ async function settle(state) {
           const fill = stopFill(symbol, long, p.stop, open);
           const r = closeFutures(state, symbol, 1, fill, {trigger: 'stop', reason: `${at} 触发止损 ${p.stop}，含滑点成交 ${fill}`});
           out.push(`${symbol} ${p.side} stop-loss hit at ${p.stop}, filled ${fill} with slippage (${at}), pnl ${r.pnl.toFixed(2)} USDT`);
+          if (symbol === 'BTCUSDT') btcExit = [p.side, `${at} 止损`];
         } else {
+          if (symbol === 'BTCUSDT') btcExit = [p.side, `${at} 强平`];
           delete state.futures[symbol];
           appendLog({action: 'liquidated', symbol, side: p.side, leverage: p.leverage, price: liq, qty: p.qty, usdt: 0, pnl: -p.cost, reason: `${at} 价格触及强平价 ${liq.toPrecision(6)}，保证金全部亏损`});
           out.push(`${symbol} ${p.side} LIQUIDATED at ${liq.toPrecision(6)} (${at}), lost ${p.cost.toFixed(2)} USDT`);
@@ -381,12 +466,19 @@ async function settle(state) {
       if (long ? high >= p.take : low <= p.take) {
         const r = closeFutures(state, symbol, 1, p.take, {trigger: 'take', reason: `${at} 触发止盈 ${p.take}`});
         out.push(`${symbol} ${p.side} take-profit hit at ${p.take} (${at}), pnl ${r.pnl.toFixed(2)} USDT`);
+        if (symbol === 'BTCUSDT') btcExit = [p.side, `${at} 止盈`];
         break;
       }
+      p.best = long ? Math.max(p.best, high) : Math.min(p.best, low);
       price = +k[4];
     }
-    if (state.futures[symbol]) fund(now);
+    if (state.futures[symbol]) {
+      fund(now);
+      const line = await lockProfit(state, symbol);
+      if (line) out.push(line);
+    }
   }
+  if (btcExit) out.push(...await sameSideExit(state, ...btcExit));
   return out;
 }
 
@@ -406,6 +498,6 @@ function value(state, tk, ftk = {}) {
 
 module.exports = {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, RULE_VERSION, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
   RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT, BREAKDOWN_SHORT,
-  VOLUME_X, LOUD_RISK, FAR_ATR, REJECT_STOP_ATR, GOLD_PAUSED, MAX_ORDERS, ORDER_HOURS, orderTrigger, orderWhen, utc8, slip, stopFill,
+  VOLUME_X, LOUD_RISK, FAR_ATR, ORDER_NEAR_ATR, M10_ATR, LOCK_R, TRAIL_ATR, RULES_FROZEN_UNTIL, REJECT_STOP_ATR, GOLD_PAUSED, MAX_ORDERS, ORDER_HOURS, orderTrigger, orderWhen, utc8, slip, stopFill,
   loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, lossStreak, riskBudget, riskToday, dayStart, btcAt,
-  liqPrice, openRisk, sellSpot, closeFutures, settle, value};
+  liqPrice, openRisk, sellSpot, closeFutures, sameSideExit, settle, value};

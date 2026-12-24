@@ -4,7 +4,8 @@
 # who fills or rejects them; once a day a third pass keeps the mistake ledger (paper/mistakes.js) and rewrites the lessons
 # the trader reads (paper/daily-review.md).
 # Four times a day one more pass writes a news brief the wallet reads (paper/news.md, paper/news.js).
-# One wallet runs (paper/run.sh): 1,000 USDT at the root of the `paper` branch, in aggressive mode (target +20 USDT a day;
+# One wallet runs (paper/run.sh): 1,000 USDT at the root of the `paper` branch, in trial mode since 2026-12-24 (the go-live
+# trial: smaller risk, no daily target, rules frozen until RULES_FROZEN_UNTIL; it was aggressive, +20 USDT a day, before;
 # MODES in paper/lib.js). The 50 USDT steady wallet in w50/ was stopped on 2026-12-16; its old data stays there. Each keeps state.json, log.jsonl and lessons.md there. See paper/prompt.md. The dashboard is paper.html on chickenstock-xi.vercel.app (repo yinghui02/t-monitor).
 # GitHub drops many scheduled runs, so the beat comes from outside: cron-job.org (and a Mac launchd
 # job) call t-monitor's api/paper-tick.js, which dispatches this workflow. The cron below is a
@@ -54,13 +55,13 @@ jobs:
           claude -p "$(cat paper/news.md)" --model opus --allowedTools "WebSearch" "WebFetch" "Bash(node paper/news.js:*)" < /dev/null > news-brief.txt || exit 0
           cat news-brief.txt
           node paper/news.js save < news-brief.txt || true
-      - name: Wallet 1,000 USDT (aggressive, aiming for +20 USDT a day)
+      - name: Wallet 1,000 USDT (trial, no daily target)
         if: steps.due.outputs.run == 'true'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           RUN_ID: ${{ github.run_id }}
           NEWS_FILE: ${{ github.workspace }}/state/news.md
-          MODE: aggressive
+          MODE: trial
         run: paper/run.sh main "$GITHUB_WORKSPACE/state"
       - name: Save state
         if: steps.due.outputs.run == 'true'

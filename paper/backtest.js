@@ -7,7 +7,8 @@
 // Each match enters at its close with the order's stop and take-profit distances in hourly ranges (ATR then), and is played
 // on hourly candles for up to 48 hours: stop or take-profit, whichever comes first (both in one candle counts as the stop),
 // else marked at the last close; R is net of fees and, on a stop, of the same slippage live stops fill with (lib.js). Matches don't overlap: the next starts after the last one ended.
-// The baseline enters the same way at every hourly close, so the setup's edge over a random entry shows.
+// The baseline enters the same way at every hourly close, so the setup's edge over a random entry shows. Stops stay fixed:
+// the live stop moves (M16 break-even / trailing, M10, lib.js) aren't simulated, so a matched trade can look worse than live.
 //   const {backtest, btText} = require('./backtest');   used by trade.js when an order is proposed
 const {bitget, FUT_FEE, FEE, slip} = require('./lib');
 

@@ -2,7 +2,8 @@
 // The trader used to run every 15 minutes, but entries only fill on hourly closes and most runs ended in "hold" while
 // costing as much as any other (12-09: about 0.58 USD list a run, 150–190 runs a day). Now it runs after each hourly
 // close and in between only when something happened:
-//   - a stop-loss, take-profit or liquidation, or an order filled, dropped at its trigger or expired, since its last run;
+//   - a stop-loss, take-profit or liquidation, or an order filled, dropped at its trigger or expired, since its last run
+//     (the code's own stop moves, M10 / M16 in lib.js, don't wake it: M10 comes with BTC's exit, which does);
 //   - a new news brief (paper/news.js);
 //   - price within NEAR hourly ranges of an armed order's level (a reject order's zone), at most every GAP;
 //   - an open position at least 1R in profit whose stop is not yet past the entry (time to lock it in), at most every GAP.
@@ -22,7 +23,7 @@ const quiet = () => { console.log('不用叫醒 AI：这个小时已经看过，
   if (process.argv[2] === 'ran') return fs.writeFileSync(FILE, JSON.stringify({last: new Date().toISOString()}) + '\n');
   let last = 0;
   try { last = Date.parse(JSON.parse(fs.readFileSync(FILE, 'utf8')).last) || 0; } catch {}
-  const now = Date.now(), state = loadState(), settled = (await settle(state)).filter(l => !l.includes(' funding '));
+  const now = Date.now(), state = loadState(), settled = (await settle(state)).filter(l => !l.includes(' funding ') && !l.includes(' auto-stop '));
   saveState(state);
   if (!last) go('第一次按新节奏运行');
   if (Math.floor(last / HOUR) < Math.floor(now / HOUR)) go('新的小时线收盘');

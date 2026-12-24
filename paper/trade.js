@@ -48,15 +48,19 @@
 // In a wallet whose mode is orders-only (MODES in lib.js; both wallets since 12-09), every entry must be an order.
 // Gold trades at half the risk and at most 3x. The losing streak is counted apart for gold and for crypto.
 // Spot coins need ≥10M USDT of 24h volume (gold ≥1M).
-// Stops, take-profits, funding and liquidation are applied by settle (lib.js) every run.
+// Orders (placed or amended) only with the trigger (a reject order's zone, otherwise its level) within ORDER_NEAR_ATR hourly
+// ranges of the price.
+// Stops, take-profits, funding and liquidation are applied by settle (lib.js) every run, and so are the code's own stop moves
+// (M16: profit locked from 0.8R, then trailed; M10: same-side alts tightened when BTC's position closes, here too on a close).
+// A futures entry keeps its first stop (stop0) and best price since entry (best) for M16.
 // With PROPOSALS_FILE set (the trader's pass in CI), an entry that passes every rule is queued there instead of
 // filled, and a second AI approves or rejects it afterwards (paper/review.js). Exits and stop moves happen at once.
 const fs = require('fs');
 const {backtest, btText} = require('./backtest');
 const {GOLD, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
-  GOLD_MAX_LEVERAGE, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT, BREAKDOWN_SHORT, VOLUME_X, LOUD_RISK, REJECT_STOP_ATR, GOLD_PAUSED, MAX_ORDERS, ORDER_HOURS, ORDERS_ONLY, orderWhen,
+  GOLD_MAX_LEVERAGE, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT, BREAKDOWN_SHORT, VOLUME_X, LOUD_RISK, ORDER_NEAR_ATR, REJECT_STOP_ATR, GOLD_PAUSED, MAX_ORDERS, ORDER_HOURS, ORDERS_ONLY, orderWhen,
   loadState, saveState, readLog, appendLog, tickers, futuresTickers, hourlyAtr, atrStop, recentLoss, btcTrend, riskBudget, riskToday, dayStart,
-  liqPrice, openRisk, sellSpot, closeFutures, settle, value, bitget} = require('./lib');
+  liqPrice, openRisk, sellSpot, closeFutures, sameSideExit, settle, value, bitget} = require('./lib');
 
 const fail = msg => { console.error('REJECTED: ' + msg); process.exit(1); };
 const TRADES = ['buy', 'sell', 'long', 'short', 'close'];
@@ -139,7 +143,13 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     await earlyExit(symbol, p, p.side, p.entry, price, true);
     const r = closeFutures(state, symbol, Math.min(pct, 100) / 100, price, {reason});
     saveState(state);
-    return console.log(`OK closed ${Math.min(pct, 100)}% of ${symbol} ${p.side} @ ${price}, got back ${r.back.toFixed(2)} USDT (pnl ${r.pnl.toFixed(2)})`);
+    console.log(`OK closed ${Math.min(pct, 100)}% of ${symbol} ${p.side} @ ${price}, got back ${r.back.toFixed(2)} USDT (pnl ${r.pnl.toFixed(2)})`);
+    // M10 (lib.js): BTC's position is gone, so the same-side alts' stops are tightened as after a stop or take-profit.
+    if (symbol === 'BTCUSDT' && !state.futures[symbol]) {
+      (await sameSideExit(state, p.side, '手动平仓')).forEach(l => console.log('AUTO ' + l));
+      saveState(state);
+    }
+    return;
   }
   if (action === 'stops') {
     const [stop, take, reason] = [+args[1], +args[2], args[3]], f = state.futures[symbol], p = f || state.positions[symbol];
@@ -147,6 +157,9 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
     if (!reason || !(stop > 0) || !(take > 0)) fail(USAGE);
     const long = !f || f.side === 'long', price = +(f ? ftk : tk)[symbol].lastPr;
     if (long ? !(stop < price && take > price) : !(stop > price && take < price)) fail(`止损要在现价 ${price} ${long ? '下方' : '上方'}，止盈在${long ? '上方' : '下方'}`);
+    // Once the code has tightened this position's stop (M10 / M16 in lib.js) or locked its profit, the AI may only tighten it further.
+    const auto = f && (f.autoStop || (f.locked && 'M16'));
+    if (auto && (long ? stop < f.stop : stop > f.stop)) fail(`${symbol} 的止损已由代码按 ${auto} 收紧到 ${f.stop}（${auto === 'M10' ? 'M10：比特币同方向仓位出场后山寨仓止损不动，3 次全亏 −64.70' : 'M16：浮盈到过 0.8R 后止损没动，SOL 空单 +31 变 −35.05'}），只能收紧不能放松：止损要${long ? '不低于' : '不高于'} ${f.stop}；止盈可以照常改`);
     if (f && (long ? stop <= liqPrice(f) : stop >= liqPrice(f))) fail(`止损 ${stop} 在强平价 ${fmt(liqPrice(f))} 之外`);
     Object.assign(p, {stop, take, checked: p.checked || new Date().toISOString()});
     saveState(state);
@@ -192,6 +205,11 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (+t.usdtVolume < minVolume) fail(`${symbol} 24h 成交额 ${(+t.usdtVolume / 1e6).toFixed(1)}M < ${minVolume / 1e6}M USDT`);
   if (long ? !(stop < price && take > price) : !(stop > price && take < price)) fail(`${action} 的止损要在${order ? '触发价' : '现价'} ${price} ${long ? '下方' : '上方'}，止盈在${long ? '上方' : '下方'}`);
   const risk = Math.abs(price - stop), atr = await hourlyAtr(symbol, futures), mult = atrStop(symbol);
+  // Placing or amending an order (not its fill, where `order` is null): the trigger must be within ORDER_NEAR_ATR hourly ranges.
+  if (order) {
+    const at = order.when === 'reject' ? order.zone : order.level, now = +t.lastPr, gap = Math.abs(at - now);
+    if (gap > ORDER_NEAR_ATR * atr) fail(`${order.when === 'reject' ? '冲高/下探区' : '触发价'} ${at} 离现价 ${now} 有 ${fmt(gap)}，是小时平均波幅 ${fmt(atr)} 的 ${(gap / atr).toFixed(1)} 倍，超过 ${ORDER_NEAR_ATR} 倍：121 张挂单只成交 18 张，离价 1.0–1.9 倍波幅的 16 小时内成交，3.3–5.7 倍的约 40 小时都没成交。${amending ? '这张单先留着不动（离价超过 3 倍会被自动撤掉），等价格回到 2 倍波幅以内再 amend' : `先不挂，等价格走到离它 ${fmt(ORDER_NEAR_ATR * atr)} 以内再挂，或者挂在离现价 2 倍波幅内的合格位置`}`);
+  }
   if (risk < mult * atr) fail(`止损离现价只有 ${fmt(risk)}（${(risk / price * 100).toFixed(2)}%），小于 ${mult} 倍小时平均波动 ${fmt(mult * atr)}（${(mult * atr / price * 100).toFixed(2)}%），正常波动就会打到；止损放远一点、仓位缩小`);
   if (order?.when === 'reject' && Math.abs(stop - order.zone) < REJECT_STOP_ATR * atr) fail(`被拒挂单的止损 ${stop} 离${long ? '下探区' : '冲高区'} ${order.zone} 只有 ${fmt(Math.abs(stop - order.zone))}，要至少 ${REJECT_STOP_ATR} 倍小时波幅 ${fmt(REJECT_STOP_ATR * atr)}：冲到 ${order.zone} 的那根影线常常再多走一点，止损贴着就被一起扫掉；止损放到 ${fmt(order.zone + (long ? -1 : 1) * REJECT_STOP_ATR * atr)} ${long ? '下方' : '上方'}，赚亏比不够就把止盈放远或缩小仓位`);
   const minRR = process.env.ORDER_FILL ? FILL_REWARD_RISK : MIN_REWARD_RISK;
@@ -244,7 +262,7 @@ const proposals = () => PROPOSALS && fs.existsSync(PROPOSALS) ? fs.readFileSync(
   if (amount > v.total * MAX_WEIGHT) fail(`保证金会超过组合的 ${MAX_WEIGHT * 100}%（最多 ${(v.total * MAX_WEIGHT).toFixed(2)} USDT）`);
   if (used + amount > v.total * MAX_FUT_MARGIN) fail(`合约保证金合计会超过组合的 ${MAX_FUT_MARGIN * 100}%（还能用 ${(v.total * MAX_FUT_MARGIN - used).toFixed(2)} USDT）`);
   const now = new Date().toISOString();
-  const pos = {side: action, qty: exposure / price, entry: price, margin: amount, cost: amount + fee, leverage, stop, take, funding: 0, opened: now, checked: now, ...exitRule(long, atr, stop)};
+  const pos = {side: action, qty: exposure / price, entry: price, margin: amount, cost: amount + fee, leverage, stop, take, stop0: stop, best: price, funding: 0, opened: now, checked: now, ...exitRule(long, atr, stop)};
   const liq = liqPrice(pos);
   if (long ? stop <= liq : stop >= liq) fail(`止损 ${stop} 在强平价 ${fmt(liq)} 之外，降低杠杆或把止损挪近`);
   if (PROPOSALS && !amending) return propose(symbol, loss, long, plan(), true);

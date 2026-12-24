@@ -2,8 +2,8 @@
 # One wallet's turn in CI: the daily review if it is due, armed orders whose trigger closed (paper/orders.js), then, when
 # paper/wake.js says so (after each hourly close, or when something happened), the trader, the reviewer for any proposed
 # entries, the replay of trades not taken (paper/replay.js) and a hold line if the run recorded no decision; and always
-# health.json / experiment.json (paper/health.js) and the mistake ledger's code checks (paper/mistakes.js). Each wallet is
-# its own AI with its own state, log and lessons.
+# health.json / experiment.json (paper/health.js), golive.json (paper/golive.js: has this rule version earned a real-money
+# trial?) and the mistake ledger's code checks (paper/mistakes.js). Each wallet is its own AI with its own state, log and lessons.
 #   paper/run.sh NAME STATE_DIR      (env: CLAUDE_CODE_OAUTH_TOKEN, RUN_ID; MODE aggressive/steady; START_CASH for a new wallet)
 # The prompts get the wallet's mode and limits filled in by paper/prompt.js.
 # Leaves the run's summary line in summary-NAME.txt for the commit message. A failed step doesn't stop the rest.
@@ -23,7 +23,8 @@ fi
 echo "::group::$NAME orders"
 node paper/orders.js
 echo "::endgroup::"
-# The mistake ledger's code checks (paper/mistakes.js): repeats of known mistakes found in the log, for paper.html.
+# The mistake ledger's code checks (paper/mistakes.js): repeats of known mistakes found in the log (M08, M10, M16), for
+# paper.html. M16 reads Bitget's hourly candles; if that fails it tries again next turn.
 node paper/mistakes.js scan
 
 # The trader runs after each hourly close and in between only when something happened (paper/wake.js, which also
@@ -73,3 +74,5 @@ else
 fi
 echo "$SUMMARY" > "summary-$NAME.txt"
 AI_RAN=$([ "$WOKE" = 0 ] && echo 1 || echo 0) WAKE_REASON="$WAKE" node paper/health.js "$REASON"
+# The go-live check of the current rule version over its whole run so far, for paper.html (paper/golive.js).
+node paper/golive.js
