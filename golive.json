@@ -1,8 +1,8 @@
 {
   "rule_version": "2026-12-24.1",
-  "since": "2026-12-24T03:59:18.764Z",
+  "since": "2026-12-24T04:01:03.129Z",
   "frozen_until": "2027-01-21",
-  "checked_at": "2026-12-24T03:59:18.764Z",
+  "checked_at": "2026-12-24T04:01:44.545Z",
   "status": "collecting",
   "earliest": "2027-01-21",
   "checks": [
@@ -51,9 +51,9 @@
     {
       "key": "uptime",
       "label": "最长断档（小时）",
-      "value": null,
+      "value": 0,
       "target": "≤ 3 小时",
-      "ok": false
+      "ok": true
     }
   ],
   "summary": "规则 2026-12-24.1 还在积累记录：已跑 0 天、平仓 0 笔，最早 2027-01-21 出结论（要满 28 天且 30 笔）",

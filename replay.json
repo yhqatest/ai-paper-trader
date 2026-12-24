@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T03:39:31.128Z",
+ "updated": "2026-12-24T04:01:44.389Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1779,6 +1779,42 @@
    "alt": 0,
    "done": true,
    "cancelled": "2026-12-23T12:01:47.524Z"
+  },
+  {
+   "id": "rejected|2026-12-24T04:01:37.002Z|XRPUSDT",
+   "time": "2026-12-24T04:01:37.002Z",
+   "symbol": "XRPUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "long",
+   "when": "reject",
+   "zone": 0.7745,
+   "level": 0.777,
+   "stop": 0.768,
+   "take": 0.792,
+   "actual": 0,
+   "note": "与#1是同一张单重复提交。冲低区0.7745只是11:00单根K线低点0.7742附近，处在24小时区间0.7536–0.7808的上部约77%处，不是区间下沿；同类形态回测18次平均-0.24R，理由自己也承认优势未经证实。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
+  },
+  {
+   "id": "rejected|2026-12-24T04:01:39.556Z|XRPUSDT",
+   "time": "2026-12-24T04:01:39.556Z",
+   "symbol": "XRPUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "long",
+   "when": "reject",
+   "zone": 0.7745,
+   "level": 0.777,
+   "stop": 0.768,
+   "take": 0.792,
+   "actual": 0,
+   "note": "冲低区0.7745只贴着11:00单根低点0.7742，在24小时区间0.7536–0.7808上部，不是区间下沿，真正的回踩低点在0.7685–0.7719；止损0.7680只比05:00低点0.7685低0.0005，贴着影线（近似M03）。同类形态18次平均-0.24R，B",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
