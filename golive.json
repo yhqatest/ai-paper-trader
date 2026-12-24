@@ -1,0 +1,61 @@
+{
+  "rule_version": "2026-12-24.1",
+  "since": "2026-12-24T03:59:18.764Z",
+  "frozen_until": "2027-01-21",
+  "checked_at": "2026-12-24T03:59:18.764Z",
+  "status": "collecting",
+  "earliest": "2027-01-21",
+  "checks": [
+    {
+      "key": "days",
+      "label": "规则版本已运行天数",
+      "value": 0,
+      "target": "≥ 28 天",
+      "ok": false
+    },
+    {
+      "key": "trades",
+      "label": "已平仓交易笔数",
+      "value": 0,
+      "target": "≥ 30 笔",
+      "ok": false
+    },
+    {
+      "key": "pf",
+      "label": "盈亏比（总盈利 ÷ 总亏损）",
+      "value": null,
+      "target": "≥ 1.3",
+      "ok": false
+    },
+    {
+      "key": "ex_best_day",
+      "label": "去掉最赚的一天后净盈亏（USDT）",
+      "value": null,
+      "target": "> 0 USDT",
+      "ok": false
+    },
+    {
+      "key": "max_dd",
+      "label": "已实现资金最大回撤（%）",
+      "value": null,
+      "target": "≤ 10%",
+      "ok": false
+    },
+    {
+      "key": "fill_rate",
+      "label": "挂单成交率（%）",
+      "value": null,
+      "target": "≥ 25%",
+      "ok": false
+    },
+    {
+      "key": "uptime",
+      "label": "最长断档（小时）",
+      "value": null,
+      "target": "≤ 3 小时",
+      "ok": false
+    }
+  ],
+  "summary": "规则 2026-12-24.1 还在积累记录：已跑 0 天、平仓 0 笔，最早 2027-01-21 出结论（要满 28 天且 30 笔）",
+  "next": "可以开始真钱小额试运行：200 USDT、每笔风险减半，跑满 4 周再决定加不加钱"
+}
