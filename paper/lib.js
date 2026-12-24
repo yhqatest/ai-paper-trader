@@ -496,7 +496,7 @@ function value(state, tk, ftk = {}) {
   return {cash: state.cash, positions, futures, total: state.cash + sum(positions) + sum(futures)};
 }
 
-module.exports = {MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, RULE_VERSION, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
+module.exports = {STATE_DIR: DIR, MODES, MODE, DAILY_TARGET, ORDERS_ONLY, LESSONS, RULE_VERSION, GOLD, START_CASH, FEE, MIN_VOLUME, MAX_WEIGHT, MAX_TRADES_PER_RUN, FUT_FEE, MIN_FUT_VOLUME, MAX_LEVERAGE, MAX_FUT_MARGIN,
   RISK_PER_TRADE, LOSS_STREAK, MIN_REWARD_RISK, FILL_REWARD_RISK, LONG_COINS, ATR_STOP, GOLD_ATR_STOP, GOLD_RISK, GOLD_MAX_LEVERAGE, COOLDOWN_HOURS, DAILY_LOSS_STOP, DAILY_RISK, SIDE_RISK, BOUNCE_NO_SHORT, BREAKDOWN_SHORT,
   VOLUME_X, LOUD_RISK, FAR_ATR, ORDER_NEAR_ATR, M10_ATR, LOCK_R, TRAIL_ATR, RULES_FROZEN_UNTIL, REJECT_STOP_ATR, GOLD_PAUSED, MAX_ORDERS, ORDER_HOURS, orderTrigger, orderWhen, utc8, slip, stopFill,
   loadState, saveState, readLog, appendLog, bitget, tickers, futuresTickers, recentChanges, hourlyAtr, atrStop, recentLoss, btcTrend, record, lossStreak, riskBudget, riskToday, dayStart, btcAt,

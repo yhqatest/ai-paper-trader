@@ -53,12 +53,39 @@ const checks = [
   check('fill_rate', '挂单成交率（%）', placed ? round(filled / placed * 100, 1) : null, '≥ 25%', placed && filled / placed >= 0.25),
   check('uptime', '最长断档（小时）', round(gap, 1), '≤ 3 小时', gap != null && gap <= 3),
 ];
+// Engineering checks for real money (value 1 = done, 0 = not, null = couldn't tell; ok only at 1):
+//   risk_gate: paper/risk.js, the one risk gate every entry passes, loads and exports a check function.
+//   exchange_stops / reconcile: live/test.js against its local Bitget mock (no network, no keys, ~2 s): stops and takes held
+//   at the exchange and moved there (exchange_stops), startup reconciliation with HALT (reconcile). live/ is kept in a private
+//   repo, not this public one: where it is absent these two checks are left out, not counted as failed.
+const riskGate = (() => {
+  try {
+    const m = require('./risk');
+    return typeof m === 'function' || typeof m?.check === 'function' || Object.entries(m || {}).some(([k, f]) => /check/i.test(k) && typeof f === 'function') ? 1 : 0;
+  } catch { return fs.existsSync(path.join(__dirname, 'risk.js')) ? 0 : null; }
+})();
+const liveTest = path.join(__dirname, '..', 'live', 'test.js');
+const liveTests = !fs.existsSync(liveTest) ? undefined : (() => {
+  try {
+    const r = require('child_process').spawnSync(process.execPath, [liveTest, '--json'], {encoding: 'utf8', timeout: 30000});
+    return JSON.parse(r.stdout.trim().split('\n').at(-1)).results;
+  } catch { return null; }
+})();
+const tagged = tag => { const t = liveTests?.filter(r => r.tags.includes(tag)); return t?.length ? (t.every(r => r.ok) ? 1 : 0) : null; };
+const stops = tagged('exchange_stops'), recon = tagged('reconcile');
+checks.push(
+  check('risk_gate', '统一风控', riskGate, '已完成', riskGate === 1),
+  ...liveTests === undefined ? [] : [
+    check('exchange_stops', '止损挂在交易所', stops, '已完成', stops === 1),
+    check('reconcile', '启动对账', recon, '已完成', recon === 1),
+  ],
+);
 const ok = k => checks.find(c => c.key === k).ok, failed = checks.filter(c => !c.ok);
 const status = !ok('days') || !ok('trades') ? 'collecting' : failed.length ? 'fail' : 'pass';
 const earliest = utc8day(since + 28 * DAY);
 const summary = {
   collecting: `规则 ${RULE_VERSION} 还在积累记录：已跑 ${Math.floor(days)} 天、平仓 ${closed.length} 笔，最早 ${earliest} 出结论（要满 28 天且 30 笔）`,
-  pass: `规则 ${RULE_VERSION} 跑满 ${Math.floor(days)} 天、${closed.length} 笔，七项检查全部通过`,
+  pass: `规则 ${RULE_VERSION} 跑满 ${Math.floor(days)} 天、${closed.length} 笔，${checks.length} 项检查全部通过`,
   fail: `规则 ${RULE_VERSION} 已够天数和笔数，但没过：${failed.map(c => c.label).join('、')}`,
 }[status];
 

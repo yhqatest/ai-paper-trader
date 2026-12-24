@@ -1,7 +1,8 @@
 // The second AI's side of entry review (paper/review.md). The trader's entries wait in $PROPOSALS_FILE
 // (see trade.js); the reviewer approves or rejects each one.
 //   node paper/review.js                    → lists the waiting entries, numbered
-//   node paper/review.js approve N "why"    → fills entry N through trade.js at the current price (all rules re-checked);
+//   node paper/review.js approve N "why"    → fills entry N through trade.js at the current price (all rules re-checked by
+//                                             the gate, paper/risk.js, kill switch included);
 //                                             an order (`order above|below LEVEL …`) is armed instead, to fill on its trigger
 //   node paper/review.js reject N "why"     → drops it and logs the rejection, which the trader sees next run
 const fs = require('fs');
