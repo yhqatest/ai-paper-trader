@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T16:00:36.375Z",
+ "updated": "2026-12-25T17:01:08.503Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1942,8 +1942,14 @@
    "take": 51050,
    "actual": 0,
    "note": "交易员已在22:01记录里声明这张算错探底深度、作废，只审第二张；而且止损48680离冲高区49250只有约1.2倍小时波幅，扫过平台低点49193再往下一点就容易被打掉，同类形态回测14次平均-0.05R。",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 49506.1,
+   "entryTime": 1798218000000,
+   "qty": 0.042828282828282827,
+   "estimated": false,
+   "alt": -2.5443135030303026,
+   "outcome": "open",
+   "exit": 49506.1,
+   "exitTime": 1798218067047,
    "done": false
   },
   {
@@ -1964,10 +1970,28 @@
    "entryTime": 1798214400000,
    "qty": 0.04048582995951417,
    "estimated": false,
-   "alt": -2.4014331983805666,
+   "alt": 0.69978137651816,
    "outcome": "open",
-   "exit": 49429.5,
-   "exitTime": 1798214436175,
+   "exit": 49506.1,
+   "exitTime": 1798218067857,
+   "done": false
+  },
+  {
+   "id": "rejected|2026-12-25T17:01:03.762Z|BTCUSDT",
+   "time": "2026-12-25T17:01:03.762Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "reject",
+   "zone": 50380,
+   "level": 50250,
+   "stop": 51160,
+   "take": 48600,
+   "actual": 0,
+   "note": "冲高区50380不是真正的区间边缘：上沿在50697–51102，50380只是18:00–20:00平台（收盘50261–50411）的中部，触发位50250离它仅130点（约0.3倍波幅），普通回摆就会成交，算不上冲高被拒。价格要先从49490涨约890点、重新站上50000",
+   "outcome": "none",
+   "alt": 0,
    "done": false
   }
  ],
@@ -2682,13 +2706,25 @@
    "loud": true
   },
   {
+   "id": "rejected|2026-12-25T14:01:56.045Z|BTCUSDT",
+   "time": "2026-12-25T14:01:56.045Z",
+   "symbol": "BTCUSDT",
+   "side": "long",
+   "source": "rejected",
+   "close": 1798218000000,
+   "pnl": -2.5443135030303026,
+   "done": false,
+   "ratio": 0.53,
+   "loud": false
+  },
+  {
    "id": "rejected|2026-12-25T14:01:56.072Z|BTCUSDT",
    "time": "2026-12-25T14:01:56.072Z",
    "symbol": "BTCUSDT",
    "side": "long",
    "source": "rejected",
    "close": 1798214400000,
-   "pnl": -2.4014331983805666,
+   "pnl": 0.69978137651816,
    "done": false,
    "ratio": 1.11,
    "loud": false
