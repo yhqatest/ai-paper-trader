@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:01:02.977Z",
+ "updated": "2026-12-25T13:16:40.277Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1909,6 +1909,24 @@
    "outcome": "none",
    "alt": 0,
    "done": false
+  },
+  {
+   "id": "rejected|2026-12-25T13:16:36.760Z|ETHUSDT",
+   "time": "2026-12-25T13:16:36.760Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "long",
+   "when": "reject",
+   "zone": 1562,
+   "level": 1568,
+   "stop": 1538,
+   "take": 1624,
+   "actual": 0,
+   "note": "冲高区1562不是区间边缘：24小时区间是1526.3–1626.1，1562在08:00–12:00平台（1555–1573）内部，触发位1568也只在平台中部。真跌到1562，就已跌破15:00低点1565和16:00低点1573.2，抬高低点的结构已坏，18:00突破160",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
@@ -2136,8 +2154,8 @@
    "side": "long",
    "source": "filled",
    "close": 1798153200000,
-   "pnl": null,
-   "done": false,
+   "pnl": 8.122109690588815,
+   "done": true,
    "ratio": 1.94,
    "loud": true
   },

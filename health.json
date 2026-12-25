@@ -1,10 +1,10 @@
 {
   "status": "healthy",
-  "last_decision_at": "2026-12-25T13:00:57.933Z",
-  "market_data_at": "2026-12-25T13:01:02.886Z",
+  "last_decision_at": "2026-12-25T13:16:36.760Z",
+  "market_data_at": "2026-12-25T13:16:40.186Z",
   "market_source": "Bitget public API",
-  "workflow_run": "51788946975",
-  "checked_at": "2026-12-25T13:01:03.108Z",
+  "workflow_run": "51790805169",
+  "checked_at": "2026-12-25T13:16:40.431Z",
   "ai_ran": true,
-  "wake_reason": "新的小时线收盘"
+  "wake_reason": "仓位被结算：BTCUSDT long stop-loss hit at 49767, filled 49742.117 with slippage (12-25 21:01), pnl 8.12 USDT"
 }
