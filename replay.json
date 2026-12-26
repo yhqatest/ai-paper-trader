@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T08:01:24.584Z",
+ "updated": "2026-12-26T09:01:05.691Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1946,10 +1946,10 @@
    "entryTime": 1798218000000,
    "qty": 0.042828282828282827,
    "estimated": false,
-   "alt": -15.649768048484848,
+   "alt": -19.50859633131307,
    "outcome": "open",
-   "exit": 49200.1,
-   "exitTime": 1798272082880,
+   "exit": 49110,
+   "exitTime": 1798275662658,
    "done": false
   },
   {
@@ -1970,10 +1970,10 @@
    "entryTime": 1798214400000,
    "qty": 0.04048582995951417,
    "estimated": false,
-   "alt": -11.688882591093176,
+   "alt": -15.336655870445343,
    "outcome": "open",
-   "exit": 49200.1,
-   "exitTime": 1798272083236,
+   "exit": 49110,
+   "exitTime": 1798275663192,
    "done": false
   },
   {
@@ -2008,8 +2008,14 @@
    "take": 1604,
    "actual": 0,
    "note": "冲高区1564还在前低1562.97、1557.7上方,没扫到区间下沿就算触发,而且触发位1567只比它高3点(约0.2倍波幅),普通回摆就会成交。按1567算赚亏比仅1.57,成交到1570只剩约1.28,低于教训要求的1.8;途中还隔着1578–1580和1593–1595两",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 1567.57,
+   "entryTime": 1798275600000,
+   "qty": 1.4805360561582641,
+   "estimated": false,
+   "alt": -2.7850126866624114,
+   "outcome": "open",
+   "exit": 1567.57,
+   "exitTime": 1798275663750,
    "done": false
   },
   {
@@ -2031,10 +2037,10 @@
    "entryTime": 1798272000000,
    "qty": 1.0236724248240563,
    "estimated": false,
-   "alt": -1.924864491362764,
+   "alt": -1.300424312220192,
    "outcome": "open",
-   "exit": 1566.96,
-   "exitTime": 1798272083837,
+   "exit": 1567.57,
+   "exitTime": 1798275664288,
    "done": false,
    "cancelled": "2026-12-26T05:01:10.692Z"
   },
@@ -2056,10 +2062,10 @@
    "entryTime": 1798272000000,
    "qty": 1.0236724248240563,
    "estimated": false,
-   "alt": -1.924864491362764,
+   "alt": -1.300424312220192,
    "outcome": "open",
-   "exit": 1566.96,
-   "exitTime": 1798272084075,
+   "exit": 1567.57,
+   "exitTime": 1798275664817,
    "done": false
   }
  ],
@@ -2780,7 +2786,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798218000000,
-   "pnl": -15.649768048484848,
+   "pnl": -19.50859633131307,
    "done": false,
    "ratio": 0.53,
    "loud": false
@@ -2792,9 +2798,21 @@
    "side": "long",
    "source": "rejected",
    "close": 1798214400000,
-   "pnl": -11.688882591093176,
+   "pnl": -15.336655870445343,
    "done": false,
    "ratio": 1.11,
+   "loud": false
+  },
+  {
+   "id": "rejected|2026-12-26T01:01:45.137Z|ETHUSDT",
+   "time": "2026-12-26T01:01:45.137Z",
+   "symbol": "ETHUSDT",
+   "side": "long",
+   "source": "rejected",
+   "close": 1798275600000,
+   "pnl": -2.7850126866624114,
+   "done": false,
+   "ratio": 0.69,
    "loud": false
   },
   {
@@ -2804,7 +2822,7 @@
    "side": "long",
    "source": "cancelled",
    "close": 1798272000000,
-   "pnl": -1.924864491362764,
+   "pnl": -1.300424312220192,
    "done": false,
    "ratio": 0.82,
    "loud": false
@@ -2816,7 +2834,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798272000000,
-   "pnl": -1.924864491362764,
+   "pnl": -1.300424312220192,
    "done": false,
    "ratio": 0.82,
    "loud": false
