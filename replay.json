@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:01:05.708Z",
+ "updated": "2026-12-26T18:02:31.608Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1928,10 +1928,10 @@
    "entryTime": 1798282800000,
    "qty": 1.1479591836734695,
    "estimated": false,
-   "alt": 0.2651877551019153,
+   "alt": 1.9297285714284982,
    "outcome": "open",
-   "exit": 1576.28,
-   "exitTime": 1798304462340,
+   "exit": 1577.73,
+   "exitTime": 1798308149036,
    "done": false
   },
   {
@@ -1976,10 +1976,10 @@
    "entryTime": 1798214400000,
    "qty": 0.04048582995951417,
    "estimated": false,
-   "alt": -6.425724696356333,
+   "alt": -5.219246963562695,
    "outcome": "open",
-   "exit": 49330.1,
-   "exitTime": 1798304462896,
+   "exit": 49359.9,
+   "exitTime": 1798308149511,
    "done": false
   },
   {
@@ -1998,7 +1998,7 @@
    "note": "冲高区50380不是真正的区间边缘：上沿在50697–51102，50380只是18:00–20:00平台（收盘50261–50411）的中部，触发位50250离它仅130点（约0.3倍波幅），普通回摆就会成交，算不上冲高被拒。价格要先从49490涨约890点、重新站上50000",
    "outcome": "none",
    "alt": 0,
-   "done": false
+   "done": true
   },
   {
    "id": "rejected|2026-12-26T01:01:45.137Z|ETHUSDT",
@@ -2018,10 +2018,10 @@
    "entryTime": 1798275600000,
    "qty": 1.4805360561582641,
    "estimated": false,
-   "alt": 10.110456362476121,
+   "alt": 12.257233643905675,
    "outcome": "open",
-   "exit": 1576.28,
-   "exitTime": 1798304463636,
+   "exit": 1577.73,
+   "exitTime": 1798308150059,
    "done": false
   },
   {
@@ -2043,10 +2043,10 @@
    "entryTime": 1798272000000,
    "qty": 1.0236724248240563,
    "estimated": false,
-   "alt": 7.615762507997375,
+   "alt": 9.100087523992304,
    "outcome": "open",
-   "exit": 1576.28,
-   "exitTime": 1798304464150,
+   "exit": 1577.73,
+   "exitTime": 1798308150443,
    "done": false,
    "cancelled": "2026-12-26T05:01:10.692Z"
   },
@@ -2088,10 +2088,10 @@
    "entryTime": 1798272000000,
    "qty": 1.0236724248240563,
    "estimated": false,
-   "alt": 7.615762507997375,
+   "alt": 9.100087523992304,
    "outcome": "open",
-   "exit": 1576.28,
-   "exitTime": 1798304464848,
+   "exit": 1577.73,
+   "exitTime": 1798308150941,
    "done": false
   }
  ],
@@ -2812,7 +2812,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798282800000,
-   "pnl": 0.2651877551019153,
+   "pnl": 1.9297285714284982,
    "done": false,
    "ratio": 0.9,
    "loud": false
@@ -2836,7 +2836,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798214400000,
-   "pnl": -6.425724696356333,
+   "pnl": -5.219246963562695,
    "done": false,
    "ratio": 1.11,
    "loud": false
@@ -2848,7 +2848,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798275600000,
-   "pnl": 10.110456362476121,
+   "pnl": 12.257233643905675,
    "done": false,
    "ratio": 0.69,
    "loud": false
@@ -2860,7 +2860,7 @@
    "side": "long",
    "source": "cancelled",
    "close": 1798272000000,
-   "pnl": 7.615762507997375,
+   "pnl": 9.100087523992304,
    "done": false,
    "ratio": 0.82,
    "loud": false
@@ -2872,7 +2872,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798272000000,
-   "pnl": 7.615762507997375,
+   "pnl": 9.100087523992304,
    "done": false,
    "ratio": 0.82,
    "loud": false
