@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T10:01:08.543Z",
+ "updated": "2026-12-26T11:01:10.841Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1924,8 +1924,14 @@
    "take": 1624,
    "actual": 0,
    "note": "冲高区1562不是区间边缘：24小时区间是1526.3–1626.1，1562在08:00–12:00平台（1555–1573）内部，触发位1568也只在平台中部。真跌到1562，就已跌破15:00低点1565和16:00低点1573.2，抬高低点的结构已坏，18:00突破160",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 1574.16,
+   "entryTime": 1798282800000,
+   "qty": 1.1479591836734695,
+   "estimated": false,
+   "alt": -2.1684857142857146,
+   "outcome": "open",
+   "exit": 1574.16,
+   "exitTime": 1798282866638,
    "done": false
   },
   {
@@ -1946,11 +1952,11 @@
    "entryTime": 1798218000000,
    "qty": 0.042828282828282827,
    "estimated": false,
-   "alt": -32.11295996767683,
-   "outcome": "open",
-   "exit": 48815.7,
-   "exitTime": 1798279265130,
-   "done": false
+   "alt": -38.96719835151494,
+   "outcome": "stop",
+   "exit": 48655.66,
+   "exitTime": 1798279620000,
+   "done": true
   },
   {
    "id": "rejected|2026-12-25T14:01:56.072Z|BTCUSDT",
@@ -1970,10 +1976,10 @@
    "entryTime": 1798214400000,
    "qty": 0.04048582995951417,
    "estimated": false,
-   "alt": -27.251635627530483,
+   "alt": -5.190906882591152,
    "outcome": "open",
-   "exit": 48815.7,
-   "exitTime": 1798279265655,
+   "exit": 49360.6,
+   "exitTime": 1798282867905,
    "done": false
   },
   {
@@ -2012,10 +2018,10 @@
    "entryTime": 1798275600000,
    "qty": 1.4805360561582641,
    "estimated": false,
-   "alt": -15.636065654115903,
+   "alt": 6.971719923420765,
    "outcome": "open",
-   "exit": 1558.89,
-   "exitTime": 1798279266547,
+   "exit": 1574.16,
+   "exitTime": 1798282868601,
    "done": false
   },
   {
@@ -2037,10 +2043,10 @@
    "entryTime": 1798272000000,
    "qty": 1.0236724248240563,
    "estimated": false,
-   "alt": -10.185900959692832,
+   "alt": 5.445576967370488,
    "outcome": "open",
-   "exit": 1558.89,
-   "exitTime": 1798279267079,
+   "exit": 1574.16,
+   "exitTime": 1798282869286,
    "done": false,
    "cancelled": "2026-12-26T05:01:10.692Z"
   },
@@ -2062,10 +2068,10 @@
    "entryTime": 1798272000000,
    "qty": 1.0236724248240563,
    "estimated": false,
-   "alt": -10.185900959692832,
+   "alt": 5.445576967370488,
    "outcome": "open",
-   "exit": 1558.89,
-   "exitTime": 1798279267594,
+   "exit": 1574.16,
+   "exitTime": 1798282869801,
    "done": false
   }
  ],
@@ -2780,14 +2786,26 @@
    "loud": true
   },
   {
+   "id": "rejected|2026-12-25T13:16:36.760Z|ETHUSDT",
+   "time": "2026-12-25T13:16:36.760Z",
+   "symbol": "ETHUSDT",
+   "side": "long",
+   "source": "rejected",
+   "close": 1798282800000,
+   "pnl": -2.1684857142857146,
+   "done": false,
+   "ratio": 0.9,
+   "loud": false
+  },
+  {
    "id": "rejected|2026-12-25T14:01:56.045Z|BTCUSDT",
    "time": "2026-12-25T14:01:56.045Z",
    "symbol": "BTCUSDT",
    "side": "long",
    "source": "rejected",
    "close": 1798218000000,
-   "pnl": -32.11295996767683,
-   "done": false,
+   "pnl": -38.96719835151494,
+   "done": true,
    "ratio": 0.53,
    "loud": false
   },
@@ -2798,7 +2816,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798214400000,
-   "pnl": -27.251635627530483,
+   "pnl": -5.190906882591152,
    "done": false,
    "ratio": 1.11,
    "loud": false
@@ -2810,7 +2828,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798275600000,
-   "pnl": -15.636065654115903,
+   "pnl": 6.971719923420765,
    "done": false,
    "ratio": 0.69,
    "loud": false
@@ -2822,7 +2840,7 @@
    "side": "long",
    "source": "cancelled",
    "close": 1798272000000,
-   "pnl": -10.185900959692832,
+   "pnl": 5.445576967370488,
    "done": false,
    "ratio": 0.82,
    "loud": false
@@ -2834,7 +2852,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798272000000,
-   "pnl": -10.185900959692832,
+   "pnl": 5.445576967370488,
    "done": false,
    "ratio": 0.82,
    "loud": false
