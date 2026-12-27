@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T17:01:09.646Z",
+ "updated": "2026-12-27T18:03:22.037Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1928,10 +1928,10 @@
    "entryTime": 1798282800000,
    "qty": 1.1479591836734695,
    "estimated": false,
-   "alt": 21.226922448979458,
+   "alt": 38.033044897959165,
    "outcome": "open",
-   "exit": 1594.54,
-   "exitTime": 1798390868754,
+   "exit": 1609.18,
+   "exitTime": 1798394600991,
    "done": false
   },
   {
@@ -2112,10 +2112,46 @@
    "entryTime": 1798380000000,
    "qty": 0.9560229445506692,
    "estimated": false,
-   "alt": 7.053239005736111,
-   "outcome": "open",
-   "exit": 1594.54,
-   "exitTime": 1798390869280,
+   "alt": 15.619204588910144,
+   "outcome": "take",
+   "exit": 1603.5,
+   "exitTime": 1798393740000,
+   "done": true
+  },
+  {
+   "id": "rejected|2026-12-27T18:03:15.909Z|BTCUSDT",
+   "time": "2026-12-27T18:03:15.909Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "reject",
+   "zone": 50700,
+   "level": 50500,
+   "stop": 51410,
+   "take": 48800,
+   "actual": 0,
+   "note": "交易员已要求作废，由第2张替代：理由漏写回测（同类7次平均-0.21R，差于任意时点+0.20R），满足不了“说清这次为何不同”的要求。",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
+  },
+  {
+   "id": "rejected|2026-12-27T18:03:15.937Z|BTCUSDT",
+   "time": "2026-12-27T18:03:15.937Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "reject",
+   "zone": 50700,
+   "level": 50500,
+   "stop": 51410,
+   "take": 48800,
+   "actual": 0,
+   "note": "同类冲高收回7次只有1次止盈、4次止损，平均-0.21R，差于任意时点+0.20R，理由自认区别没验证过；而且逆日线上升，低点从48674、48974抬到49274、49840，到48800要连破49274和48974。M01、M02、M03已核对，没有重犯，否决因为优势不清楚。",
+   "outcome": "none",
+   "alt": 0,
    "done": false
   }
  ],
@@ -2836,7 +2872,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798282800000,
-   "pnl": 21.226922448979458,
+   "pnl": 38.033044897959165,
    "done": false,
    "ratio": 0.9,
    "loud": false
@@ -2908,8 +2944,8 @@
    "side": "long",
    "source": "rejected",
    "close": 1798380000000,
-   "pnl": 7.053239005736111,
-   "done": false,
+   "pnl": 15.619204588910144,
+   "done": true,
    "ratio": 5.68,
    "loud": true
   }
