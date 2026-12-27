@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T01:01:17.196Z",
+ "updated": "2026-12-27T02:01:51.907Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1928,10 +1928,10 @@
    "entryTime": 1798282800000,
    "qty": 1.1479591836734695,
    "estimated": false,
-   "alt": 0.33406530612226115,
+   "alt": 4.076412244897761,
    "outcome": "open",
-   "exit": 1576.34,
-   "exitTime": 1798333274928,
+   "exit": 1579.6,
+   "exitTime": 1798336909364,
    "done": false
   },
   {
@@ -1976,10 +1976,10 @@
    "entryTime": 1798214400000,
    "qty": 0.04048582995951417,
    "estimated": false,
-   "alt": -11.231392712550548,
+   "alt": -9.267829959514112,
    "outcome": "open",
-   "exit": 49211.4,
-   "exitTime": 1798333275303,
+   "exit": 49259.9,
+   "exitTime": 1798336909788,
    "done": false
   },
   {
@@ -2018,10 +2018,10 @@
    "entryTime": 1798275600000,
    "qty": 1.4805360561582641,
    "estimated": false,
-   "alt": 10.199288525845539,
+   "alt": 15.025836068921464,
    "outcome": "open",
-   "exit": 1576.34,
-   "exitTime": 1798333275676,
+   "exit": 1579.6,
+   "exitTime": 1798336910191,
    "done": false
   },
   {
@@ -2043,10 +2043,10 @@
    "entryTime": 1798272000000,
    "qty": 1.0236724248240563,
    "estimated": false,
-   "alt": 7.677182853486763,
+   "alt": 11.014354958413177,
    "outcome": "open",
-   "exit": 1576.34,
-   "exitTime": 1798333276028,
+   "exit": 1579.6,
+   "exitTime": 1798336910604,
    "done": false,
    "cancelled": "2026-12-26T05:01:10.692Z"
   },
@@ -2088,10 +2088,28 @@
    "entryTime": 1798272000000,
    "qty": 1.0236724248240563,
    "estimated": false,
-   "alt": 7.677182853486763,
+   "alt": 11.014354958413177,
    "outcome": "open",
-   "exit": 1576.34,
-   "exitTime": 1798333276560,
+   "exit": 1579.6,
+   "exitTime": 1798336911127,
+   "done": false
+  },
+  {
+   "id": "rejected|2026-12-27T02:01:46.779Z|ETHUSDT",
+   "time": "2026-12-27T02:01:46.779Z",
+   "symbol": "ETHUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "long",
+   "when": "reject",
+   "zone": 1566,
+   "level": 1569,
+   "stop": 1550.5,
+   "take": 1603.5,
+   "actual": 0,
+   "note": "冲低位 1566 只比 05:00/06:00 的小双低 1567.21 低约 1 点，处在 1552–1605 区间中下部，不是真实区间边缘（真正的低点是 12-26 的 1552.11），属于日评写明不要反复提的区间中部回踩单；止损 1550.5 只在 1552.11 影线外",
+   "outcome": "none",
+   "alt": 0,
    "done": false
   }
  ],
@@ -2812,7 +2830,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798282800000,
-   "pnl": 0.33406530612226115,
+   "pnl": 4.076412244897761,
    "done": false,
    "ratio": 0.9,
    "loud": false
@@ -2836,7 +2854,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798214400000,
-   "pnl": -11.231392712550548,
+   "pnl": -9.267829959514112,
    "done": false,
    "ratio": 1.11,
    "loud": false
@@ -2848,7 +2866,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798275600000,
-   "pnl": 10.199288525845539,
+   "pnl": 15.025836068921464,
    "done": false,
    "ratio": 0.69,
    "loud": false
@@ -2860,7 +2878,7 @@
    "side": "long",
    "source": "cancelled",
    "close": 1798272000000,
-   "pnl": 7.677182853486763,
+   "pnl": 11.014354958413177,
    "done": false,
    "ratio": 0.82,
    "loud": false
@@ -2872,7 +2890,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798272000000,
-   "pnl": 7.677182853486763,
+   "pnl": 11.014354958413177,
    "done": false,
    "ratio": 0.82,
    "loud": false
