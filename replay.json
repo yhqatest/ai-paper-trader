@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:01:08.280Z",
+ "updated": "2026-12-27T14:01:22.896Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1928,10 +1928,10 @@
    "entryTime": 1798282800000,
    "qty": 1.1479591836734695,
    "estimated": false,
-   "alt": 18.20778979591837,
+   "alt": 10.573861224489693,
    "outcome": "open",
-   "exit": 1591.91,
-   "exitTime": 1798376467049,
+   "exit": 1585.26,
+   "exitTime": 1798380080436,
    "done": false
   },
   {
@@ -1976,10 +1976,10 @@
    "entryTime": 1798214400000,
    "qty": 0.04048582995951417,
    "estimated": false,
-   "alt": 11.521643724696416,
+   "alt": 3.1856113360323888,
    "outcome": "open",
-   "exit": 49773.4,
-   "exitTime": 1798376467700,
+   "exit": 49567.5,
+   "exitTime": 1798380080997,
    "done": false
   },
   {
@@ -2108,8 +2108,14 @@
    "take": 1603.5,
    "actual": 0,
    "note": "冲低位 1566 只比 05:00/06:00 的小双低 1567.21 低约 1 点，处在 1552–1605 区间中下部，不是真实区间边缘（真正的低点是 12-26 的 1552.11），属于日评写明不要反复提的区间中部回踩单；止损 1550.5 只在 1552.11 影线外",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 1585.26,
+   "entryTime": 1798380000000,
+   "qty": 0.9560229445506692,
+   "estimated": false,
+   "alt": -1.8186539196940723,
+   "outcome": "open",
+   "exit": 1585.26,
+   "exitTime": 1798380082309,
    "done": false
   }
  ],
@@ -2830,7 +2836,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798282800000,
-   "pnl": 18.20778979591837,
+   "pnl": 10.573861224489693,
    "done": false,
    "ratio": 0.9,
    "loud": false
@@ -2854,7 +2860,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798214400000,
-   "pnl": 11.521643724696416,
+   "pnl": 3.1856113360323888,
    "done": false,
    "ratio": 1.11,
    "loud": false
@@ -2894,6 +2900,18 @@
    "done": true,
    "ratio": 0.82,
    "loud": false
+  },
+  {
+   "id": "rejected|2026-12-27T02:01:46.779Z|ETHUSDT",
+   "time": "2026-12-27T02:01:46.779Z",
+   "symbol": "ETHUSDT",
+   "side": "long",
+   "source": "rejected",
+   "close": 1798380000000,
+   "pnl": -1.8186539196940723,
+   "done": false,
+   "ratio": 5.68,
+   "loud": true
   }
  ]
 }
