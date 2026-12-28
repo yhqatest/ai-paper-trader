@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T22:01:36.173Z",
+ "updated": "2026-12-28T23:01:16.010Z",
  "noLevels": 21,
  "cases": [
   {
@@ -2168,8 +2168,14 @@
    "take": 1601,
    "actual": 0,
    "note": "1552 不是真正的区间下沿：12-25 低点是 1526.33，止损 1534 正好在它上方约 8 点，BTC 若去扫 48208，ETH 很可能先打掉止损再反弹。BTC 04:00–07:00 连续放量下跌（359、420、299、456），低点降到 48918.7，ETH ",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 1559.11,
+   "entryTime": 1798498800000,
+   "qty": 1.2323491655969192,
+   "estimated": false,
+   "alt": -2.3056414890885746,
+   "outcome": "open",
+   "exit": 1559.11,
+   "exitTime": 1798498874776,
    "done": false
   },
   {
@@ -2191,10 +2197,10 @@
    "entryTime": 1798477200000,
    "qty": 0.03374485596707819,
    "estimated": false,
-   "alt": -2.124141497942338,
+   "alt": 0.025405827160444927,
    "outcome": "open",
-   "exit": 48618,
-   "exitTime": 1798495295878,
+   "exit": 48681.7,
+   "exitTime": 1798498875186,
    "done": false,
    "cancelled": "2026-12-28T07:58:36.207Z"
   },
@@ -3012,13 +3018,25 @@
    "loud": true
   },
   {
+   "id": "rejected|2026-12-28T00:02:59.080Z|ETHUSDT",
+   "time": "2026-12-28T00:02:59.080Z",
+   "symbol": "ETHUSDT",
+   "side": "long",
+   "source": "rejected",
+   "close": 1798498800000,
+   "pnl": -2.3056414890885746,
+   "done": false,
+   "ratio": 0.68,
+   "loud": false
+  },
+  {
    "id": "order|2026-12-28T02:01:43.948Z|BTCUSDT",
    "time": "2026-12-28T02:01:43.948Z",
    "symbol": "BTCUSDT",
    "side": "long",
    "source": "cancelled",
    "close": 1798477200000,
-   "pnl": -2.124141497942338,
+   "pnl": 0.025405827160444927,
    "done": false,
    "ratio": 0.94,
    "loud": false
