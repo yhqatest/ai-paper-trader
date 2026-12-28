@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T07:01:03.779Z",
+ "updated": "2026-12-28T07:58:43.862Z",
  "noLevels": 21,
  "cases": [
   {
@@ -1931,7 +1931,7 @@
    "alt": -31.246291836734876,
    "outcome": "open",
    "exit": 1548.83,
-   "exitTime": 1798441262726,
+   "exitTime": 1798444722864,
    "done": false
   },
   {
@@ -2171,6 +2171,26 @@
    "outcome": "none",
    "alt": 0,
    "done": false
+  },
+  {
+   "id": "order|2026-12-28T02:01:43.948Z|BTCUSDT",
+   "time": "2026-12-28T02:01:43.948Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "long",
+   "when": "reject",
+   "zone": 48200,
+   "level": 48600,
+   "stop": 47650,
+   "take": 50250,
+   "actual": 0,
+   "note": "前提已变，撤单（对照 M03）：15:00 这根放量（未收盘已 508，12 小时最大）最低打到 47688，止损 47650 离真实影线只剩 38 点，约 0.1 倍小时波幅（421）。若改成影线外 1 倍，止损要放到约 47260，从 48600 算风险 1340 点，到 5",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-28T07:58:36.207Z"
   }
  ],
  "volumeX": 1.5,
