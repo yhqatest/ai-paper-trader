@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T20:01:12.627Z",
+ "updated": "2026-12-28T21:01:48.386Z",
  "noLevels": 21,
  "cases": [
   {
@@ -2191,12 +2191,30 @@
    "entryTime": 1798477200000,
    "qty": 0.03374485596707819,
    "estimated": false,
-   "alt": -3.8248822386831276,
+   "alt": -1.0510550781891528,
    "outcome": "open",
-   "exit": 48567.6,
-   "exitTime": 1798488072432,
+   "exit": 48649.8,
+   "exitTime": 1798491708001,
    "done": false,
    "cancelled": "2026-12-28T07:58:36.207Z"
+  },
+  {
+   "id": "rejected|2026-12-28T21:01:44.317Z|BTCUSDT",
+   "time": "2026-12-28T21:01:44.317Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "short",
+   "when": "reject",
+   "zone": 49400,
+   "level": 49180,
+   "stop": 49850,
+   "take": 48110,
+   "actual": 0,
+   "note": "49180–49400 落在 47688–50423 的中部（中点约 49055），不是区间上沿；要冲到 49400 得先收复下沿 48974 并越过 48925、48950 两个高点，已不是 M14 说的下沿首次回抽受阻，而是跌破被收回大半。小时低点从 48094、48210、",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
@@ -3000,7 +3018,7 @@
    "side": "long",
    "source": "cancelled",
    "close": 1798477200000,
-   "pnl": -3.8248822386831276,
+   "pnl": -1.0510550781891528,
    "done": false,
    "ratio": 0.94,
    "loud": false
