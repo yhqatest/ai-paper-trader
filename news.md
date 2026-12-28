@@ -1,43 +1,41 @@
-<!-- updated 2026-12-28T12:02:07.143Z -->
+<!-- updated 2026-12-28T18:01:50.641Z -->
 ## 黄金
-- **新：美军空袭古巴，金价未获避险买盘。**（时间均为 UTC+8）特朗普 28 日 15:00 后宣布打击哈瓦那港的军事设施和船厂，并警告古巴若报复将遭更猛烈打击。XAUTUSDT 当小时最低 3,573，未破前低 3,571.5；此后在 3,580 至 3,590 间窄幅波动，20:00 约 3,585。Kitco 19:59 买价 3,595.7（-1.10%）。
-- **新：美元走强，利空黄金。** 彭博（约 19:00）：美元指数涨 0.2%，日元跌至 162.73，为 7 月以来最弱；10 年期美债收益率约 5.02%，基本持平。CNBC（17:26）引 LSEG：1 月加息 25 基点的概率约 87%（上期另一来源为 85%）。
-- **中东：** 伊朗称油轮触雷一事无新进展，仍未获独立证实。布伦特约 91 美元，高于早间的 89.98 美元。
-- **央行购金：** 无新消息。
+- **新：金价跌破前低，但未加速下跌。**（时间均为 UTC+8）XAUTUSDT 在 28 日 21:00 小时线最低 3,567.7，跌破 3,571.5；29 日 02:00 约 3,575。Kitco 01:58 现货买价 3,589.2（-1.28%）。Kitco 早报归因于空袭后美元走强，美元指数约 106.4，接近两年高位。
+- **新：2 年期美债拍卖偏弱，利空黄金。** 01:26 报道：中标利率 4.864%，为 2024 年 5 月以来最高；投标倍数 2.474，为 3 月以来最低。5 年期结果尚未查到。1 月加息概率约 85%，基本未变。
+- **新：达拉斯联储制造业指数降至 -1.9**（28 日公布，前值 6.8），为 4 月以来首次转负，但产出和新订单上升，影响有限。
+- **中东：** 伊朗称又有油轮触雷，未获证实；布伦特 28 日报约 90 至 91 美元。**央行购金：** 无新消息。
 
 ## 比特币和加密
-- **新：BTC 一度跌破 48,000。** 空袭消息公布的 15:00 小时线最低 47,656.7，20:00 约 48,135（24 小时约 -3.7%）；ETH 约 1,529，SOL 约 58.5。有分析指出，大部分跌幅发生在空袭消息之前，主因可能是未站稳 50,000 和假期流动性薄。偏空。
-- **新：Mt. Gox 转出 34,358 BTC（约 16.6 亿美元）。** 发生在 12:27 至 13:57，为 6 月以来首次大额转移。受托人未说明用途，没有证据显示已卖出或开始赔付。情绪偏空，实际抛压未证实。
-- **新：多头爆仓继续增加。** CoinGlass 19:55：BTC 24 小时爆仓 1.39 亿美元，79% 为多单；资金费率降至约 0%。SOL 资金费率为 -0.0062%，空头在付费，追空更易遇到反弹。
-- **ETF：** 28 日数据未出；最近一次是 24 日净流入 2.817 亿美元。**芯片法案：** 未查到中方 28 日的新反制。纳指期货跌约 1%，偏空。
+- **新：BTC 反弹，但两次未站上 49,000。** 21:00 和 23:00 小时线分别最高 48,945 和 48,927，02:00 约 48,598。ETH 约 1,544，SOL 约 59.2。
+- **新：古巴断交，暂未军事报复。** 22:34 古巴宣布与美国断交，并称此举不是升级；特朗普 00:03 称“第一阶段不是结束”。美股盘中走低：标普约 -0.5%，纳指约 -0.8%，芯片股受对华限制拖累。偏空。
+- **新：Strategy 上周（21 至 27 日）未买卖 BTC**，此前连续八周买入，略偏空。**Mt. Gox：** 受托人仍未说明，未见卖出或转入交易所的证据。
+- **杠杆：** CoinGlass 01:55：BTC 24 小时爆仓 1.44 亿美元，75% 为多单；资金费率回升至 0.0051%。SOL 费率 -0.0089%，更负，追空易遇反弹。**ETF：** 28 日数据未出。
 
 ## 接下来 24 小时
-- 28 日 21:30：美国 11 月商品贸易和库存数据，影响通常较小。
-- 28 日 22:30：美股和现货 ETF 恢复交易，为圣诞假期后首日。
-- 28 日 23:30：达拉斯联储制造业指数，影响通常较小。
-- 29 日 02:00：美国拍卖 690 亿美元 2 年期和 700 亿美元 5 年期国债，需求差会推高收益率，利空黄金。
-- 时间不定：古巴的反应，以及 Mt. Gox 受托人的说明。
-- 24 小时之后：美联储会议纪要，31 日 03:00。
+- 29 日 02:00 起：700 亿美元 5 年期美债拍卖结果，随时公布。
+- 29 日 22:00：美国 10 月房价指数，影响通常较小。
+- 29 日 23:30：达拉斯联储服务业指数，影响通常较小。
+- 30 日 02:00：440 亿美元 7 年期美债拍卖，需求差利空黄金。
+- 时间不定：古巴局势、Mt. Gox 说明、28 日 ETF 流量。
+- 24 小时之后：HBAR 30 日解锁（单一来源称约 1.79 亿美元，未核实）；美联储会议纪要 31 日 03:00。
 
 ## 对交易的提示
-- 21:30 至 23:30 最需谨慎：数据公布、美股开盘，加上市场消化空袭消息，容易急涨急跌。
-- BTC 已从 47,657 反弹，多单也已大量爆仓，追空要防回抽：下方看 47,650，上方看 48,500 和 48,900。黄金看 3,572 和 3,600。古巴若报复或 Mt. Gox 确认卖币，行情可能突变。
+- 未来 6 小时没有重磅数据，但 5 年期拍卖结果和 05:00 美股收盘前后要谨慎；假期流动性薄，消息易放大波动。
+- BTC 上方看 48,950，下方看 48,080 和 47,650。黄金跌破 3,571.5 后未延续，追空要防假突破：下方看 3,567，上方看 3,586。若美国再次空袭或古巴报复，行情可能突变。
 
 ## 来源
 - https://api.bitget.com/api/v2/mix/market/candles?symbol=XAUTUSDT&productType=USDT-FUTURES&granularity=1H&limit=10
 - https://api.bitget.com/api/v2/mix/market/candles?symbol=BTCUSDT&productType=USDT-FUTURES&granularity=1H&limit=10
-- https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES&symbol=ETHUSDT
+- https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES
 - https://www.kitco.com/charts/gold
-- https://www.swissinfo.ch/eng/us-stock-futures-dip-on-chip-concerns,-oil-slips:-markets-wrap/92602665
-- https://cnbc.com/2026/12/28/treasury-yields-holiday-week.html
+- https://www.kitco.com/news/article/2026-12-28/gold-falls-below-3590-silver-sheds-over-2-us-dollar-strengthens-following
+- https://www.tokenpost.com/news/investing/83122
+- https://stockanalysis.com/news/dallas-fed-manufacturing-index-december-2026/
+- https://www.riotimesonline.com/brent-crude-near-us90-iran-talks-hormuz-tankers
 - https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709
-- https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike
-- https://www.coindesk.com/markets/2026/12/28/u-s-attacks-cuba-bitcoin-and-gold-drop
-- https://www.financialmarkets.com/article/bitcoin-dropped-below-48000-after-the-us-strike-on-cuba-most-of-the-fall-came-be
-- https://finance.yahoo.com/markets/crypto/articles/mt-gox-dump-bitcoin-where-090446297.html
-- https://coinpaprika.com/news/mt-gox-wallets-move-34358-bitcoin
-- https://coinsprobe.com/why-bitcoin-dropped-today-cuba-airstrike-34358-btc-mt-gox-move/
+- https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html
+- https://www.sec.gov/Archives/edgar/data/0001050446/000119312526509243/mstr-20261228.htm
+- https://unchainedcrypto.com/1-66-billion-bitcoin-transfer-tied-to-mt-gox-shows-no-sign-of-a-sale-so-far/
 - https://www.coinglass.com/currencies/BTC
-- https://www.coinglass.com/currencies/SOL
-- https://www.aljazeera.com/news/liveblog/2026/12/28/iran-war-live-tehran-to-boost-defence-spending-claims-to-down-us-drone
 - https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/
+- https://tokenpost.com/news/investing/82642
