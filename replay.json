@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T01:01:11.663Z",
+ "updated": "2026-12-30T02:01:01.522Z",
  "noLevels": 21,
  "cases": [
   {
@@ -2197,10 +2197,10 @@
    "entryTime": 1798477200000,
    "qty": 0.03374485596707819,
    "estimated": false,
-   "alt": -17.31945013991775,
+   "alt": -17.653524213991624,
    "outcome": "open",
-   "exit": 48167.7,
-   "exitTime": 1798592471532,
+   "exit": 48157.8,
+   "exitTime": 1798596061322,
    "done": false,
    "cancelled": "2026-12-28T07:58:36.207Z"
   },
@@ -3036,7 +3036,7 @@
    "side": "long",
    "source": "cancelled",
    "close": 1798477200000,
-   "pnl": -17.31945013991775,
+   "pnl": -17.653524213991624,
    "done": false,
    "ratio": 0.94,
    "loud": false
