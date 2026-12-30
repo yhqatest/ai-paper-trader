@@ -2,8 +2,8 @@
   "rule_version": "2026-12-24.2",
   "since": "2026-12-24T08:01:00.074Z",
   "frozen_until": "2027-01-21",
-  "checked_at": "2026-12-30T05:01:17.217Z",
-  "status": "off_track",
+  "checked_at": "2026-12-30T05:15:38.878Z",
+  "status": "on_track",
   "earliest": "2027-01-21",
   "checks": [
     {
@@ -30,21 +30,21 @@
     {
       "key": "net",
       "label": "本版本资金变化（含未平仓按现价，USDT）",
-      "value": 5.58,
+      "value": 34.03,
       "target": "> 0 USDT",
       "ok": true
     },
     {
       "key": "ex_best_day",
       "label": "去掉最赚的一天后净盈亏（含未平仓，USDT）",
-      "value": -2.54,
+      "value": 25.91,
       "target": "> 0 USDT",
-      "ok": false
+      "ok": true
     },
     {
       "key": "max_dd",
       "label": "资金最大回撤（含未平仓，从本版本起点算，%）",
-      "value": 0.2,
+      "value": 0,
       "target": "≤ 10%",
       "ok": true
     },
@@ -70,15 +70,15 @@
       "ok": true
     }
   ],
-  "summary": "规则 2026-12-24.2 目前没达标（暂定）：去掉最赚的一天后净盈亏（含未平仓，USDT）；已跑 5 天、平仓 1 笔、持仓 1 个，2027-01-21 出最终结论",
+  "summary": "规则 2026-12-24.2 目前达标（暂定，不是结论）：已跑 5 天、平仓 1 笔、持仓 1 个，2027-01-21 出最终结论",
   "next": "规则冻结中，继续跑到 2027-01-21 出最终结论；之前不上真钱",
   "open_marks": [
     {
       "symbol": "BTCUSDT",
       "kind": "long",
       "at": "mark",
-      "price": 47968.5,
-      "pnl": -2.54
+      "price": 48537.3,
+      "pnl": 25.91
     }
   ]
 }
