@@ -1,43 +1,39 @@
-<!-- updated 2026-12-30T00:01:55.880Z -->
+<!-- updated 2026-12-30T06:01:50.407Z -->
 ## 黄金
-- **新：7 年期美债拍卖需求疲弱，利空黄金。**（时间均为 UTC+8）440 亿美元拍卖于 30 日 02:00 截止，得标利率 4.985%（上次 4.708%），高出发行前交易利率 1.5 个基点，为 2023 年 12 月以来最大。投标倍数约 2.30（上次 2.43），海外等间接买家占 50.5%，为 2021 年 2 月以来最低。未查到拍后二级市场收益率。
-- **新：金价再创日内新低，之后横盘。** Kitco 现货 07:59 报 3,540.4，日内最低 3,536.7。XAUTUSDT 在 03:00 小时线触及 3,528.3，跌破上期下方关口 3,539，08:01 约 3,532。路透称跌因是美元接近两周高位、10 年期收益率上升；今年累计跌逾 17%，FXStreet（06:58）称将是 2013 年以来最差一年。
-- **新：油价回落。** 布伦特 30 日 03:29 报 89.14 美元（-1.12%）。API 数据显示上周美国原油库存增加 850 万桶。油价走低略减通胀压力，但避险买盘也没有出现。
-- 霍尔木兹局势、央行购金：无新消息。
+（时间均为 UTC+8）
+- **新：金价创新低后小幅反弹。** XAUTUSDT 在 09:00 小时线最低 3,522.9，跌破上期低点 3,528；13:00 小时线收在 3,557.5，14:01 约 3,556。Kitco 现货 13:59 报 3,565.4（+0.65%），日内 3,531.0–3,569.6。未查到明确的反弹原因。
+- **新：美元和收益率仍在高位，压制黄金。** 路透 13:37：美元指数约 106.77，接近 22 个月高位，今年涨近 9%。10 年期收益率约 5.06%，29 日盘中最高 5.105%，收 5.063%。市场对 1 月加息 25 个基点的定价为 83.8%，一个月前为 65.5%。
+- **新：伊朗局势仍紧张，油价却续跌。** Investing.com 30 日报道，08:49 布伦特 88.90 美元（-1.4%），因 API 库存大增 850 万桶。同文称，29 日伊拉克法奥港以南有油轮附近发生爆炸；Axios 称特朗普考虑未来几周重启对伊朗的大规模军事行动；伊朗拒绝在条件未满足时谈判。局势升级会利多黄金，油价下跌则减轻通胀压力。
+- 央行购金：无新消息。
 
 ## 比特币和加密
-- **新：BTC 一度收在 48,000 下方，随后收回。** 02:00 至 04:00 连续三根小时线收在 47,827 至 47,950，最低 47,713；05:00 起收回 48,000 上方，08:01 约 48,066（24 小时 -2.1%）。ETH 约 1,537，SOL 约 59.35。未查到解释这段走势的新消息。
-- **新：爆仓仍以多头为主。** CoinGlass 07:54：24 小时爆仓 6,270 万美元，多头占 73%（上期 63%），总额不大。Bitget 资金费率：BTC +0.0042%，ETH 转负至 -0.0028%，SOL +0.0057%。
-- **新：美国法官叫停 CFTC 对单只股票永续合约的批准。** The Block 02:54 报道，法官称该机构“行为违法”。直接涉及股票永续，对 BTC 影响应有限，情绪略偏空。
-- **ETF 资金流、Mt. Gox：** 无新消息。29 日 ETF 数据未查到，最新仍是 28 日净流入约 1.48 亿美元。
+- **新：BTC 再创新低后快速反弹，对空头不利。** 12:00 小时线最低 47,673.6，跌破上期低点 47,713，但收回 47,906；13:00 小时线涨约 1.6%，最高 48,784.9，收 48,652，越过上期上方关口 48,250。14:01 ETH 约 1,576，SOL 约 60.2，24 小时均小幅上涨。未查到触发消息。
+- **新：ETF 转为小幅流出，略偏空。** SoSoValue 数据：29 日净流出 1,262 万美元，结束此前三个交易日共 4.493 亿美元的净流入（crypto.news，13:58）。
+- **新：币安 12 月 BTC 流入约 23.4 万枚**，为 2025 年 11 月以来最高月度水平（同上）。潜在抛压偏空，但存入不等于卖出。
+- **新：爆仓仍以多头为主。** CoinGlass 13:58：24 小时爆仓 7,979 万美元，多头约占 68%，总额不大。BTC 资金费率 +0.0044%。
+- 黑客、稳定币、Mt. Gox：无新消息。
 
 ## 接下来 24 小时
 - 30 日 22:45：芝加哥 PMI（12 月），预期 56.1，前值 57.4，影响中等。
-- 30 日 23:30：EIA 原油库存，可能经油价影响黄金。
-- **31 日 03:00：美联储 12 月 8–9 日会议纪要，本周重点。** 该次会议加息至 4%–4.25%；本周前瞻称市场对 1 月再加息的定价约 85%。
-- 刚过 24 小时：初请失业金，31 日 21:30。
+- 30 日 23:30：EIA 原油库存（时间沿用上期），可能经油价影响黄金。
+- **31 日 03:00：美联储 12 月 8–9 日会议纪要，本周重点。** 该次会议加息至 4%–4.25%。
+- 初请失业金：31 日 21:30，在 24 小时之外。
 - 代币解锁：未查到可靠的大额数据。
 
 ## 对交易的提示
-- 未来 6 小时没有重要数据，但假期流动性薄，突破容易反复。BTC 刚出现跌破后收回，追空要等小时收盘确认：下方看 47,713，上方看 48,250。XAUTUSDT 下方看 3,528，上方看 3,550。
-- 挂单若会留到 31 日 03:00，要提前考虑纪要风险：加息预期已很高，措辞不够强硬时，黄金和 BTC 的空头可能遇到反弹。
+- 20:00 前没有查到重要数据，但年末流动性薄，BTC 今天两边都有急动。不宜在反弹中抢先追空，等小时收盘确认：BTC 下方看 47,674，上方看 48,785；XAUTUSDT 下方看 3,523，上方看 3,559。
+- 会留到 31 日 03:00 的挂单和空头，要提前考虑纪要风险。加息预期已很高，若纪要显示委员分歧加大，美元可能回落，黄金和 BTC 可能反弹；措辞强硬则相反。
 
 ## 来源
 - https://www.kitco.com/charts/gold
-- https://thefactum.ai/articles/fcaf5edb-4154-4a56-a4a7-710be77e3064
-- https://seekingalpha.com/news/4687340-u-s-7-year-notes-draw-weakest-demand-in-years-at-final-2026-coupon-auction?feed_item_type=news
-- https://www.marketscreener.com/news/gold-falls-as-dollar-firms-traders-eye-fed-minutes-ce7959d8dd88f020
-- https://www.fxstreet.com/news/gold-slumps-below-3-550-set-for-weakest-year-since-2013-ahead-of-fed-minutes-202612292258
-- https://oilprice.com/Latest-Energy-News/World-News/API-See-US-Crude-Inventories-Surging.html
+- https://finance.yahoo.com/markets/currencies/articles/dollar-near-22-month-high-053729001.html
+- https://finscans.com/news/2026/12/30/gold-slumps-below-3550-as-10-year-yield-hits-5063-ahead-of
+- https://ng.investing.com/news/commodities-news/oil-falls-as-us-stockpile-build-offsets-hormuz-risks-renewed-iran-tensions-2878784
+- https://crypto.news/why-bitcoin-price-down-today/
 - https://www.coinglass.com/currencies/BTC
 - https://www.theblock.co/latest
-- https://crypto.news/why-is-bitcoin-price-up-today-spot-demand-etf-inflows
-- https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-28/
-- https://www.coingabbar.com/en/us-economic-calendar-2026
-- https://www.eoption.com/weekly-event-calendar-12-27-2026-12-31-2026/
+- https://actionforex.com/economic-calendar/665169-summary-12-28-1-1
 - https://api.bitget.com/api/v2/mix/market/candles?symbol=BTCUSDT&productType=USDT-FUTURES&granularity=1H&limit=8
 - https://api.bitget.com/api/v2/mix/market/candles?symbol=XAUTUSDT&productType=USDT-FUTURES&granularity=1H&limit=8
-- https://api.bitget.com/api/v2/mix/market/ticker?symbol=BTCUSDT&productType=USDT-FUTURES
-- https://api.bitget.com/api/v2/mix/market/ticker?symbol=XAUTUSDT&productType=USDT-FUTURES
 - https://api.bitget.com/api/v2/mix/market/ticker?symbol=ETHUSDT&productType=USDT-FUTURES
 - https://api.bitget.com/api/v2/mix/market/ticker?symbol=SOLUSDT&productType=USDT-FUTURES
