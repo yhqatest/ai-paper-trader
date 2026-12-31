@@ -1,44 +1,41 @@
-<!-- updated 2026-12-31T12:01:56.106Z -->
+<!-- updated 2026-12-31T18:01:45.458Z -->
 ## 黄金
-（时间均为 UTC+8，写于 31 日约 20:10）
-- **新：金价反弹停滞，短线中性偏弱。** XAUTUSDT 从 3,570.7 回落，18 点那一小时最低 3,538.8，现约 3,545。Kitco 19:59 现货报 3,557.9（+0.93%）。
-- **新：美债收益率跳升，利空黄金。** CNBC 16:51：油价上涨推动 10 年期升 8 个基点至 5.139%，2 年期 4.814%。
-- **新：美伊风险继续升温，方向不定。** 《纽约时报》称特朗普正认真考虑恢复大规模打击，尚未决定。伊朗海军 31 日称 7 艘油轮在霍尔木兹附近触雷起火，未获独立确认。避险利多黄金，但油价推高通胀和加息预期，利空黄金。
-- **新：油价涨幅扩大。** 布伦特一度约 88.8 美元（+5.3%）（RTE，31 日）。
-- 美联储：无新消息，市场仍预期 1 月再加息 25 个基点。央行购金：无新消息。
+（时间均为 UTC+8，写于 1 月 1 日约 02:10）
+- **新：金价回升，仍在区间内。** XAUTUSDT 23 点那一小时最高 3,581.6，后回落，现约 3,564。Kitco（31 日美盘早段）归因于中东避险买盘。
+- **新：初请失业金 18.8 万（31 日 21:30）**，路透预期 19 万，前值修正为 18.2 万。基本符合预期，影响中性；路透称多州系统遭网络攻击，数据可靠性下降。
+- **新：收益率和美元再走高，利空黄金。** 10 年期约 5.18%–5.19%，为六周高位；美元指数约 107.3（Stocktwits，1 日 01:19）。CME 显示 1 月 27 日加息概率约 85%。
+- **美伊：特朗普仍未宣布决定。新：** 福克斯称打击可能数日内恢复；沙特联军称胡塞在红海南部布雷（31 日）。避险利多黄金，油价推高通胀预期则利空。
+- 央行购金：无新消息。
 
 ## 比特币和加密
-- **新：BTC 高位横盘，涨势暂停。** 14 点以来在 50,657–51,414 之间，现约 50,980，未再破 51,714。ETH 约 1,638（24 小时 +3.8%），SOL 约 61.3（+1.7%）。
-- **轧空未见明显扩大。** CoinGlass 19:56：BTC 24 小时爆仓仍为 4.12 亿美元，空头占约 82%；资金费率 +0.0074%。
-- ETF：30 日净流入 5,320 万美元，数字未变。**新：** Cointelegraph 31 日统计，本周净流入 1.88 亿美元，12 月净流出 15 亿美元，短线略偏多，中期仍弱。
-- **补充（上期未列）：** Coinbase 称 25 日因 SOL 充值漏洞损失约 8,750 万美元自有资金，客户资产未受影响，漏洞已修复（CoinDesk 30 日 23:11）。影响有限。
-- 监管、稳定币：无新消息。
+- **新：BTC 跌破 5 万，回吐部分涨幅。** 23 点起两小时内从约 50,720 跌至最低 48,832.5，现约 49,130。ETH 约 1,583，SOL 约 59.3，均从日内高点明显回落。
+- **原因：** 同期美债收益率上升、美股下跌（1 日约 02:00 标普 -1.4%，纳指 -1.6%）。GlobalEye24（1 日 00:03）也这样解释，未见加密行业自身的突发利空。
+- **新：多头爆仓增加。** CoinGlass 01:56：BTC 24 小时爆仓 4.76 亿美元，其中多头 1.46 亿、空头 3.30 亿；资金费率 +0.0062%。
+- ETF：31 日数据未公布，最新仍是 30 日净流入 5,320 万美元。
+- 监管、稳定币、黑客：无新消息。
 
 ## 接下来 24 小时
-- **31 日 21:30：美国初请失业金**，预期约 18.9 万，前值 18.1 万。
-- 1 月 1 日 03:00：美国债市建议提前收盘（沿用上期）；1 日美国股市、债市休市，流动性更薄。
-- 31 日：HBAR 解锁约 1.77 亿美元，具体时间未公布（沿用上期）。
+- 没有重要数据。
+- 1 日 03:00：美国债市建议提前收盘；05:00：美股收盘。1 日美国股市、债市休市，流动性薄。
+- HBAR 约 1.77 亿美元解锁（31 日）：具体时间未公布，且为预估，代币未必当天全部流通。
 - 不定时：美国对伊朗的决定。
 
 ## 对交易的提示
-- **21:15–22:00 要小心**，初请公布叠加年末流动性薄，容易假突破。伊朗消息随时可能引发跳动，控制仓位、检查止损。
-- **BTC 未转弱前，新空单仍等小时线收盘确认**：下方看 50,650 和 50,000，上方看 51,450 和 51,714。XAUTUSDT 下方看 3,539 和 3,505，上方看 3,563 和 3,571。
+- **BTC 短线转弱，但不宜在急跌后追空**：假期流动性薄，容易反抽。新空单等小时线收盘确认，下方看 48,830，上方看 49,770 和 50,000。
+- **05:00 美股收盘前后留意波动**；伊朗消息可能让黄金和 BTC 突然跳动，控制仓位、检查止损。XAUTUSDT 下方看 3,553 和 3,539，上方看 3,582。
 
 ## 来源
-- https://www.kitco.com/charts/gold
-- https://tradingeconomics.com/commodity/gold
-- https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html
-- https://www.rte.ie/news/business/2026/1231/1604391-world-oil-prices/
-- https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran
+- http://www.kitco.com/news/article/2026-12-31/precious-metals-rally-us-jobless-claims-rise-copper-surges-new-import
+- https://wtvbam.com/2026/12/31/us-weekly-jobless-claims-edged-up-last-week/
+- https://finance.yahoo.com/economy/policy/articles/us-weekly-treasury-wrap-iran-171900603.html
+- https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html
 - https://www.iranintl.com/en/liveblog/202612267802
-- https://english.news.cn/20261231/132bf87c496b4e17b0907f2bf6d927d4/c.html
+- https://gulfnews.com/world/mena/middle-east-war-trump-weighs-new-iran-strikes-blast-heard-in-riyadh-after-aerial-threat-alert-1.500801180
+- https://globaleye24.com/news/bitcoin-falls-below-50-000-7795
 - https://www.coinglass.com/currencies/BTC
 - https://www.f1ow.com/etf-flows/btc
-- https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026
-- https://coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds
-- https://actionforex.com/economic-calendar/665169-summary-12-28-1-1
-- https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-new-years-day-holiday-2026
 - https://tokenomist.ai/research/weekly-unlock-digest-dec-28-2026-jan-3-2027-177m-year-end-hbar-release-2
+- https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-new-years-day-holiday-2026 （沿用上期）
 - https://api.bitget.com/api/v2/mix/market/candles?symbol=BTCUSDT&productType=USDT-FUTURES&granularity=1H&limit=13
 - https://api.bitget.com/api/v2/mix/market/candles?symbol=XAUTUSDT&productType=USDT-FUTURES&granularity=1H&limit=13
 - https://api.bitget.com/api/v2/mix/market/ticker?symbol=ETHUSDT&productType=USDT-FUTURES
