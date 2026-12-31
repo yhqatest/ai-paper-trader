@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:01:27.929Z",
+ "updated": "2026-12-31T12:02:20.490Z",
  "noLevels": 21,
  "cases": [
   {
@@ -2278,10 +2278,10 @@
    "entryTime": 1798686000000,
    "qty": 0.02590775269872424,
    "estimated": false,
-   "alt": -4.52605641609421,
+   "alt": -0.36786210794896945,
    "outcome": "open",
-   "exit": 50885.6,
-   "exitTime": 1798714887687,
+   "exit": 51046.1,
+   "exitTime": 1798718539957,
    "done": false
   }
  ],
@@ -2537,6 +2537,18 @@
    "pnl": null,
    "done": false,
    "ratio": 0.75,
+   "loud": false
+  },
+  {
+   "id": "fill|2026-12-31T12:01:58.065Z|ETHUSDT",
+   "time": "2026-12-31T12:01:58.065Z",
+   "symbol": "ETHUSDT",
+   "side": "long",
+   "source": "filled",
+   "close": 1798718400000,
+   "pnl": null,
+   "done": false,
+   "ratio": 0.4,
    "loud": false
   },
   {
@@ -3134,7 +3146,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798686000000,
-   "pnl": -4.52605641609421,
+   "pnl": -0.36786210794896945,
    "done": false,
    "ratio": 0.75,
    "loud": false
