@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T02:45:51.797Z",
+ "updated": "2026-12-31T03:01:15.344Z",
  "noLevels": 21,
  "cases": [
   {
@@ -2274,8 +2274,14 @@
    "take": 53300,
    "actual": 0,
    "note": "与第2条完全相同的重复挂单（50700/50950，止损49450，止盈53300），两条都批会把同一笔BTC多单的风险翻倍到约81 USDT；只保留理由更完整、已回应回测的第2条。",
-   "outcome": "none",
-   "alt": 0,
+   "entry": 50999.1,
+   "entryTime": 1798686000000,
+   "qty": 0.02590775269872424,
+   "estimated": false,
+   "alt": -1.5855264847890087,
+   "outcome": "open",
+   "exit": 50999.1,
+   "exitTime": 1798686075015,
    "done": false
   }
  ],
@@ -2519,6 +2525,18 @@
    "pnl": 58.90135277106543,
    "done": true,
    "ratio": 1.1,
+   "loud": false
+  },
+  {
+   "id": "fill|2026-12-31T03:00:53.959Z|BTCUSDT",
+   "time": "2026-12-31T03:00:53.959Z",
+   "symbol": "BTCUSDT",
+   "side": "long",
+   "source": "filled",
+   "close": 1798686000000,
+   "pnl": null,
+   "done": false,
+   "ratio": 0.75,
    "loud": false
   },
   {
@@ -3107,6 +3125,18 @@
    "pnl": -0.5246353251027822,
    "done": true,
    "ratio": 0.94,
+   "loud": false
+  },
+  {
+   "id": "rejected|2026-12-31T01:02:05.548Z|BTCUSDT",
+   "time": "2026-12-31T01:02:05.548Z",
+   "symbol": "BTCUSDT",
+   "side": "long",
+   "source": "rejected",
+   "close": 1798686000000,
+   "pnl": -1.5855264847890087,
+   "done": false,
+   "ratio": 0.75,
    "loud": false
   }
  ]
