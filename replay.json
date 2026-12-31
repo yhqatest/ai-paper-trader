@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:01:22.752Z",
+ "updated": "2026-12-31T00:02:47.268Z",
  "noLevels": 21,
  "cases": [
   {
@@ -2221,6 +2221,44 @@
    "outcome": "none",
    "alt": 0,
    "done": true
+  },
+  {
+   "id": "order|2026-12-30T20:02:02.117Z|BTCUSDT",
+   "time": "2026-12-30T20:02:02.117Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "far",
+   "side": "long",
+   "when": "reject",
+   "zone": 47700,
+   "level": 47900,
+   "stop": 47320,
+   "take": 49150,
+   "actual": 0,
+   "note": "挂单 多 BTCUSDT 跌到 47700 以下后小时线收回 47900 上方 离价太远，自动撤单：最近两根小时线收 49626.9、49971.3，离冲高区 47700 都超过 3 倍小时波幅（1330）；在离价 2 倍波幅内的合格位置重挂",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2026-12-31T00:01:43.142Z"
+  },
+  {
+   "id": "rejected|2026-12-31T00:02:42.419Z|BTCUSDT",
+   "time": "2026-12-31T00:02:42.419Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "long",
+   "when": "reject",
+   "zone": 49250,
+   "level": 49500,
+   "stop": 48760,
+   "take": 50640,
+   "actual": 0,
+   "note": "止盈 50640 压在 50184、50227、50294、50423 一串高点之上，从 49500 进到 50423 只有约 1.25 倍赚亏比，要突破多日区间上沿才够 1.5 倍；49250 是区间中上部的前阻力，还没有回踩确认，不是区间下沿。止损 48760 只在 06:0",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
