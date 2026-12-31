@@ -2,14 +2,14 @@
   "rule_version": "2026-12-24.2",
   "since": "2026-12-24T08:01:00.074Z",
   "frozen_until": "2027-01-21",
-  "checked_at": "2026-12-31T04:01:43.145Z",
+  "checked_at": "2026-12-31T04:28:04.676Z",
   "status": "on_track",
   "earliest": "2027-01-21",
   "checks": [
     {
       "key": "days",
       "label": "规则版本已运行天数",
-      "value": 6.8,
+      "value": 6.9,
       "target": "≥ 28 天",
       "ok": false
     },
@@ -30,14 +30,14 @@
     {
       "key": "net",
       "label": "本版本资金变化（含未平仓按现价，USDT）",
-      "value": 72.42,
+      "value": 70.16,
       "target": "> 0 USDT",
       "ok": true
     },
     {
       "key": "ex_best_day",
       "label": "去掉最赚的一天后净盈亏（含未平仓，USDT）",
-      "value": 13.52,
+      "value": 11.26,
       "target": "> 0 USDT",
       "ok": true
     },
@@ -77,8 +77,8 @@
       "symbol": "BTCUSDT",
       "kind": "long",
       "at": "mark",
-      "price": 51215.7,
-      "pnl": 5.4
+      "price": 51128.5,
+      "pnl": 3.14
     }
   ]
 }
