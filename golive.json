@@ -2,7 +2,7 @@
   "rule_version": "2026-12-24.2",
   "since": "2026-12-24T08:01:00.074Z",
   "frozen_until": "2027-01-21",
-  "checked_at": "2026-12-31T15:01:32.028Z",
+  "checked_at": "2026-12-31T15:15:38.705Z",
   "status": "off_track",
   "earliest": "2027-01-21",
   "checks": [
@@ -30,21 +30,21 @@
     {
       "key": "net",
       "label": "本版本资金变化（含未平仓按现价，USDT）",
-      "value": 54.35,
+      "value": 44.34,
       "target": "> 0 USDT",
       "ok": true
     },
     {
       "key": "ex_best_day",
       "label": "去掉最赚的一天后净盈亏（含未平仓，USDT）",
-      "value": -4.55,
+      "value": -14.56,
       "target": "> 0 USDT",
       "ok": false
     },
     {
       "key": "max_dd",
       "label": "资金最大回撤（含未平仓，从本版本起点算，%）",
-      "value": 0.9,
+      "value": 1.7,
       "target": "≤ 10%",
       "ok": true
     },
@@ -77,15 +77,15 @@
       "symbol": "BTCUSDT",
       "kind": "long",
       "at": "mark",
-      "price": 50711.5,
-      "pnl": -7.74
+      "price": 50484.8,
+      "pnl": -13.61
     },
     {
       "symbol": "ETHUSDT",
       "kind": "long",
       "at": "mark",
-      "price": 1634.26,
-      "pnl": -4.93
+      "price": 1629.11,
+      "pnl": -9.07
     }
   ]
 }
