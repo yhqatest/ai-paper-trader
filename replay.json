@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:01:31.848Z",
+ "updated": "2026-12-31T16:01:23.006Z",
  "noLevels": 21,
  "cases": [
   {
@@ -2278,10 +2278,30 @@
    "entryTime": 1798686000000,
    "qty": 0.02590775269872424,
    "estimated": false,
-   "alt": -8.868195768400355,
+   "alt": -37.265683501471955,
    "outcome": "open",
-   "exit": 50718,
-   "exitTime": 1798729291220,
+   "exit": 49621.9,
+   "exitTime": 1798732881875,
+   "done": false
+  },
+  {
+   "id": "close|2026-12-31T16:01:06.274Z|BTCUSDT",
+   "time": "2026-12-31T16:01:06.274Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "exit",
+   "side": "long",
+   "entry": 50946.1,
+   "at": 49591.1,
+   "stop": 49450,
+   "take": 53300,
+   "qty": 0.025909735975864687,
+   "actual": -36.884148926649914,
+   "alt": -36.884148926649914,
+   "note": "按事先定的规则认错：多单论点是放量突破 50423 后回踩站稳，但 23:00 放量 650（12 小时最大）从 50742.9 跌到 49649 收盘，收破失效位 50784.5、回踩低点 50670 和突破位 50423，是假突破；ETH 同时止损，不等 49450。",
+   "outcome": "open",
+   "exit": 49591.1,
+   "exitTime": 1798732882100,
    "done": false
   }
  ],
@@ -2534,8 +2554,8 @@
    "side": "long",
    "source": "filled",
    "close": 1798686000000,
-   "pnl": null,
-   "done": false,
+   "pnl": -36.884148926649914,
+   "done": true,
    "ratio": 0.75,
    "loud": false
   },
@@ -2546,8 +2566,8 @@
    "side": "long",
    "source": "filled",
    "close": 1798718400000,
-   "pnl": null,
-   "done": false,
+   "pnl": -26.80490791535709,
+   "done": true,
    "ratio": 0.4,
    "loud": false
   },
@@ -3146,7 +3166,7 @@
    "side": "long",
    "source": "rejected",
    "close": 1798686000000,
-   "pnl": -8.868195768400355,
+   "pnl": -37.265683501471955,
    "done": false,
    "ratio": 0.75,
    "loud": false

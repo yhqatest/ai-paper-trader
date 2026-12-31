@@ -2,7 +2,7 @@
   "rule_version": "2026-12-24.2",
   "since": "2026-12-24T08:01:00.074Z",
   "frozen_until": "2027-01-21",
-  "checked_at": "2026-12-31T15:45:35.286Z",
+  "checked_at": "2026-12-31T16:01:23.235Z",
   "status": "off_track",
   "earliest": "2027-01-21",
   "checks": [
@@ -16,35 +16,35 @@
     {
       "key": "trades",
       "label": "已平仓交易笔数（分批平仓算一笔）",
-      "value": 2,
+      "value": 4,
       "target": "≥ 30 笔",
       "ok": false
     },
     {
       "key": "pf",
       "label": "盈亏比（总盈利 ÷ 总亏损）",
-      "value": null,
+      "value": 1.05,
       "target": "≥ 1.3",
-      "ok": true
+      "ok": false
     },
     {
       "key": "net",
       "label": "本版本资金变化（含未平仓按现价，USDT）",
-      "value": 31.49,
+      "value": 3.33,
       "target": "> 0 USDT",
       "ok": true
     },
     {
       "key": "ex_best_day",
       "label": "去掉最赚的一天后净盈亏（含未平仓，USDT）",
-      "value": -27.41,
+      "value": -55.57,
       "target": "> 0 USDT",
       "ok": false
     },
     {
       "key": "max_dd",
       "label": "资金最大回撤（含未平仓，从本版本起点算，%）",
-      "value": 2.6,
+      "value": 4.6,
       "target": "≤ 10%",
       "ok": true
     },
@@ -70,22 +70,7 @@
       "ok": true
     }
   ],
-  "summary": "规则 2026-12-24.2 目前没达标（暂定）：去掉最赚的一天后净盈亏（含未平仓，USDT）；已跑 7 天、平仓 2 笔、持仓 2 个，2027-01-21 出最终结论",
+  "summary": "规则 2026-12-24.2 目前没达标（暂定）：盈亏比（总盈利 ÷ 总亏损）、去掉最赚的一天后净盈亏（含未平仓，USDT）；已跑 7 天、平仓 4 笔，2027-01-21 出最终结论",
   "next": "规则冻结中，继续跑到 2027-01-21 出最终结论；之前不上真钱",
-  "open_marks": [
-    {
-      "symbol": "BTCUSDT",
-      "kind": "long",
-      "at": "mark",
-      "price": 50214,
-      "pnl": -20.63
-    },
-    {
-      "symbol": "ETHUSDT",
-      "kind": "long",
-      "at": "mark",
-      "price": 1621.86,
-      "pnl": -14.91
-    }
-  ]
+  "open_marks": []
 }
