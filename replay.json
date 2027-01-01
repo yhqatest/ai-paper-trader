@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T21:00:58.323Z",
+ "updated": "2027-01-01T22:02:08.382Z",
  "noLevels": 21,
  "cases": [
   {
@@ -2309,6 +2309,42 @@
    "exit": 49425.275,
    "exitTime": 1798733220000,
    "done": true
+  },
+  {
+   "id": "rejected|2027-01-01T22:01:59.497Z|BTCUSDT",
+   "time": "2027-01-01T22:01:59.497Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "long",
+   "when": "reject",
+   "zone": 47700,
+   "level": 47900,
+   "stop": 47110,
+   "take": 49150,
+   "actual": 0,
+   "note": "与第2张是同一张单的旧版。05:00 放量 947 从 48863 砸到 47437.8，已扫穿 47700 下沿，收盘 47848.9 仍没收上 47900；在这根K线下半截里再探 47700、收回 47900 只有约 0.65 倍波幅，不算新的扫低确认。止盈 49150 要先",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
+  },
+  {
+   "id": "rejected|2027-01-01T22:02:03.217Z|BTCUSDT",
+   "time": "2027-01-01T22:02:03.217Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "rejected",
+   "side": "long",
+   "when": "reject",
+   "zone": 47700,
+   "level": 47900,
+   "stop": 47110,
+   "take": 49150,
+   "actual": 0,
+   "note": "05:00 放量 947（48 小时最大）从 48863 砸到 47437.8，已扫穿 47688–47702 下沿，收盘 47848.9 没收上 47900；之后只要再探 47700、收回 47900（约 0.65 倍波幅）就成交，仍在这根大跌K线的下半截，证明不了下沿守住。止",
+   "outcome": "none",
+   "alt": 0,
+   "done": false
   }
  ],
  "volumeX": 1.5,
