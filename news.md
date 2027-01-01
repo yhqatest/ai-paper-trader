@@ -1,42 +1,39 @@
-<!-- updated 2026-12-31T18:01:45.458Z -->
+<!-- updated 2027-01-01T00:02:27.399Z -->
 ## 黄金
-（时间均为 UTC+8，写于 1 月 1 日约 02:10）
-- **新：金价回升，仍在区间内。** XAUTUSDT 23 点那一小时最高 3,581.6，后回落，现约 3,564。Kitco（31 日美盘早段）归因于中东避险买盘。
-- **新：初请失业金 18.8 万（31 日 21:30）**，路透预期 19 万，前值修正为 18.2 万。基本符合预期，影响中性；路透称多州系统遭网络攻击，数据可靠性下降。
-- **新：收益率和美元再走高，利空黄金。** 10 年期约 5.18%–5.19%，为六周高位；美元指数约 107.3（Stocktwits，1 日 01:19）。CME 显示 1 月 27 日加息概率约 85%。
-- **美伊：特朗普仍未宣布决定。新：** 福克斯称打击可能数日内恢复；沙特联军称胡塞在红海南部布雷（31 日）。避险利多黄金，油价推高通胀预期则利空。
-- 央行购金：无新消息。
+（时间均为 UTC+8，写于 1 月 1 日约 08:02）
+- **新：伊朗南部传出爆炸，原因不明。** 伊朗官媒 07:13 报道阿巴斯港和格什姆岛有爆炸声，07:31 又传一起；省政府否认机场被击中（07:52）。未见美方证实或否认。若证实是美军打击，避险利多黄金，但油价上涨会推高加息预期，抵消部分利多。
+- **特朗普 31 日对 Axios 称“尚无决定”。新：** 沙特联军称拦截胡塞巡航导弹和无人机，目标包括利雅得（06:36）；五国外长计划周日访问德黑兰（05:59），属缓和信号。
+- **新：美元和收益率收在高位，利空黄金。** 10 年期约 5.20%，美元指数约 107.5；原油 31 日涨约 6%，布伦特约 90 美元。
+- **金价几乎没动：** XAUTUSDT 约 3,566，02:00 以来在 3,557–3,575 之间，爆炸消息后也无明显反应。央行购金：无新消息。
 
 ## 比特币和加密
-- **新：BTC 跌破 5 万，回吐部分涨幅。** 23 点起两小时内从约 50,720 跌至最低 48,832.5，现约 49,130。ETH 约 1,583，SOL 约 59.3，均从日内高点明显回落。
-- **原因：** 同期美债收益率上升、美股下跌（1 日约 02:00 标普 -1.4%，纳指 -1.6%）。GlobalEye24（1 日 00:03）也这样解释，未见加密行业自身的突发利空。
-- **新：多头爆仓增加。** CoinGlass 01:56：BTC 24 小时爆仓 4.76 亿美元，其中多头 1.46 亿、空头 3.30 亿；资金费率 +0.0062%。
-- ETF：31 日数据未公布，最新仍是 30 日净流入 5,320 万美元。
-- 监管、稳定币、黑客：无新消息。
+- **新：BTC 低位反弹后受阻。** 06 点那一小时最高 49,708.9；07 点那一小时（爆炸消息同期）最低 49,183.8，现约 49,350。因果未证实。ETH 约 1,599，SOL 约 59.8。
+- **新：美股收跌，拖累风险资产。** 标普 -0.90%，纳指 -0.96%，较 02:00 时的跌幅收窄。
+- **新：杠杆降温。** CoinGlass 07:54：24 小时爆仓 4.06 亿美元，多头 1.38 亿、空头 2.68 亿；资金费率转为 -0.0003%，空头略拥挤。
+- ETF：31 日数据截至 07:42 仍未公布，最新是 30 日净流入 5,320 万美元。监管、稳定币、黑客：无新消息。
 
 ## 接下来 24 小时
-- 没有重要数据。
-- 1 日 03:00：美国债市建议提前收盘；05:00：美股收盘。1 日美国股市、债市休市，流动性薄。
-- HBAR 约 1.77 亿美元解锁（31 日）：具体时间未公布，且为预估，代币未必当天全部流通。
-- 不定时：美国对伊朗的决定。
+- 没有重要数据。1 日美国股市、债市休市，流动性薄。
+- SUI 解锁：各网站说法不一，Tokenomist 列 1 日约 1,284 万枚，CoinGlass 列 3 日约 2,047 万枚（约 1,124 万美元）；具体时间未公布。
+- 不定时：美国对伊朗的决定，或对爆炸原因的说明。
+- 之后：12 月非农 1 月 8 日 21:30。
 
 ## 对交易的提示
-- **BTC 短线转弱，但不宜在急跌后追空**：假期流动性薄，容易反抽。新空单等小时线收盘确认，下方看 48,830，上方看 49,770 和 50,000。
-- **05:00 美股收盘前后留意波动**；伊朗消息可能让黄金和 BTC 突然跳动，控制仓位、检查止损。XAUTUSDT 下方看 3,553 和 3,539，上方看 3,582。
+- **未来 6 小时最大风险是伊朗消息**：若证实美军打击，BTC 可能急跌，黄金可能双向跳动；若被否认，走势可能反转。不追第一波，等小时线收盘，控制仓位、检查止损。
+- BTC 下方看 48,990 和 48,830，上方看 49,710 和 50,000；费率转负，追空要防反抽。XAUTUSDT 下方看 3,557，上方看 3,575 和 3,582。
 
 ## 来源
-- http://www.kitco.com/news/article/2026-12-31/precious-metals-rally-us-jobless-claims-rise-copper-surges-new-import
-- https://wtvbam.com/2026/12/31/us-weekly-jobless-claims-edged-up-last-week/
-- https://finance.yahoo.com/economy/policy/articles/us-weekly-treasury-wrap-iran-171900603.html
-- https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html
 - https://www.iranintl.com/en/liveblog/202612267802
-- https://gulfnews.com/world/mena/middle-east-war-trump-weighs-new-iran-strikes-blast-heard-in-riyadh-after-aerial-threat-alert-1.500801180
-- https://globaleye24.com/news/bitcoin-falls-below-50-000-7795
+- https://www.jpost.com/middle-east/iran-news/article-920017
+- https://unn.ua/en/news/explosions-rang-out-in-iran-on-new-years-eve-reports-emerged-of-a-possible-us-attack
+- https://www.cnbc.com/2026/12/31/trump-mulls-resuming-iran-strikes.html
+- https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html
 - https://www.coinglass.com/currencies/BTC
 - https://www.f1ow.com/etf-flows/btc
-- https://tokenomist.ai/research/weekly-unlock-digest-dec-28-2026-jan-3-2027-177m-year-end-hbar-release-2
-- https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-new-years-day-holiday-2026 （沿用上期）
-- https://api.bitget.com/api/v2/mix/market/candles?symbol=BTCUSDT&productType=USDT-FUTURES&granularity=1H&limit=13
-- https://api.bitget.com/api/v2/mix/market/candles?symbol=XAUTUSDT&productType=USDT-FUTURES&granularity=1H&limit=13
+- https://www.coinglass.com/currencies/SUI/vesting
+- https://tokenomist.ai/sui
+- https://www.schaeffersresearch.com/content/news/2026/12/31/the-week-ahead-december-jobs-report-kicks-off-2027
+- https://api.bitget.com/api/v2/mix/market/candles?symbol=BTCUSDT&productType=USDT-FUTURES&granularity=1H&limit=8
+- https://api.bitget.com/api/v2/mix/market/candles?symbol=XAUTUSDT&productType=USDT-FUTURES&granularity=1H&limit=8
 - https://api.bitget.com/api/v2/mix/market/ticker?symbol=ETHUSDT&productType=USDT-FUTURES
 - https://api.bitget.com/api/v2/mix/market/ticker?symbol=SOLUSDT&productType=USDT-FUTURES
