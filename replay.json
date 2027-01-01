@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:01:03.467Z",
+ "updated": "2027-01-01T15:01:26.535Z",
  "noLevels": 21,
  "cases": [
   {
@@ -2260,11 +2260,11 @@
    "entryTime": 1798758000000,
    "qty": 0.047474747474747475,
    "estimated": false,
-   "alt": -6.128885454545385,
-   "outcome": "open",
-   "exit": 49511.9,
-   "exitTime": 1798812063284,
-   "done": false
+   "alt": -42.9825824242423,
+   "outcome": "stop",
+   "exit": 48735.62,
+   "exitTime": 1798814100000,
+   "done": true
   },
   {
    "id": "rejected|2026-12-31T01:02:05.548Z|BTCUSDT",
@@ -3172,8 +3172,8 @@
    "side": "long",
    "source": "rejected",
    "close": 1798758000000,
-   "pnl": -6.128885454545385,
-   "done": false,
+   "pnl": -42.9825824242423,
+   "done": true,
    "ratio": 0.37,
    "loud": false
   },
