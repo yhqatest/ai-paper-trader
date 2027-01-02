@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T09:01:00.648Z",
+ "updated": "2027-01-02T10:00:47.867Z",
  "noLevels": 21,
  "cases": [
   {
@@ -2381,6 +2381,26 @@
    "outcome": "none",
    "alt": 0,
    "done": false
+  },
+  {
+   "id": "order|2027-01-02T00:02:50.708Z|BTCUSDT",
+   "time": "2027-01-02T00:02:50.708Z",
+   "symbol": "BTCUSDT",
+   "gold": false,
+   "kind": "cancelled",
+   "why": "manual",
+   "side": "short",
+   "when": "reject",
+   "zone": 47690,
+   "level": 47600,
+   "stop": 48330,
+   "take": 46480,
+   "actual": 0,
+   "note": "按复盘规则重量后撤单：小时波幅从约 348 升到 412，止损 48330 离 06:00 影线 47985 只有 0.84 倍波幅（对照 M03）；放到 48400 后亏 800 点、到 46480 赚 1120 点，赚亏比只有 1.4，不够 1.5。止盈再放远就落到 4640",
+   "outcome": "none",
+   "alt": 0,
+   "done": false,
+   "cancelled": "2027-01-02T10:00:42.417Z"
   }
  ],
  "volumeX": 1.5,
