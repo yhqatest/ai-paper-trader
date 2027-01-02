@@ -1,36 +1,36 @@
-<!-- updated 2027-01-01T18:01:52.856Z -->
+<!-- updated 2027-01-02T00:01:50.743Z -->
 ## 黄金
-（时间均为 UTC+8，写于 1 月 2 日约 02:10）
-- **新：特朗普据报 1 日再开伊朗会议。** Axios 引美国官员称，他预计召集最高国安团队（01:47 报道），尚无结果。他此前与以色列总理艾森科特通话；若动手，以色列预计参与（01:31 报道）。特朗普尚未决定，仍称“没有迫在眉睫的行动”。利多避险。
-- **新：英国暂时撤出驻德黑兰使馆人员**，理由是安全（01:36 报道），撤离时间未说明。利多避险。
-- **美元、收益率、美联储、央行购金：无新消息。** 美国假日休市。
-- **金价仍几乎没反应：** XAUTUSDT 约 3,563，20:00 以来在 3,562.0–3,564.7 之间。
+（时间均为 UTC+8，写于 1 月 2 日约 08:10）
+- **新：美以已对伊朗开战。** 06:47 起德黑兰、马什哈德等地传出爆炸；特朗普 07:26 确认发动“导弹、空中和无人机攻击”；以军 07:28 确认联合行动。Fox 引美国高官称，行动将持续数日（07:48）。避险利多。
+- **新：伊朗已还击。** 以军称发现伊朗导弹射向以色列（07:29）。伊朗议会国安委员会主席称，美以所有资产都是目标（07:40）。
+- **方向并不单一：** NBC 称美国原油复盘时料涨近 10%。油价上涨会推高通胀和加息预期，利空黄金；2026 年 6 月就有美伊交火时金价下跌的先例。
+- **XAUTUSDT 反而微跌：** 约 3,560，05:00 以来在 3,557–3,563 之间。美元、收益率、美联储、央行购金：无新消息（周末休市）。
 
 ## 比特币和加密
-- **新：BTC 1 日 22:30 左右急跌后收回大半。** 最低 48,562，跌破上期下方位 49,037；之后反弹到最高 49,385，现约 49,165。未找到明确原因，上述伊朗报道见于急跌之后。ETH 约 1,618，SOL 约 60.9，略高于上期。
-- **新：Relay 分批恢复服务**（01:31 报道），67 条链中 45 条已恢复，以太坊、Base、Solana、比特币仍停。约 1,090 万美元损失仍未获官方确认，影响有限。
-- **ETF：** 31 日净流出修正为 3,240 万美元（上期 2,570 万），略偏空。1 日休市。
-- **杠杆：** CoinGlass 01:55 显示，BTC 24 小时爆仓 4,218 万美元，多头占 73%；资金费率转正至 0.0019%（上期 -0.0024%），空头拥挤缓解。监管、稳定币：无新消息。
+- **新：BTC 跌破上期低点 48,562。** 05:00 后急跌，媒体归因于《纽约时报》称特朗普料将批准新一轮大规模空袭。07:00–08:00 最低 46,972，现约 47,285。ETH 约 1,547，SOL 约 58.5。利空。
+- **新：多头大量爆仓。** CoinGlass 07:57 显示，BTC 24 小时爆仓 1.98 亿美元（上期 4,218 万），多头占约 92%；资金费率转负至 -0.0027%，空头开始拥挤，反弹风险上升。
+- **ETF：** 无新消息。最近一日（12 月 31 日）净流出 3,240 万美元。
+- **Relay、监管、稳定币：** 未找到新消息。
 
 ## 接下来 24 小时
 - 没有重要数据。周六美国休市，流动性薄。
-- 不定时：特朗普伊朗会议的结果，以及霍尔木兹海峡消息。
-- 24 小时之后：多国外长 3 日（周日）访问德黑兰；SUI 3 日解锁约 2,047 万枚（约 1,153 万美元），时刻未列；12 月非农 1 月 8 日 21:30；美联储会议 1 月 26–27 日。
+- 不定时：伊朗进一步报复、霍尔木兹海峡、美以后续空袭。
+- SUI 3 日解锁约 2,047 万枚（沿用上期，时刻未列）。
+- 24 小时之后：原油和黄金期货通常 4 日（周一）07:00 复盘，有跳空风险；美国众议院最早 5 日表决限制战争的议案；非农 8 日 21:30；美联储会议 26–27 日。
 
 ## 对交易的提示
-- **未来 6 小时最大风险是伊朗会议的消息，时间不定，周末流动性薄会放大波动。** 不追第一波，等小时线收盘，控制仓位、检查止损。
-- BTC 刚出现急跌后收回，在 48,562 附近追空要防假跌破；上方看 49,385 和 49,636。XAUTUSDT 波动极窄，小幅突破不可靠。
+- **战事刚开始，未来 6 小时消息可能双向剧烈推动行情。** BTC 已从 05:00 前的约 48,838 跌到最低 46,972，且空头拥挤，此时追空易遇急反弹：等小时线收盘，减小仓位，检查止损。下方看 46,972，上方看 47,958 和 48,838。
+- XAUTUSDT 周末波动极窄，未必反映战事，不宜据此判断金价方向；留意周一复盘跳空。
 
 ## 来源
 - https://www.iranintl.com/en/liveblog/202612267802
-- https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes （原文无法打开，内容据转述）
-- https://dailybeirut.com/en/world/axios-trump-eisenkot-discuss-potential-strikes-targeting-iran/
-- https://www.osint613.com/post/uk-withdraws-embassy-staff-tehran-31827
-- https://unchainedcrypto.com/relay-starts-restoring-cross-chain-swaps-in-stages-after-new-years-day-shutdown/
-- https://crypto.news/why-bitcoin-price-down-today-january-1/
-- https://www.f1ow.com/etf-flows/btc
+- https://nz.news.yahoo.com/iran-us-war-latest-explosions-224639664.html
+- https://www.nbcnews.com/world/middle-east/live-blog/live-updates-iran-trump-us-israel-launch-attack-mojtaba-khamenei-rcna617414
+- https://invezz.com/pk/news/2026/06/29/why-gold-is-falling-even-as-us-iran-strikes-rattle-oil-markets/ （仅据搜索摘要）
+- https://phemex.com/news/article/bitcoin-slips-under-48k-after-reports-of-imminent-us-strikes-on-iran-100m-in-longs-liquidated-108282
+- https://tilt.now/news/story/2027-01-01-bitcoin-falls-below-48-000-as-nyt-reports-trump-expected-to-dxwp5wwb7x4h25jyiho6v98uj
 - https://www.coinglass.com/currencies/BTC
-- https://www.coinglass.com/currencies/SUI/vesting
+- https://www.f1ow.com/etf-flows/btc
 - https://api.bitget.com/api/v2/mix/market/candles?symbol=BTCUSDT&productType=USDT-FUTURES&granularity=1H&limit=10
 - https://api.bitget.com/api/v2/mix/market/candles?symbol=XAUTUSDT&productType=USDT-FUTURES&granularity=1H&limit=10
 - https://api.bitget.com/api/v2/mix/market/ticker?symbol=ETHUSDT&productType=USDT-FUTURES
